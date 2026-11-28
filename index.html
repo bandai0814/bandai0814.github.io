@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A0A0A">
 <meta name="description" content="PD · AD 박정우의 포트폴리오">
-<title>박정우 포트폴리오</title>
+<title>parkjeongwoo</title>
+<meta property="og:title" content="parkjeongwoo">
+<meta property="og:site_name" content="parkjeongwoo">
+<meta name="twitter:title" content="parkjeongwoo">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- 일본어 제목용 보조 폰트 (Pretendard에 없는 가나·한자만 여기서 가져옴) -->
@@ -1113,7 +1116,7 @@ function route() {
   if (!doc) {
     document.body.classList.remove("doc-mode");
     $("docView").hidden = true;
-    document.title = S.name + " 포트폴리오";
+    document.title = "parkjeongwoo";
     const target = id && document.getElementById(id);
     if (target) target.scrollIntoView();
     return;
