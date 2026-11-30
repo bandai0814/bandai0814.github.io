@@ -29,6 +29,7 @@
   --max:1440px; --gut:max(24px, env(safe-area-inset-left, 0px)); --gut-r:max(24px, env(safe-area-inset-right, 0px));
 }
 
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
 .wrap{max-width:var(--max);margin:0 auto;padding-left:var(--gut);padding-right:var(--gut-r)}
@@ -164,7 +165,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .player iframe,.player img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .player.v img{object-fit:contain}
 /* 상세 화면: 내 역할과 맡은 일 */
-.part{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px 20px;font-size:15px;line-height:1.65}
+.part{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px 20px;font-size:16px;line-height:1.65}
 .part:empty{display:none}
 .part .lab{grid-column:1 / 3;font-size:13px;color:var(--muted);padding-top:2px}
 .part .val{grid-column:3 / 13;min-width:0}
@@ -201,7 +202,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .d-desc.clamp{overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 3.4em),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 3.4em),transparent)}
 .d-more{margin-top:8px;padding:6px 0;border:0;background:none;color:var(--fg);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .player .out{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--tile-fg)}
-.d-desc{margin:0;max-width:44em;font-size:15px;line-height:1.75;text-align:justify;text-justify:inter-character}
+.d-desc{margin:0;max-width:44em;font-size:16px;line-height:1.75;text-align:justify;text-justify:inter-character}
 .d-label{margin:8px 0 0;font-size:13px;font-weight:500;color:var(--muted)}
 .stills{display:grid;gap:12px;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
 .gal{display:flex;flex-direction:column;gap:24px}
@@ -241,6 +242,8 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .doc-note{font-size:13px;color:var(--muted)}
 .stage{overflow-x:auto;padding:8px var(--gut-r) 64px var(--gut)}
 .sheets{display:flex;flex-direction:column;align-items:center;gap:24px;min-width:min-content}
+/* 화면 폭이 문서보다 좁으면(휴대폰 등) 문서 전체를 폭에 맞춰 줄여서 한눈에 보이게. 인쇄·PDF 저장에는 영향 없음 */
+@media screen{.sheets .sheet{zoom:var(--fit,1)}}
 
 .sheet{width:210mm;min-height:297mm;box-sizing:border-box;padding:16mm 17mm;background:var(--paper);color:var(--ink);font-size:9.5pt;line-height:1.55;letter-spacing:-.01em;box-shadow:0 1px 3px rgba(0,0,0,.14)}
 .sheet h3{margin:0;font-size:8pt;font-weight:600;color:var(--ink)}
@@ -415,6 +418,12 @@ body.doc-mode header, body.doc-mode main, body.doc-mode footer{display:none}
   .side .cell.still img{object-position:center}
   .side[style*="9/16"] .cell{flex-basis:30vw}
   .yr .wip,.c4 .wip{display:block}
+  /* 휴대폰 문서 화면: 위 막대를 한 줄로 촘촘하게, 문서 여백 줄임 */
+  .doc-bar{gap:8px 12px;padding-block:8px}
+  .doc-tabs a{padding:10px 6px;font-size:13px}
+  .doc-bar .btn{min-height:38px;padding:0 14px;font-size:13px}
+  .stage{padding:4px 12px 48px}
+  .sheets{gap:12px}
 }
 @media (prefers-reduced-motion: reduce){.thumb img,.index-row,.peek{transition:none}a.tile:hover img{transform:none}}
 
@@ -491,7 +500,7 @@ body.doc-mode header, body.doc-mode main, body.doc-mode footer{display:none}
 
 <div id="docView" hidden>
   <div class="doc-bar wrap">
-    <a class="back" href="#documents">← 사이트로</a>
+    <a class="back" href="#documents">← Back</a>
     <nav class="doc-tabs" aria-label="문서 선택">
       <a href="#resume" data-doc="resume">Resume</a>
       <a href="#career" data-doc="career">Career</a>
@@ -506,7 +515,7 @@ body.doc-mode header, body.doc-mode main, body.doc-mode footer{display:none}
   <div class="d-in">
     <div class="d-head">
       <div><h2 id="dTitle"></h2><p class="d-meta" id="dMeta"></p></div>
-      <button class="d-close" id="dClose" type="button">닫기 ✕</button>
+      <button class="d-close" id="dClose" type="button">Close ✕</button>
     </div>
     <div class="part" id="dPart"></div>
     <div class="part d-about"><div class="lab">About</div><div class="val"><div class="d-desc" id="dDesc"></div><button class="d-more" id="dMore" type="button" hidden>더보기</button></div></div>
@@ -519,7 +528,7 @@ body.doc-mode header, body.doc-mode main, body.doc-mode footer{display:none}
 
 <dialog id="lightbox" aria-label="크게 보기">
   <div class="lb">
-    <button class="lb-close" id="lbClose" type="button">닫기 ✕</button>
+    <button class="lb-close" id="lbClose" type="button">Close ✕</button>
     <button class="lb-nav prev" id="lbPrev" type="button" aria-label="이전 사진">‹</button>
     <img id="lbImg" alt="">
     <button class="lb-nav next" id="lbNext" type="button" aria-label="다음 사진">›</button>
@@ -1135,14 +1144,28 @@ function route() {
     ? `<span class="doc-note">실제 사이트에서는 여기에 'PDF로 저장' 버튼이 생겨요</span>`
     : `<button class="btn" type="button" id="printBtn">PDF로 저장 ↓</button>`;
   if (!framed) $("printBtn").addEventListener("click", printNow);
+  fitSheets();
   window.scrollTo(0, 0);
   if (autoPrint) { autoPrint = false; printNow(); }
 }
+/* 문서를 화면 폭에 맞춤: A4는 210mm, 포트폴리오는 320mm 기준으로 비율 계산 */
+function fitSheets() {
+  const sh = $("sheets"), first = sh.querySelector(".sheet");
+  if ($("docView").hidden || !first) return;
+  const natural = (first.classList.contains("wide") ? 320 : 210) * 96 / 25.4;
+  const st = sh.parentElement, cs = getComputedStyle(st);
+  const avail = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  sh.style.setProperty("--fit", Math.min(1, avail / natural).toFixed(4));
+}
+let fitRaf = 0;
+addEventListener("resize", () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitSheets); });
 function printNow() {
   const imgs = [...$("sheets").querySelectorAll("img")].filter(i => !i.complete).map(i => new Promise(r => { i.onload = i.onerror = r; }));
   Promise.all([document.fonts ? document.fonts.ready : 0, ...imgs]).then(() => setTimeout(() => window.print(), 150));
 }
-document.addEventListener("click", e => { if (e.target.closest("a[data-print]") && !framed) autoPrint = true; });
+/* 휴대폰·태블릿에서는 바로 인쇄 창을 띄우지 않고 문서를 먼저 보여줌 (저장은 위의 'PDF로 저장' 버튼) */
+const touchOnly = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+document.addEventListener("click", e => { if (e.target.closest("a[data-print]") && !framed && !touchOnly) autoPrint = true; });
 window.addEventListener("hashchange", route);
 
 
