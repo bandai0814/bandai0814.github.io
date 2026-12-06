@@ -276,6 +276,7 @@ Special Thanks | MUSIC BAR SIDE:K`, desc: "후쿠오카 오야후코도리(親�
       // archived: true = 사이트에서는 Selected Work 대신 Archive에 보임 (위치는 archive의 { work: ... } 줄)
       // 이력서 · 경력기술서 · 포트폴리오 PDF에는 그대로 주요 작업으로 들어감
       archived: true,
+      archiveTitle: "[DMY]  제 2 미해결문제 第 2 未解決問題 : //",   // Archive 목록에서만 이렇게 보임
       client: "데이먼스 이어", format: "Concert Film", role: "AD",
       period: "2026.04 – 2026.06", year: "2026", yt: "chXvY65Dh_g",
       files: [],
