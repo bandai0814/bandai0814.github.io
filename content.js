@@ -440,9 +440,9 @@ TA | 정재영
       desc: "LG전자가 운영하는 접근성 커뮤니티 ‘볼드무브’ 시즌 2의 활동을 담은 아카이빙 필름. 장애 당사자와 청년, 시니어가 한 팀이 되어 가구와 가전을 더 편하게 쓰는 아이디어를 함께 고민하는 과정을 기록했다. 10분 분량의 롱폼 다큐와 함께, 이를 압축한 커뮤니티 숏폼과 접근성 매거진을 알리는 숏폼까지 영상 3편을 제작했다. 다큐는 ‘잔물결’을 컨셉으로, 작은 모임에서 시작된 고민이 물결처럼 번져 더 많은 사람에게 닿는다는 이야기를 내레이션과 인터뷰로 풀었다.\n4회차의 커뮤니티 안에서 다큐에 필요한 소스를 모두 확보해야 했다. 첫 촬영에서 참여자들의 자기소개를 기록하며 세대별로 이야기를 이끌 코어 멤버를 정했고, 이를 바탕으로 스토리라인과 인터뷰 질문을 짰다. 참여자의 움직임을 연출할 수 없는 현장이라 구도가 한쪽으로 치우치거나 필요한 컷이 빠지지 않도록 계속 점검하며 촬영팀에 전달했고, 인터뷰에서는 답변에 따라 질문을 이어가며 컨셉에 맞는 이야기를 끌어냈다. 매거진 숏폼은 인쇄 감리 현장과 스튜디오 연출컷을 더해 시네마틱한 홍보 영상으로 완성했다.",
       // 인스타그램 영상은 썸네일을 자동으로 못 가져오므로, images 폴더에 아래 이름으로 캡처를 올리면 보임
       episodes: [
-        { title: "롱폼 다큐 〈잔물결〉", href: "https://www.instagram.com/reel/Dggakq_hjf_/", platform: "Instagram", vertical: false, thumb: "images/boldmove-long.jpg", desc: "", stills: [] },
-        { title: "매거진 숏폼", href: "https://www.instagram.com/reel/DgWN6TcBO1L/", platform: "Instagram", vertical: true, thumb: "images/boldmove-magazine.jpg", desc: "", stills: [] },
-        { title: "커뮤니티 숏폼", href: "https://www.instagram.com/reel/DgEXX54M130/", platform: "Instagram", vertical: true, thumb: "images/boldmove-community.jpg", desc: "", stills: [] }
+        { title: "BOLD MOVE2 스케치 다큐", href: "https://www.instagram.com/reel/Dggakq_hjf_/", platform: "Instagram", vertical: false, thumb: "images/boldmove-long.jpg", desc: "", stills: [] },
+        { title: "매거진 티저", href: "https://www.instagram.com/reel/DgWN6TcBO1L/", platform: "Instagram", vertical: true, thumb: "images/boldmove-magazine.jpg", desc: "", stills: [] },
+        { title: "커뮤니티 하이라이트", href: "https://www.instagram.com/reel/DgEXX54M130/", platform: "Instagram", vertical: true, thumb: "images/boldmove-community.jpg", desc: "", stills: [] }
       ]
     },
     { work: "제 2 미해결문제" },   // Selected Work에서 옮겨 온 작업 (내용은 위 commercial에 그대로)
