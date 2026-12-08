@@ -457,13 +457,13 @@ body.doc-mode header, body.doc-mode footer{display:none}
 body{margin:0}
 .page[hidden],.view[hidden],.shell[hidden]{display:none !important}
 .shell{display:grid;grid-template-columns:41.7% minmax(0,1fr);min-height:100vh}
-.side{position:sticky;top:0;box-sizing:border-box;height:100vh;height:100svh;display:flex;flex-direction:column;padding:64px 24px 44px 48px;min-width:0}
+.lside{position:sticky;top:0;box-sizing:border-box;height:100vh;height:100svh;display:flex;flex-direction:column;padding:64px 24px 44px 48px;min-width:0}
 nav.main{display:flex;gap:44px;font-size:14px;justify-content:flex-start;line-height:1.6}
 nav.main a{color:var(--muted);transition:color .2s ease}
 nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 .logo{display:inline-block;align-self:flex-start;color:var(--fg);transition:opacity .2s ease}
 .word{margin:0;font-size:26px;font-weight:700;line-height:1.05;letter-spacing:-.02em;text-transform:uppercase}
-.side .logo,.v-left .logo{margin-top:36px}
+.lside .logo,.v-left .logo{margin-top:36px}
 .role-l{margin:14px 0 0;font-size:14.7px}
 .headline{margin:80px 0 0;max-width:34em;font-size:15px;font-weight:600;line-height:1.6;color:var(--fg)}
 .headline:empty{display:none}
@@ -508,7 +508,8 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 }
 /* ---------- 다운로드: 지금 화면 위에 문서 창을 띄움 ---------- */
 @media screen{
-  #docView{position:fixed;inset:0;z-index:50;overflow:auto;overscroll-behavior:contain}
+  #docView{position:fixed;inset:0;z-index:50;overflow:auto;overscroll-behavior:contain;background:rgba(14,14,14,.78);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  #docView .doc-bar{background:transparent}
   body.doc-mode{overflow:hidden}
 }
 /* ---------- 상세 화면 ---------- */
@@ -575,7 +576,7 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 .vinfo .crl .h{margin-top:8px;color:var(--fg)}
 .vinfo .crl b{color:var(--fg);font-weight:600}
 @media (max-width:1100px){
-  .side,.v-left{padding-left:32px}
+  .lside,.v-left{padding-left:32px}
   .pane{padding-right:48px;padding-left:48px}
   .v-left{padding-right:48px}
   .v-media{margin-left:48px}
@@ -583,7 +584,7 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 }
 @media (max-width:860px){
   .shell{display:block}
-  .side{position:static;height:auto;padding:24px 20px 0}
+  .lside{position:static;height:auto;padding:24px 20px 0}
   .headline{margin-top:40px}
   .contact-l{margin-top:24px}
   .pane{padding:56px 20px 0;min-height:0}
@@ -620,7 +621,7 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 
 <!-- 메인: 왼쪽(메뉴 · 이름 · 소개 · 연락처, 화면에 고정) + 오른쪽(작업 · Archive / about / download) -->
 <div class="shell" id="top">
-  <aside class="side">
+  <aside class="lside">
     <nav class="main" aria-label="주요 메뉴">
       <a href="#work" data-page="work">work</a>
       <a href="#about" data-page="about">profile</a>
@@ -827,8 +828,11 @@ const onGrid = () => new Set(gridCols().flat().map(([r]) => r));
 /* 작업 번호: 작업한 순서(시작 날짜 → 끝 날짜)대로 001부터 */
 const startKey = w => { const d = (w.period || w.year || "").match(/\d{4}(?:\.\d{2})?/g) || ["9999"]; const [y, m] = d[0].split("."); return Number(y) * 100 + Number(m || 0); };
 function gridNumbers() {
+  /* content.js의 mainNumbers 순서(중요도)대로. 없으면 작업한 순서 */
   const refs = gridCols().flat(), out = new Map();
-  refs.slice().sort((a, b) => startKey(a[1]) - startKey(b[1]) || endKey(a[1]) - endKey(b[1])).forEach(([r], i) => out.set(r, pad3(i + 1)));
+  const order = (S.mainNumbers || []).map(findRef).filter(Boolean).map(([r]) => r);
+  const rest = refs.filter(([r]) => !order.includes(r)).sort((a, b) => startKey(a[1]) - startKey(b[1]) || endKey(a[1]) - endKey(b[1])).map(([r]) => r);
+  [...order, ...rest].forEach((r, i) => out.set(r, pad3(i + 1)));
   return out;
 }
 /* 휴대폰 한 줄 목록 순서: 화면에서 위에서부터 엇갈려 읽는 순서 */
@@ -1474,7 +1478,7 @@ function route() {
     $("vStage").innerHTML = "";
     const page = id === "about" ? id : "work";
     document.querySelectorAll(".pane .page").forEach(sec => { sec.hidden = sec.dataset.page !== page; });
-    document.querySelectorAll(".side nav.main a").forEach(a => {
+    document.querySelectorAll(".lside nav.main a").forEach(a => {
       if (a.dataset.page === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     if (id === "archive") $("archive").scrollIntoView();
