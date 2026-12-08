@@ -90,14 +90,8 @@ window.SITE = {
         portfolioAbout 2쪽 오른쪽 글, 문단마다 "큰따옴표" 하나. 줄은 자동으로 안 바뀌니 바꿀 자리에 \n 을 넣기 ── */
   roleLong: "PD・AD",
   coverImages: ["images/cover-conti.jpg"],
-  // 표지 오른쪽에 흩어 놓는 콘티 3장 (있으면 coverImages 대신 씀)
-  coverConti: [
-    { src: "images/conti-oyafuko.jpg", caption: "親不孝通りノンフィクション — S#8 콘티" },
-    { src: "images/conti-comfort.jpg", caption: "LG 컴포트 키트 세탁기편 — 스토리보드" },
-    { src: "images/conti-boogienova.jpg", caption: "BOOGIENOVA — 스토리보드" }
-  ],
   // 포트폴리오 PDF 마지막 장 Thank you 아래 한 줄
-  closing: "여기까지가 제가 물을 주며 키운 장면들입니다. 다음 장면은 함께 키우고 싶습니다.",
+  closing: "다음 현장에도 폭풍우는 올지 모릅니다. 그래도 그날 꼭 남겨야 할 컷은 제가 끝까지 챙기겠습니다.",
   // 포트폴리오 PDF 목차와 작업 페이지 순서: 묶음 이름 + 작업 제목 앞부분
   pdfSections: [
     { label: "Concert Film", works: ["죽은 연인에게로", "제 2 미해결문제"] },

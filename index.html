@@ -359,8 +359,6 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .w-end li::before{content:"* "}
 
 /* 2026-12 포트폴리오: 표지 콘티 · Profile · 묶음 목차 · Archive · 작업 페이지 My Part 단계 + Insight */
-.w-head .ln{font-size:30pt;font-weight:600;letter-spacing:-.025em;line-height:1.02;text-transform:uppercase;white-space:nowrap}
-.w-head .sub{margin-top:3.5mm;font-size:12pt;font-weight:400;text-transform:none;letter-spacing:-.01em}
 .w-conti{position:absolute;inset:0;pointer-events:none}
 .cc{position:absolute;margin:0;background:#fff;padding:1.6mm 1.6mm 0;box-shadow:0 .6mm 2.4mm rgba(0,0,0,.16),0 0 0 .2pt rgba(0,0,0,.08)}
 .cc img{display:block;width:100%;height:auto}
@@ -374,7 +372,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .w-pr{display:grid;grid-template-columns:15mm minmax(0,1fr);gap:3mm;padding:2.4mm 0;border-bottom:.5pt solid var(--rule);align-items:baseline}
 .w-pr .d{white-space:pre-line;font-size:6.5pt;color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1.5}
 .w-pr b{display:block;font-size:8pt;font-weight:600}
-.w-pr small{display:block;font-size:6.5pt;color:var(--ink-2);margin-top:.4mm}
+.w-pr small{display:block;font-size:6.5pt;color:var(--ink-2);margin-top:.4mm;white-space:pre-line}
 .w-lists .w-sec+.w-sec{margin-top:7mm}
 .w-li{grid-template-columns:22mm minmax(0,1fr) 40mm 18mm}
 .w-arc{padding:0 30mm}
@@ -1458,12 +1456,11 @@ function portfolioDoc() {
   const yy = y => String(y).slice(-2);
   const roleShort = footRole();
 
-  /* 표지: 이름 세 줄 + 역할, 오른쪽에 콘티를 흩어 놓음 */
+  /* 표지: 이름 두 줄 + 역할, 오른쪽에 coverImages (화면 높이에 맞춰 나란히, 자르지 않음) */
   const cover = `<article class="sheet wide">
-    <div class="w-head">${S.nameEn.split(" ").map(l => `<div class="ln">${esc(l)}</div>`).join("")}<div class="sub">${esc(roleShort)}</div></div>
-    ${(S.coverConti || []).length
-      ? `<div class="w-conti">${S.coverConti.map((c, i) => `<figure class="cc cc${i + 1}"><img alt="" src="${esc(c.src)}">${c.caption ? `<figcaption>${esc(c.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`
-      : `<div class="w-cov">${(S.coverImages || []).map(src => `<img alt="" src="${esc(src)}">`).join("")}</div>`}
+    <div class="w-head"><div class="l1">${esc(S.nameEn.split(" ")[0])}</div><div class="l2">${esc(S.nameEn.split(" ").slice(1).join(" "))}</div>
+      <div class="sub">${esc(S.roleLong || S.role)}</div></div>
+    <div class="w-cov">${(S.coverImages || []).map(src => `<img alt="" src="${esc(src)}">`).join("")}</div>
     <div class="w-base">${(S.skills || []).length ? `<p>${esc(join(S.skills))}</p>` : ""}<div class="yr">${from === now ? yy(now) : yy(from) + yy(now)}</div></div>
   </article>`;
 
@@ -1483,7 +1480,7 @@ function portfolioDoc() {
   const profile = `<article class="sheet wide"><div class="w-proj">
     <div class="w-ttl">Profile</div>
     <div class="w-pro">
-      <div>${blk("Education", (S.education || []).map(e => pr(String(e.period).replace(" – ", " –\n"), e.school + " " + e.major, join([e.second, e.gpa && "GPA " + e.gpa]))).join(""))}
+      <div>${blk("Education", (S.education || []).map(e => pr(String(e.period).replace(" – ", " –\n"), e.school + " " + e.major, [e.second && "복수전공 · " + e.second, e.gpa && "GPA " + e.gpa].filter(Boolean).join("\n"))).join(""))}
         ${blk("Training", (S.training || []).map(t => pr(t.year, t.name, t.issuer)).join(""))}</div>
       <div>${blk("Awards", (S.awards || []).map(a => pr(a.year, a.name, a.detail)).join(""))}</div>
       <div>${blk("Certificates", byYear((S.certificates || []).filter(c => !c.lang)).map(c => pr(String(c.date).slice(0, 4), c.name, c.detail)).join(""))}</div>
