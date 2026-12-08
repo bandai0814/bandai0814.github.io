@@ -1344,7 +1344,8 @@ const srcOf = x => pic(x) && pic(x).src;
 const shortLink = u => String(u).replace(/^https?:\/\/(www\.)?/, "").replace(/^youtube\.com\/watch\?v=/, "youtu.be/").replace(/\/$/, "");
 const briefOf = p => p.brief || (String(p.desc || "").split(/\n+/)[0].match(/[^.!?]+[.!?]+/g) || []).slice(0, 2).join("").trim();
 const footRole = () => String(S.roleSite || S.role).split(" · ")[0];
-const wFoot = (no, link) => `<div class="w-foot"><span>${pad3(no)}</span><span>${esc(S.nameEn)} · ${esc(footRole())}</span><span>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(shortLink(link))}</a>` : `<a href="https://${esc(S.siteUrl)}" target="_blank" rel="noopener">${esc(S.siteUrl)}</a>`}</span></div>`;
+/* 아래 가운데 이름 · 직무는 자기소개 쪽(withName)에만 */
+const wFoot = (no, link, withName) => `<div class="w-foot"><span>${pad3(no)}</span><span>${withName ? `${esc(S.nameEn)} · ${esc(footRole())}` : ""}</span><span>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(shortLink(link))}</a>` : `<a href="https://${esc(S.siteUrl)}" target="_blank" rel="noopener">${esc(S.siteUrl)}</a>`}</span></div>`;
 const wCell = x => `<div class="w-c">${x.src ? `<img alt="" src="${esc(x.src)}">` : ""}${x.cap ? `<span class="w-cap">${esc(x.cap)}</span>` : ""}</div>`;
 
 /* 한 작업에서 넣을 이미지 고르기 (최대 8장): 메인 썸네일 → 스틸컷 (content.js에 적힌 순서대로)
@@ -1471,7 +1472,7 @@ function portfolioDoc() {
     <div class="w-ab-l">${im(ai[0])}</div>
     <div class="w-ab-c">${im(ai[1])}${im(ai[2])}</div>
     <div class="w-ab-t">${(S.portfolioAbout || [S.intro]).map(t => `<p>${esc(t)}</p>`).join("")}</div>
-  ${wFoot(2)}</article>`;
+  ${wFoot(2, "", true)}</article>`;
 
   /* Profile: 학력·교육 / 수상 / 자격 / 어학·병역 */
   const pr = (d, b, sm) => `<div class="w-pr"><span class="d">${esc(d)}</span><span><b>${esc(b)}</b>${sm ? `<small>${esc(sm)}</small>` : ""}</span></div>`;
@@ -1494,7 +1495,7 @@ function portfolioDoc() {
   const yrRange = w => /WIP/.test(w.period || "") ? yr(w) : (() => { const ys = (String(w.period || w.year || "").match(/\d{4}/g) || []).map(Number); return ys.length ? (Math.min(...ys) === Math.max(...ys) ? String(ys[0]) : Math.min(...ys) + " – " + Math.max(...ys)) : yr(w); })();
   let seq = 0;   // 목차 번호: 위에서부터 순서대로 001, 002 …
   const secHtml = sec => `<div class="w-sec"><h4>${esc(sec.label)}</h4>${sec.rows.map(r => li(pad3(++seq), r.w.title.replace(/^\[[^\]]+\]\s*/, ""), r.pages.length > 1 ? r.pages.map(x => x.format).join(" · ") : (r.w.metaLabel ? "" : r.w.client || ""), r.w.role, yrRange(r.w))).join("")}</div>`;
-  const archSec = () => `<div class="w-sec"><h4>Archive</h4>${li(pad3(++seq), "Archive", arch.length + "편", "", "")}</div>`;
+  const archSec = () => `<div class="w-sec"><h4>Archive</h4>${li(pad3(++seq), "그 밖의 참여 작업", arch.length + "편", "", "")}</div>`;
   const half = Math.ceil(secs.length / 2);
   const leftCol = secs.slice(0, half).map(secHtml).join(""), rightCol = secs.slice(half).map(secHtml).join("") + (arch.length ? archSec() : "");
   const index = `<article class="sheet wide"><div class="w-proj">
