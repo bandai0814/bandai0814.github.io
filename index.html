@@ -587,8 +587,9 @@ a.wtile:hover .wtitle{text-decoration:underline;text-underline-offset:3px;text-d
 }
 @media (max-width:560px){
   nav.main{gap:28px}
-  .wgrid{grid-template-columns:1fr}
-  .wcol+.wcol{margin-top:28px}
+  /* 휴대폰: 한 줄로, 번호 순서대로 */
+  .wgrid{display:flex;flex-direction:column;gap:28px}
+  .wcol{display:contents}
   .strip{grid-auto-columns:calc((100% - 16px) / 3)}
 }
 </style>
@@ -826,7 +827,7 @@ function renderSite() {
   const nums = gridNumbers();
   $("indexList").innerHTML = gridCols().map(col => `<div class="wcol">${col.map(([ref, w]) => {
     const img = w.cover || imageOf(w), yt = !w.cover && /i\.ytimg\.com/.test(img);
-    return `<a class="wtile" href="#view/${esc(ref)}" data-ref="${esc(ref)}">
+    return `<a class="wtile" href="#view/${esc(ref)}" data-ref="${esc(ref)}" style="order:${parseInt(nums.get(ref), 10) || 0}">
       <div class="wimg${yt ? " yt" : ""}">${img ? `<img alt="" loading="lazy" src="${esc(img)}">` : `<span class="ph">${esc(w.format)}</span>`}</div>
       <div class="wmeta"><span class="no">${nums.get(ref) || ""}</span><span class="cl">${esc(w.client || "")}</span><span class="fm">${esc(w.format || "")}</span></div>
       <div class="wtitle">${esc(w.title.replace(/^\[[^\]]+\]\s*/, ""))}${/WIP/.test(w.period || "") ? ` <span class="wip">(WIP)</span>` : ""}</div>
