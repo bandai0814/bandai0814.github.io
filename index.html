@@ -448,60 +448,204 @@ body.doc-mode header, body.doc-mode main, body.doc-mode footer{display:none}
   .sheet+.sheet{break-before:page}
   .sheet.wide{width:320mm;height:179.6mm;min-height:0;padding:0;overflow:hidden}
 }
+/* =====================================================================
+   2026-12 레이아웃
+   메인: 왼쪽 41% 고정(메뉴 · 이름 · producer · 소개 · 연락처), 오른쪽 작업 2열(원본 비율, 엇갈림)
+   상세: 왼쪽 위 이름, 가운데 왼쪽 큰 이미지 + 썸네일 줄, 오른쪽 메뉴와 작업 정보
+   ===================================================================== */
+body.doc-mode .shell,body.doc-mode .view{display:none}
+.page[hidden],.view[hidden],.shell[hidden]{display:none !important}
+.shell{display:grid;grid-template-columns:41.7% minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;box-sizing:border-box;height:100vh;height:100svh;display:flex;flex-direction:column;padding:64px 24px 44px 48px;min-width:0}
+nav.main{display:flex;gap:44px;font-size:14px;justify-content:flex-start}
+nav.main a{color:var(--muted);transition:color .2s ease}
+nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
+.logo{display:inline-block;align-self:flex-start;color:var(--fg)}
+.word{margin:0;font-size:26px;font-weight:700;line-height:1.05;letter-spacing:-.02em;text-transform:uppercase}
+.side .logo{margin-top:92px}
+.role-l{margin:14px 0 0;font-size:14px}
+.intro-l{margin-top:96px;max-width:34em;font-size:13.5px;line-height:1.95;color:var(--muted)}
+.intro-l p{margin:0 0 16px}
+.contact-l{margin-top:auto;display:flex;flex-wrap:wrap;align-items:baseline;font-size:14px;color:var(--muted)}
+.contact-l .k{margin-right:.5em}
+.contact-l a{color:var(--fg)}
+.contact-l a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.contact-l .sep{padding:0 .7em}
+.pane{min-width:0;padding:64px 104px 0 0}
+.pane section{padding-block:0}
+/* 작업 그리드: 2열, 각 열에 원본 비율 그대로 쌓음 → 높이 차이로 엇갈림 */
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;align-items:start}
+.wcol{display:flex;flex-direction:column;gap:28px;min-width:0}
+.wtile{display:block;color:inherit;transition:opacity .3s ease;min-width:0}
+@media (hover:hover){.wgrid:has(.wtile:hover) .wtile:not(:hover){opacity:.4}}
+.wimg{position:relative;background:var(--tile);overflow:hidden}
+.wimg img{display:block;width:100%;height:auto}
+.wimg.yt img{aspect-ratio:16/9;object-fit:cover}
+.wimg .ph{position:static;display:flex;aspect-ratio:16/9}
+.wmeta{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:0 8px;align-items:baseline;margin-top:10px;font-size:13px;line-height:1.4}
+.wmeta .no{font-variant-numeric:tabular-nums}
+.wmeta .cl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wmeta .fm{text-align:right;white-space:nowrap}
+.wtitle{margin-top:3px;font-size:13.5px;line-height:1.45}
+.wtitle .wip{color:var(--muted)}
+a.wtile:hover .wtitle{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+/* Archive로 내려가는 꺾쇠 */
+.more{display:flex;justify-content:center;padding:96px 0 120px}
+.more a{display:flex;padding:12px;color:var(--fg);opacity:.7;transition:opacity .2s ease}
+.more a:hover{opacity:1}
+.more svg{width:30px;height:16px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.pane-h{margin:0 0 14px;font-size:13px;font-weight:400;color:var(--muted)}
+.arch{padding-bottom:120px}
+.arch .row{grid-template-columns:52px minmax(0,1fr) 150px 120px 64px;gap:12px;font-size:13.5px;padding-block:13px;border-top:1px solid var(--line);border-bottom:0}
+.arch .row:last-child{border-bottom:1px solid var(--line)}
+.arch .row .yr,.arch .row .ti,.arch .row .fm,.arch .row .rl,.arch .row .go{grid-column:auto;grid-row:auto;text-align:left}
+.arch .row .go{white-space:nowrap;text-align:right !important}
+.arch a.row:hover .ti{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#about .about{grid-template-columns:1fr 1fr;gap:48px 24px}
+#about,#documents{padding-bottom:120px}
+#documents .doc{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+#documents .doc .ko{grid-column:1}
+#documents .doc .ds{grid-column:1;grid-row:2}
+#documents .doc .btn{grid-column:2;grid-row:1 / 3}
+.pane .cr{margin:0;padding:0 0 44px;font-size:13px;color:var(--muted)}
+/* ---------- 상세 화면 ---------- */
+.view{display:grid;grid-template-columns:112px minmax(0,1.04fr) 80px minmax(0,1fr);grid-template-rows:auto 1fr auto;min-height:100vh;min-height:100svh;box-sizing:border-box;padding:64px 104px 44px 48px}
+.v-logo{grid-column:1 / 3;grid-row:1}
+.v-logo .word{font-size:26px}
+.view nav.v-nav{grid-column:4;grid-row:1;align-self:start}
+.v-media{grid-column:2;grid-row:2;align-self:start;margin-top:88px;min-width:0}
+.vinfo{grid-column:4;grid-row:2;align-self:start;margin-top:88px;padding-bottom:64px;font-size:13.5px;line-height:1.7;min-width:0}
+.v-cr{grid-column:1 / 3;grid-row:3;align-self:end;margin:0;font-size:13px;color:var(--muted)}
+.v-contact{grid-column:4;grid-row:3;align-self:end;margin:0}
+.stage-v{position:relative;background:var(--tile);aspect-ratio:var(--ar,16/9);overflow:hidden}
+.stage-v img,.stage-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:var(--bg)}
+.stage-v .nav{position:absolute;top:0;bottom:0;width:16%;display:flex;align-items:center;padding:0 14px;border:0;background:none;color:#fff;font:inherit;font-size:26px;line-height:1;cursor:pointer;opacity:.7;text-shadow:0 0 8px rgba(0,0,0,.6)}
+.stage-v .nav:hover{opacity:1}
+.stage-v .nav.p{left:0;justify-content:flex-start}
+.stage-v .nav.n{right:0;justify-content:flex-end}
+.stage-v .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 18px;border:1px solid rgba(255,255,255,.75);background:rgba(0,0,0,.3);color:#fff;font:inherit;font-size:13px;cursor:pointer}
+.stage-v .play:hover{background:rgba(0,0,0,.5)}
+.stage-v .scap{position:absolute;left:12px;bottom:10px;font-size:12px;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.7)}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px) / 4);gap:8px;margin-top:16px;overflow-x:auto;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip[hidden]{display:none}
+.strip button{position:relative;padding:0;border:0;background:var(--tile);aspect-ratio:var(--ar,16/9);overflow:hidden;cursor:pointer;opacity:.45;transition:opacity .2s ease}
+.strip button:hover,.strip button[aria-current="true"]{opacity:1}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.strip .v img{object-fit:contain}
+.vinfo .no{font-size:14px;font-variant-numeric:tabular-nums}
+.vinfo .hd{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-top:4px}
+.vinfo h2{margin:0;font-size:15px;font-weight:600;line-height:1.45;letter-spacing:-.01em}
+.vinfo .ep{margin-top:2px;color:var(--muted);font-size:13px}
+.vinfo .watch{flex:none;color:var(--fg);background:none;border:0;padding:0;font:inherit;font-size:14px;cursor:pointer}
+.vinfo .watch:hover{text-decoration:underline;text-underline-offset:3px}
+.vinfo dl.meta{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 0;margin:24px 0 0}
+.vinfo dl.meta dt{color:var(--muted)}
+.vinfo dl.meta dd{margin:0}
+.vinfo .blk{margin-top:32px}
+.vinfo .lab{color:var(--muted);margin-bottom:10px}
+.vinfo dl.parts{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px 0;margin:0}
+.vinfo dl.parts dt{font-weight:500}
+.vinfo dl.parts dd{margin:0;color:#BDBDBD}
+.vinfo ul{margin:0;padding-left:1.1em;color:#BDBDBD}
+.vinfo .focus{margin:0 0 4px}
+.vinfo .txt p{margin:0 0 .8em;color:#BDBDBD;max-width:38em}
+.vinfo .ft{display:flex;justify-content:space-between;align-items:baseline;margin-top:40px}
+.vinfo .tg{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--fg);cursor:pointer}
+.vinfo .tg:hover,.vinfo .close:hover{text-decoration:underline;text-underline-offset:3px}
+.vinfo .close{color:var(--fg);font-size:14px}
+.vinfo .crl{margin-top:14px;color:var(--muted);font-size:12.5px;line-height:1.75}
+.vinfo .crl .h{margin-top:8px;color:var(--fg)}
+.vinfo .crl b{color:var(--fg);font-weight:600}
+@media (max-width:1100px){
+  .view{grid-template-columns:48px minmax(0,1fr) 48px minmax(0,1fr);padding:48px 48px 40px 32px}
+  .pane{padding-right:48px}
+  .side{padding-left:32px}
+}
+@media (max-width:860px){
+  .shell{display:block}
+  .side{position:static;height:auto;padding:24px 20px 0}
+  .side .logo{margin-top:48px}
+  .intro-l{margin-top:40px}
+  .contact-l{margin-top:24px}
+  .pane{padding:56px 20px 0}
+  .more{padding:56px 0 72px}
+  .arch .row{grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px}
+  .arch .row .fm,.arch .row .rl{display:none}
+  #about .about{grid-template-columns:1fr}
+  .view{display:flex;flex-direction:column;padding:24px 20px 32px}
+  .v-nav{order:0}
+  .v-logo{order:1;margin-top:40px}
+  .v-media{order:2;margin-top:32px;align-self:stretch}
+  .vinfo{align-self:stretch}
+  .vinfo{order:3;margin-top:32px;padding-bottom:40px}
+  .v-contact{order:4;align-self:flex-start}
+  .v-cr{order:5;margin-top:12px;align-self:flex-start}
+  .vinfo dl.parts{grid-template-columns:1fr;gap:0}
+  .vinfo dl.parts dd{margin-bottom:10px}
+}
+@media (max-width:560px){
+  nav.main{gap:28px}
+  .wgrid{grid-template-columns:1fr}
+  .wcol+.wcol{margin-top:28px}
+  .strip{grid-auto-columns:calc((100% - 16px) / 3)}
+}
 </style>
 <style id="pageRule">@page{size:A4;margin:16mm 17mm}</style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="mark" href="#top" id="mark"></a>
+<!-- 메인: 왼쪽(메뉴 · 이름 · 소개 · 연락처, 화면에 고정) + 오른쪽(작업 · Archive / about / download) -->
+<div class="shell" id="top">
+  <aside class="side">
     <nav class="main" aria-label="주요 메뉴">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#documents">Download</a>
+      <a href="#work" data-page="work">work</a>
+      <a href="#about" data-page="about">about</a>
+      <a href="#documents" data-page="documents">download</a>
     </nav>
+    <a class="logo" href="#work" aria-label="처음 화면으로"><h1 class="word" id="word"></h1></a>
+    <p class="role-l" id="roleL"></p>
+    <div class="intro-l" id="introText"></div>
+    <div class="contact-l" id="contact"></div>
+  </aside>
+  <main class="pane">
+    <section id="work" class="page" data-page="work">
+      <div class="wgrid" id="indexList"></div>
+      <div class="more"><a href="#archive" id="moreBtn" aria-label="Archive 보기"><svg viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><polyline points="1,1 15,15 29,1"/></svg></a></div>
+      <div class="arch" id="archive">
+        <h2 class="pane-h">Archive</h2>
+        <div id="archiveList"></div>
+      </div>
+    </section>
+    <section id="about" class="page" data-page="about" hidden>
+      <h2 class="pane-h">About</h2>
+      <div class="about" id="aboutGrid"></div>
+    </section>
+    <section id="documents" class="page" data-page="documents" hidden>
+      <h2 class="pane-h">Download</h2>
+      <div id="docList"></div>
+    </section>
+    <p class="cr" id="copyright"></p>
+  </main>
+</div>
+
+<!-- 작업 상세: 왼쪽 큰 이미지 + 썸네일 줄, 오른쪽 작업 정보 -->
+<div class="view" id="view" hidden>
+  <a class="logo v-logo" href="#work" aria-label="처음 화면으로" id="vLogo"></a>
+  <nav class="main v-nav" aria-label="주요 메뉴">
+    <a href="#work" aria-current="page">work</a>
+    <a href="#about">about</a>
+    <a href="#documents">download</a>
+  </nav>
+  <div class="v-media">
+    <div class="stage-v" id="vStage"></div>
+    <div class="strip" id="vStrip"></div>
   </div>
-</header>
-
-<main id="top">
-  <div class="hero-pin" id="heroPin"><div class="hero wrap" id="hero">
-    <h1 class="word" id="word"></h1>
-    <div class="hero-meta">
-      <div class="who" id="who"></div>
-      <div class="say"><p id="introText"></p><p class="skills" id="skills"></p></div>
-      <div class="go contact" id="contact"></div>
-    </div>
-  </div></div>
-
-  <section id="work" class="wrap">
-    <div class="sec-head">
-      <h2>Selected Work</h2>
-    </div>
-    <div class="index" id="indexList"></div>
-  </section>
-
-  <section id="archive" class="wrap">
-    <div class="sec-head"><h2>Archive</h2></div>
-    <div class="split"><div class="body" id="archiveList"></div></div>
-  </section>
-
-  <section id="about" class="wrap">
-    <div class="sec-head"><h2>About</h2></div>
-    <div class="split"><div class="body about" id="aboutGrid"></div></div>
-  </section>
-
-  <section id="documents" class="wrap">
-    <div class="sec-head"><h2>Download</h2></div>
-    <div class="split"><div class="body" id="docList"></div></div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="cr" id="copyright"></div>
-  </div>
-</footer>
+  <div class="vinfo" id="vInfo"></div>
+  <p class="cr v-cr" id="vCopy"></p>
+  <div class="contact-l v-contact" id="vContact"></div>
+</div>
 
 <div class="peek" id="peek" aria-hidden="true"></div>
 
@@ -568,6 +712,7 @@ const DOCS = [
   { id: "portfolio", ko: "포트폴리오", en: "Portfolio", desc: (S.downloads || {}).portfolio || "", page: "@page{size:320mm 180mm;margin:0}" }
 ];
 
+const pad3 = n => String(n).padStart(3, "0");
 const lookup = ref => { const [set, i] = ref.split(":"); return S[set][i]; };
 /* 사이트에는 기간 대신 연도만, 진행 중이면 "2026 (WIP)" */
 /* 화면용: (WIP)를 따로 감싸서 휴대폰에서는 연도 아래 줄로 */
@@ -621,7 +766,7 @@ function tile(w, ref, meta, cls) {
    2) 스크롤을 내리면 이름이 올라가며 글자마다 다른 깊이로 초점이 나가고, 올리면 다시 맞음 */
 function rackFocus() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const w = $("word"), chs = [...w.querySelectorAll(".ch")];
+  const w = $("word"), chs = [...document.querySelectorAll(".word .ch")];
   const depth = chs.map((_, i) => [.55, .2, .9, .35, .75, .1, .6, .95, .3, .8, .45, .15][i % 12]);
   const t0 = performance.now(), INTRO = 1500;
   const ss = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
@@ -629,7 +774,7 @@ function rackFocus() {
   const draw = now => {
     raf = 0;
     const top = w.getBoundingClientRect().top + window.scrollY;
-    const p = ss(window.scrollY / (top + w.offsetHeight * .9));
+    const p = 0;   // 이름이 화면에 고정돼 있어서 스크롤로는 흐려지지 않음
     const it = (now ?? performance.now()) - t0;
     chs.forEach((c, i) => {
       const d = depth[i];
@@ -646,31 +791,49 @@ function rackFocus() {
   raf = requestAnimationFrame(draw);
 }
 
+/* 메인 그리드에 놓인 작업 찾기: 제목 앞부분으로 (Selected Work · Archive 모두) */
+const allRefs = () => [
+  ...["commercial", "original"].flatMap(set => (S[set] || []).map((w, i) => [set + ":" + i, w])),
+  ...(S.archive || []).map((a, i) => [ "archive:" + i, a ]).filter(([, a]) => !a.work)
+];
+const findRef = t => allRefs().find(([, w]) => (w.title || "").startsWith(t));
+const gridCols = () => (S.mainGrid || [[], []]).map(col => col.map(findRef).filter(Boolean));
+const onGrid = () => new Set(gridCols().flat().map(([r]) => r));
+/* 작업 번호: 메인 그리드 순서(왼쪽 열 → 오른쪽 열이 아니라, 위에서부터 엇갈려 읽는 순서) */
+function gridNumbers() {
+  const cols = gridCols(), out = new Map(); let n = 0;
+  for (let i = 0; i < Math.max(...cols.map(c => c.length), 0); i++) cols.forEach(c => { if (c[i]) out.set(c[i][0], pad3(++n)); });
+  return out;
+}
+const nameHtml = () => S.nameEn.split(" ").map(l => `<span class="ln" aria-hidden="true">${[...l].map(c => `<span class="ch">${esc(c)}</span>`).join("")}</span>`).join("");
+function contactHtml() {
+  return [
+    ["E.", S.email, S.email && "mailto:" + S.email],
+    ["IG.", S.instagram && "@" + S.instagram, S.instagram && "https://www.instagram.com/" + S.instagram + "/"]
+  ].filter(r => r[1]).map(([k, v, h]) => `<span class="k">${k}</span><a href="${esc(h)}" target="_blank" rel="noopener">${esc(v)}</a>`).join(`<span class="sep">/</span>`);
+}
 function renderSite() {
-  $("mark").textContent = S.nameEn;
-  /* 글자마다 span으로 나눠서 랙 포커스(스크롤하면 초점이 나감)에 씀 */
-  const [l1, ...rest] = S.nameEn.split(" ");
   $("word").setAttribute("aria-label", S.nameEn);
-  $("word").innerHTML = [l1, rest.join(" ")].map(l => `<span class="ln" aria-hidden="true">${[...l].map(c => c === " " ? " " : `<span class="ch">${esc(c)}</span>`).join("")}</span>`).join("");
+  $("word").innerHTML = nameHtml();
+  $("vLogo").innerHTML = `<span class="word" aria-label="${esc(S.nameEn)}">${nameHtml()}</span>`;
   rackFocus();
-  $("who").innerHTML = `${esc(S.name)}<span>${esc(S.role)}</span>`;
-  $("introText").textContent = S.intro;
-  $("skills").textContent = (S.skills || []).filter(Boolean).join("  ·  ");
-  /* 연락처: 라벨 + 값 두 줄 */
-  $("contact").innerHTML = [
-    ["Email", S.email, S.email && "mailto:" + S.email],
-    ["Instagram", S.instagram && "@" + S.instagram, S.instagram && "https://www.instagram.com/" + S.instagram + "/"]
-  ].filter(r => r[1]).map(([k, v, h]) => `<span class="k">${k}</span><a class="u" href="${esc(h)}" target="_blank" rel="noopener">${esc(v)}</a>`).join("");
-  $("copyright").textContent = "© " + new Date().getFullYear() + " " + S.nameEn;
+  $("roleL").textContent = S.roleSite || S.role;
+  $("introText").innerHTML = (S.introSite || [S.intro]).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("");
+  $("contact").innerHTML = $("vContact").innerHTML = contactHtml();
+  $("copyright").textContent = $("vCopy").textContent = "© " + new Date().getFullYear() + " " + S.nameEn;
 
-  /* Selected Work: commercial + original, 진행 중 → 최근 순 */
-  const all = sortedWorks().filter(([, w]) => !w.archived);
-  $("indexList").innerHTML = all.map(([ref, w]) => `
-    <a class="index-row tile-link" href="${esc(linkOf(w) || "#work")}" target="_blank" rel="noopener" data-ref="${ref}" data-img="${esc(imageOf(w))}">
-      <span class="c1">${esc(w.format)}</span><span class="c2">${esc(w.title)}</span><span class="c3">${esc(w.client)}</span><span class="c4">${yrH(w)}</span>
-    </a>`).join("");
+  /* 오른쪽 작업 2열: 메인 이미지(cover) 원본 비율 그대로 */
+  const nums = gridNumbers();
+  $("indexList").innerHTML = gridCols().map(col => `<div class="wcol">${col.map(([ref, w]) => {
+    const img = w.cover || imageOf(w), yt = !w.cover && /i\.ytimg\.com/.test(img);
+    return `<a class="wtile" href="#view/${esc(ref)}" data-ref="${esc(ref)}">
+      <div class="wimg${yt ? " yt" : ""}">${img ? `<img alt="" loading="lazy" src="${esc(img)}">` : `<span class="ph">${esc(w.format)}</span>`}</div>
+      <div class="wmeta"><span class="no">${nums.get(ref) || ""}</span><span class="cl">${esc(w.client || "")}</span><span class="fm">${esc(w.format || "")}</span></div>
+      <div class="wtitle">${esc(w.title.replace(/^\[[^\]]+\]\s*/, ""))}${/WIP/.test(w.period || "") ? ` <span class="wip">(WIP)</span>` : ""}</div>
+    </a>`; }).join("")}</div>`).join("");
 
-  $("archiveList").innerHTML = archiveRows().map(([ref, a]) => {
+  const placed = onGrid();
+  $("archiveList").innerHTML = archiveRows().filter(([ref]) => !placed.has(ref)).map(([ref, a]) => {
     const href = linkOf(a);
     const cells = `<span class="yr">${yrH(a)}</span><span class="ti">${esc(a.archiveTitle || a.title)}</span><span class="fm">${esc(a.format)}</span><span class="rl">${esc(a.role)}</span>`;
     /* 소개 · 담당 업무 · 여러 편이 있는 항목은 Selected Work처럼 미리보기 + 상세 화면 */
@@ -694,7 +857,7 @@ function renderSite() {
       <a class="btn" href="#${d.id}" data-print="1">${label} <span aria-hidden="true">↓</span></a>
     </div>`).join("");
 
-  noImgOnError(document.querySelector("main"));
+  noImgOnError(document.querySelector(".pane"));
 }
 
 /* Index에서 마우스를 올리면 썸네일 미리보기 */
@@ -866,9 +1029,103 @@ function showMedia(w, parent, others, pick) {
 }
 document.addEventListener("click", e => {
   const a = e.target.closest("a[data-ref]");
-  if (!a || typeof dlg.showModal !== "function") return;
+  if (!a) return;
   e.preventDefault();
-  openDetail(lookup(a.dataset.ref));
+  lastWorkY = window.scrollY;
+  location.hash = "view/" + a.dataset.ref;
+});
+let lastWorkY = null;
+$("moreBtn").addEventListener("click", e => { e.preventDefault(); $("archive").scrollIntoView({ behavior: "smooth" }); });
+
+/* ============ 작업 상세 ============ */
+function slidesOf(w) {
+  const out = [], seen = new Set();
+  const add = (ep, src, kind, cap) => { if (!src || seen.has(src)) return; seen.add(src); out.push({ ep, src, kind, cap: cap || "" }); };
+  const pics = list => (list || []).map(pic).filter(x => x && x.src);
+  if ((w.episodes || []).length) {
+    w.episodes.forEach((ep, k) => {
+      const img = (k === 0 && w.cover && !w.groups) ? w.cover : imageOf(ep);
+      if (img) add(ep, img, "video", ep.title); else if (linkOf(ep)) out.push({ ep, src: "", kind: "video", cap: ep.title });
+      pics(ep.stills).forEach(x => add(ep, x.src, "still", x.caption));
+    });
+  } else add(null, w.cover || imageOf(w), "video", "");
+  [...pics(w.stills), ...pics(w.behind), ...pics(w.process)].forEach(x => add(null, x.src, "still", x.caption));
+  return out;
+}
+let V = null;
+function openView(ref, w) {
+  const no = gridNumbers().get(ref) || "";
+  V = { ref, w, no, slides: slidesOf(w), at: 0, playing: false };
+  const ar = w.ratio || "16/9";
+  $("vStage").style.setProperty("--ar", ar);
+  $("vStrip").style.setProperty("--ar", ar);
+  $("vStrip").innerHTML = V.slides.map((sl, i) => `<button type="button" class="${sl.ep && sl.ep.vertical && sl.kind === "video" ? "v" : ""}" data-i="${i}" aria-label="${esc(sl.cap || w.title)}">${sl.src ? `<img alt="" loading="lazy" src="${esc(sl.src)}">` : ""}</button>`).join("");
+  $("vStrip").hidden = V.slides.length < 2;
+  noImgOnError($("vStrip"));
+  showSlide(0);
+}
+function vBase(ep) {
+  const w = V.w, grp = ep && w.groups && w.groups[ep.group];
+  return grp ? { ...w, ...Object.fromEntries(Object.entries(grp).filter(([, v]) => v && (!Array.isArray(v) || v.length))) } : w;
+}
+function showSlide(i) {
+  const n = V.slides.length;
+  if (!n) { $("vStage").innerHTML = ""; renderVInfo(null); return; }
+  V.at = (i + n) % n; V.playing = false;
+  const sl = V.slides[V.at], target = sl.ep || V.w;
+  const canPlay = sl.kind === "video" && (target.yt || linkOf(target));
+  $("vStage").innerHTML = `${sl.src ? `<img alt="" src="${esc(sl.src)}">` : ""}
+    ${canPlay ? `<button class="play" type="button" id="vPlay">${target.yt && !framed ? "Play ▶" : esc(target.platform || "Watch") + " ↗"}</button>` : ""}
+    ${sl.cap && sl.kind === "still" ? `<span class="scap">${esc(sl.cap)}</span>` : ""}
+    ${n > 1 ? `<button class="nav p" type="button" aria-label="이전">‹</button><button class="nav n" type="button" aria-label="다음">›</button>` : ""}`;
+  noImgOnError($("vStage"));
+  $("vStrip").querySelectorAll("button").forEach(b => b.setAttribute("aria-current", String(Number(b.dataset.i) === V.at)));
+  renderVInfo(sl);
+}
+function playSlide() {
+  const sl = V.slides[V.at], target = (sl && sl.ep) || V.w;
+  if (!target.yt || framed) { const l = linkOf(target); if (l) window.open(l, "_blank", "noopener"); return; }
+  V.playing = true;
+  $("vStage").innerHTML = `<iframe title="${esc(target.title)}" src="https://www.youtube-nocookie.com/embed/${esc(target.yt)}?rel=0&autoplay=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+}
+function renderVInfo(sl) {
+  const w = V.w, ep = sl && sl.ep, b = vBase(ep);
+  const target = ep || w, link = linkOf(target);
+  const watch = target.yt ? `<button class="watch" type="button" id="vWatch">Play film</button>` : (link ? `<a class="watch" href="${esc(link)}" target="_blank" rel="noopener">${esc(target.platform || "Watch")} ↗</a>` : "");
+  const rows = [[b.metaLabel || "Client", b.metaValue || b.client], ["Role", b.role], ["Period", b.period || b.year], ["Format", ep && ep.format ? ep.format : b.format]].filter(r => r[1]);
+  const parts = (b.parts || []).filter(([, t]) => t);
+  const about = b.summary || b.desc || "";
+  const credits = parseCredits((ep && ep.credits) || b.credits || "");
+  $("vInfo").innerHTML = `
+    <div class="no">${esc(V.no)}</div>
+    <div class="hd"><div><h2>${esc(w.title)}</h2>${ep && (w.episodes || []).length > 1 ? `<div class="ep">${esc(ep.title)}</div>` : ""}</div>${watch}</div>
+    <dl class="meta">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+    ${parts.length ? `<div class="blk"><div class="lab">My Part</div><dl class="parts">${parts.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join("")}</dl></div>`
+      : (b.focus || (b.tasks || []).length ? `<div class="blk"><div class="lab">My Part</div>${b.focus ? `<p class="focus">${esc(b.focus)}</p>` : ""}${(b.tasks || []).length ? `<ul>${b.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div>` : "")}
+    ${about ? `<div class="blk txt"><div class="lab">About</div>${about.split(/\n+/).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
+    ${b.insight ? `<div class="blk txt"><div class="lab">Insight</div>${b.insight.split(/\n+/).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
+    <div class="ft">${credits.length ? `<button class="tg" type="button" id="vCr">(credits)</button>` : "<span></span>"}<a class="close" href="#work">(close)</a></div>
+    ${credits.length ? `<div class="crl" id="vCrList" hidden>${credits.map(x => `${x.h ? `<div class="h">${esc(x.h)}</div>` : ""}${x.rows.map(([r, nm]) => `<div>${r ? esc(r) + " : " : ""}${meMark(nm)}</div>`).join("")}`).join("")}</div>` : ""}`;
+}
+$("vStage").addEventListener("click", e => {
+  if (e.target.closest(".nav.p")) return showSlide(V.at - 1);
+  if (e.target.closest(".nav.n")) return showSlide(V.at + 1);
+  if (e.target.closest("#vPlay")) return playSlide();
+});
+$("vStrip").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) showSlide(Number(b.dataset.i)); });
+$("vInfo").addEventListener("click", e => {
+  if (e.target.closest("#vWatch")) {
+    const sl = V.slides[V.at];
+    if (sl && sl.kind !== "video") { const k = V.slides.findIndex(x => x.kind === "video" && x.ep === sl.ep); if (k > -1) showSlide(k); }
+    playSlide();
+  }
+  if (e.target.closest("#vCr")) { const l = $("vCrList"); if (l) l.hidden = !l.hidden; }
+});
+document.addEventListener("keydown", e => {
+  if ($("view").hidden || !V || V.playing) return;
+  if (e.key === "ArrowLeft") showSlide(V.at - 1);
+  if (e.key === "ArrowRight") showSlide(V.at + 1);
+  if (e.key === "Escape") location.hash = "work";
 });
 $("dClose").addEventListener("click", () => dlg.close());
 $("crMore").addEventListener("click", () => {
@@ -989,7 +1246,6 @@ function careerDoc() {
    긴 소개(desc)는 사이트 상세 화면과 경력기술서에서 봅니다.
    메인 썸네일과 스틸컷이 원본 화면비 그대로 들어갑니다(자르지 않음). */
 const srcOf = x => pic(x) && pic(x).src;
-const pad3 = n => String(n).padStart(3, "0");
 const shortLink = u => String(u).replace(/^https?:\/\/(www\.)?/, "").replace(/^youtube\.com\/watch\?v=/, "youtu.be/").replace(/\/$/, "");
 const briefOf = p => p.brief || (String(p.desc || "").split(/\n+/)[0].match(/[^.!?]+[.!?]+/g) || []).slice(0, 2).join("").trim();
 const wFoot = (no, link) => `<div class="w-foot"><span>${pad3(no)}</span><span>${esc(S.nameEn)} · ${esc(S.role)}</span><span>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(shortLink(link))}</a>` : `<a href="https://${esc(S.siteUrl)}" target="_blank" rel="noopener">${esc(S.siteUrl)}</a>`}</span></div>`;
@@ -1145,11 +1401,24 @@ function route() {
     document.body.classList.remove("doc-mode");
     $("docView").hidden = true;
     document.title = "parkjeongwoo";
-    const target = id && document.getElementById(id);
-    if (target) target.scrollIntoView();
+    /* 작업 상세(view/…) · work · about · download은 같은 틀 안에서 화면만 바꿈 */
+    const ref = id.startsWith("view/") && decodeURIComponent(id.slice(5));
+    const vw = ref && /^(commercial|original|archive):\d+$/.test(ref) && lookup(ref);
+    $("view").hidden = !vw; $("top").hidden = !!vw;
+    if (vw) { openView(ref, vw); window.scrollTo(0, 0); return; }
+    $("vStage").innerHTML = "";
+    const page = id === "about" || id === "documents" ? id : "work";
+    document.querySelectorAll(".pane .page").forEach(sec => { sec.hidden = sec.dataset.page !== page; });
+    document.querySelectorAll(".side nav.main a").forEach(a => {
+      if (a.dataset.page === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    if (id === "archive") $("archive").scrollIntoView();
+    else if (page === "work" && lastWorkY != null) { const y = lastWorkY; lastWorkY = null; requestAnimationFrame(() => window.scrollTo(0, y)); }
+    else window.scrollTo(0, 0);
     return;
   }
   document.body.classList.add("doc-mode");
+  $("view").hidden = true; $("top").hidden = false;
   $("docView").hidden = false;
   $("pageRule").textContent = doc.page;
   document.title = S.name + "_" + doc.ko;
