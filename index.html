@@ -1481,7 +1481,7 @@ function portfolioDoc() {
     <div class="w-ttl">Profile</div>
     <div class="w-pro">
       <div>${blk("Education", (S.education || []).map(e => pr(String(e.period).replace(" – ", " –\n"), e.school + " " + e.major, [e.second && "복수전공 · " + e.second, e.gpa && "GPA " + e.gpa].filter(Boolean).join("\n"))).join(""))}
-        ${blk("Training", (S.training || []).map(t => pr(t.year, t.name, t.issuer)).join(""))}</div>
+        ${blk("Training", (S.training || []).map(t => { /* 괄호 안 과정 이름은 아래 작은 줄로 (한 줄에 들어가게) */ const m = String(t.name).match(/^(.*?)\s*\(([^)]+)\)\s*(.*)$/); return m ? pr(t.year, (m[1] + " " + m[3]).trim(), join([m[2], t.issuer])) : pr(t.year, t.name, t.issuer); }).join(""))}</div>
       <div>${blk("Awards", (S.awards || []).map(a => pr(a.year, a.name, a.detail)).join(""))}</div>
       <div>${blk("Certificates", byYear((S.certificates || []).filter(c => !c.lang)).map(c => pr(String(c.date).slice(0, 4), c.name, c.detail)).join(""))}</div>
       <div>${blk("Language", byYear((S.certificates || []).filter(c => c.lang)).map(c => pr(String(c.date).slice(0, 4), c.name, c.detail)).join(""))}
