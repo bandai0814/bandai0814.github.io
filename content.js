@@ -66,14 +66,16 @@ window.SITE = {
         mainGrid   오른쪽 작업 배치: [왼쪽 열, 오른쪽 열]. 작업 제목의 앞부분만 적어도 됨 (Archive 작업도 넣을 수 있음)
         작업마다 cover = 메인 이미지(원본 비율 그대로), ratio = 상세 화면 큰 이미지 칸 비율(기본 16/9)
         parts = My Part [단계, 내용], summary = About 한두 줄, insight = Insight ── */
-  roleSite: "producer",
+  roleSite: "producer · assistant director",
+  // 소개글 위에 굵게 들어가는 한 줄
+  headline: "계획이 무너진 자리에서도, 꼭 필요한 컷은 지켜 냅니다.",
   introSite: [
     "후쿠오카에서 뮤직비디오를 찍던 날, 하루뿐인 촬영에 폭풍우가 들이쳤습니다. 현장에서 일본어를 할 줄 아는 사람은 저 하나여서, 콘티 순서를 다시 짜는 동안 한국어와 일본어를 번갈아 써야 했죠. 그날 필요한 컷은 다 찍었습니다. 저는 씨앗을 심는 사람보다 물을 주고 키우는 사람에 가깝습니다.",
     "그래서 촬영 전에는 기대를 내려놓습니다. 날씨든 장비든 계획대로 안 될 거라고 보고 경우의 수부터 깔아 둡니다. 그렇게 해 두면 현장에서 붙잡을 건 하나만 남아요. 이 컷을 왜 찍는지. 익숙한 문법으로 찍더라도 끝에는 반전 하나쯤 남겨 두고 싶습니다."
   ],
   mainGrid: [
-    ["죽은 연인에게로", "YeahFilms Originals", "HS접근성 프로젝트", "제 2 미해결문제"],
-    ["BOOGIENOVA", "親不孝通り", "[LG전자]  BOLD MOVE"]
+    ["죽은 연인에게로", "HS접근성 프로젝트", "BOOGIENOVA"],
+    ["YeahFilms Originals", "親不孝通り", "[LG전자]  BOLD MOVE"]
   ],
 
   // 내가 실제로 하는 일 → 소개 문장 아래 한 줄로 보임 (안 쓰려면 [] 로 비우기)
@@ -174,7 +176,7 @@ Camera Operators | Jeong Yejoon, Ahn Jeongbin, Park Jeongwoo, Lee Yewon, An Dan,
     },
     {
       title: "HS접근성 프로젝트",
-      client: "LG전자", format: "Advertisement", role: "AD · PD",
+      client: "LG전자", format: "Advertisement · Short-form", role: "AD · PD",
       period: "2026.07 – 2026.09", year: "2026", href: "https://www.youtube.com/watch?v=GuMLcztFD-E",
       files: [],
       focus: "기획·연출 및 제작 관리와 현장 운영",
@@ -225,7 +227,7 @@ Art Crew | Yewon Lee`, desc: "일상 속 작은 불편을 덜어주는 LG전자 
       period: "2026.07 – 2026.08", year: "2026", yt: "oEJuHemNzgI",
       files: [],
       focus: "기획·연출 및 현장 운영, 믹스드 미디어 아트워크",
-      cover: "images/boogienova-main.jpg", ratio: "4/3",
+      cover: "images/boogienova-main.jpg",
       parts: [["Pre-production", "컨셉·시놉시스 아이데이션, 줄콘티·스토리보드, 로케 헌팅·타임테이블"], ["Production", "현장 스크립터, 필수 컷·인서트 체크 및 촬영 시간 조율"], ["Post-production", "믹스드 미디어 아트워크 공동 제작, 미술용 한자 서예"]],
       summary: "자신만의 보금자리를 찾아 기묘한 경연에 참가한 소녀의 이야기를 담은 아티스트 유희의 뮤직비디오.",
       insight: "스튜디오, 펜션, 야외까지 세팅 전환이 많은 현장에서는 자료를 두 번 보는 사람이 한 명 있어야 한다. 콘티와 타임테이블을 더블 체크하며 인서트 하나까지 챙긴 덕분에, 후반에서 아트워크를 얹을 소스가 빠짐없이 남았다.",
@@ -304,6 +306,7 @@ Special Thanks | MUSIC BAR SIDE:K`, desc: "후쿠오카 오야후코도리(親�
     },
     {
       title: "제 2 미해결문제 第 2 未解決問題 : //",
+      archiveTitle: "[DMY]  제 2 미해결문제 第 2 未解決問題 : //",   // Archive 목록에서만 이렇게 보임
       client: "데이먼스 이어", format: "Concert Film", role: "AD",
       period: "2026.04 – 2026.06", year: "2026", yt: "chXvY65Dh_g",
       files: [],
@@ -365,7 +368,7 @@ AUDIO MIXING | YU HYUNJIN`, desc: "서소문성지 역사박물관에서 6일간
       client: "YeahFilms", format: "Visual Film · Documentary", role: "Co-Producer · AD",
       // 포트폴리오 PDF: 클라이언트 작업이 아니므로 'Client' 칸 대신 이 이름과 내용으로 보임
       metaLabel: "Project", metaValue: "Self-initiated · YeahFilms",
-      cover: "images/yeahfilms-main.jpg", ratio: "4/3",
+      cover: "images/yeahfilms-main.jpg",
       period: "2024.09 – 2026.06", year: "2024 – 2026", href: "https://www.youtube.com/@yeahfilm",
       files: [],
       tasks: [], credits: "", desc: "", result: "",
@@ -465,8 +468,9 @@ TA | 정재영
      보통은 목록으로만 보이고 Watch로 영상 링크가 열림.
      desc · tasks · episodes를 적은 항목은 Selected Work처럼 마우스를 올리면 썸네일, 누르면 상세 화면 */
   archive: [
+    { work: "제 2 미해결문제" },   // Selected Work 쪽 내용을 Archive 맨 위에 보여줌 (상세 화면 있음)
     {
-      year: "2026", title: "[LG전자]  BOLD MOVE 아카이빙 필름", client: "LG전자", format: "Archive Film", role: "AD · PD",
+      year: "2026", title: "[LG전자]  BOLD MOVE 아카이빙 필름", client: "LG전자", format: "Documentary · Short-form", role: "AD · PD",
       period: "2026.04 – 2026.12",
       focus: "기획·연출, 인터뷰 구성 및 촬영 현장 운영",
       cover: "images/boldmove-long.jpg",

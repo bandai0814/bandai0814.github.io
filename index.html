@@ -359,7 +359,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .w-end li::before{content:"* "}
 
 /* ---------- mode switching ---------- */
-body.doc-mode header, body.doc-mode main, body.doc-mode footer{display:none}
+body.doc-mode header, body.doc-mode footer{display:none}
 
 @media (max-width:960px){
   .h-role{display:none}
@@ -450,29 +450,34 @@ body.doc-mode header, body.doc-mode main, body.doc-mode footer{display:none}
 }
 /* =====================================================================
    2026-12 레이아웃
-   메인: 왼쪽 41% 고정(메뉴 · 이름 · producer · 소개 · 연락처), 오른쪽 작업 2열(원본 비율, 엇갈림)
-   상세: 왼쪽 위 이름, 가운데 왼쪽 큰 이미지 + 썸네일 줄, 오른쪽 메뉴와 작업 정보
+   메인: 왼쪽 41.7% 고정(메뉴 · 이름 · 역할 · 한 줄 · 소개 · 연락처), 오른쪽 작업 2열(원본 비율, 엇갈림)
+   상세: 왼쪽 고정(메뉴 · 이름 · 큰 이미지 · 편 목록 · 썸네일 줄), 오른쪽 작업 정보
+   메뉴와 이름은 두 화면에서 같은 자리
    ===================================================================== */
-body.doc-mode .shell,body.doc-mode .view{display:none}
+body{margin:0}
 .page[hidden],.view[hidden],.shell[hidden]{display:none !important}
 .shell{display:grid;grid-template-columns:41.7% minmax(0,1fr);min-height:100vh}
 .side{position:sticky;top:0;box-sizing:border-box;height:100vh;height:100svh;display:flex;flex-direction:column;padding:64px 24px 44px 48px;min-width:0}
-nav.main{display:flex;gap:44px;font-size:14px;justify-content:flex-start}
+nav.main{display:flex;gap:44px;font-size:14px;justify-content:flex-start;line-height:1.6}
 nav.main a{color:var(--muted);transition:color .2s ease}
 nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
-.logo{display:inline-block;align-self:flex-start;color:var(--fg)}
+.logo{display:inline-block;align-self:flex-start;color:var(--fg);transition:opacity .2s ease}
 .word{margin:0;font-size:26px;font-weight:700;line-height:1.05;letter-spacing:-.02em;text-transform:uppercase}
-.side .logo{margin-top:92px}
-.role-l{margin:14px 0 0;font-size:14px}
-.intro-l{margin-top:96px;max-width:34em;font-size:13.5px;line-height:1.95;color:var(--muted)}
+.side .logo,.v-left .logo{margin-top:36px}
+.role-l{margin:14px 0 0;font-size:14.7px}
+.headline{margin:80px 0 0;max-width:34em;font-size:15px;font-weight:600;line-height:1.6;color:var(--fg)}
+.headline:empty{display:none}
+.intro-l{margin-top:18px;max-width:34em;font-size:13.5px;line-height:1.95;color:var(--muted)}
 .intro-l p{margin:0 0 16px}
 .contact-l{margin-top:auto;display:flex;flex-wrap:wrap;align-items:baseline;font-size:14px;color:var(--muted)}
 .contact-l .k{margin-right:.5em}
-.contact-l a{color:var(--fg)}
-.contact-l a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.contact-l a{color:var(--fg);transition:opacity .2s ease}
 .contact-l .sep{padding:0 .7em}
-.pane{min-width:0;padding:64px 104px 0 0}
+.pane{min-width:0;padding:64px 104px 0 88px;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;box-sizing:border-box}
 .pane section{padding-block:0}
+/* 저작권: 오른쪽 아래 끝 (왼쪽 연락처와 같은 높이) */
+.cr{font-size:13px;color:var(--muted)}
+.pane .cr{margin:auto 0 0;padding:48px 0 44px;text-align:right}
 /* 작업 그리드: 2열, 각 열에 원본 비율 그대로 쌓음 → 높이 차이로 엇갈림 */
 .wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;align-items:start}
 .wcol{display:flex;flex-direction:column;gap:28px;min-width:0}
@@ -486,60 +491,72 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 .wmeta .no{font-variant-numeric:tabular-nums}
 .wmeta .cl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wmeta .fm{text-align:right;white-space:nowrap}
-.wtitle{margin-top:3px;font-size:13.5px;line-height:1.45}
-.wtitle .wip{color:var(--muted)}
-a.wtile:hover .wtitle{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-/* Archive로 내려가는 꺾쇠 */
-.more{display:flex;justify-content:center;padding:96px 0 120px}
-.more a{display:flex;padding:12px;color:var(--fg);opacity:.7;transition:opacity .2s ease}
-.more a:hover{opacity:1}
-.more svg{width:30px;height:16px;animation:bob 1.8s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.wtitle{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:3px;font-size:13.5px;line-height:1.45}
+.wtitle .wip,.wtitle .cnt{color:var(--muted)}
+.wtitle .cnt{flex:none;font-size:12.5px}
 .pane-h{margin:0 0 14px;font-size:13px;font-weight:400;color:var(--muted)}
-.arch{padding-bottom:120px}
-.arch .row{grid-template-columns:52px minmax(0,1fr) 150px 120px 64px;gap:12px;font-size:13.5px;padding-block:13px;border-top:1px solid var(--line);border-bottom:0}
+.arch{margin-top:112px}
+.arch .row{grid-template-columns:52px minmax(0,1fr) 150px 120px 64px;gap:12px;font-size:13.5px;padding-block:13px;border-top:1px solid var(--line);border-bottom:0;transition:opacity .2s ease}
 .arch .row:last-child{border-bottom:1px solid var(--line)}
 .arch .row .yr,.arch .row .ti,.arch .row .fm,.arch .row .rl,.arch .row .go{grid-column:auto;grid-row:auto;text-align:left}
 .arch .row .go{white-space:nowrap;text-align:right !important}
-.arch a.row:hover .ti{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 #about .about{grid-template-columns:1fr 1fr;gap:48px 24px}
-#about,#documents{padding-bottom:120px}
-#documents .doc{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
-#documents .doc .ko{grid-column:1}
-#documents .doc .ds{grid-column:1;grid-row:2}
-#documents .doc .btn{grid-column:2;grid-row:1 / 3}
-.pane .cr{margin:0;padding:0 0 44px;font-size:13px;color:var(--muted)}
+/* 마우스를 올리면 밑줄 대신 흐려짐 */
+.shell a,.view a,.view button,#docView a{text-decoration:none !important}
+@media (hover:hover){
+  .contact-l a:hover,.logo:hover,.arch a.row:hover,.arch .row a.go:hover,.vinfo .watch:hover,.vinfo .tg:hover,.vinfo .close:hover,#docView .back:hover{opacity:.45}
+}
+/* ---------- 다운로드: 지금 화면 위에 문서 창을 띄움 ---------- */
+@media screen{
+  #docView{position:fixed;inset:0;z-index:50;overflow:auto;overscroll-behavior:contain}
+  body.doc-mode{overflow:hidden}
+}
 /* ---------- 상세 화면 ---------- */
-.view{display:grid;grid-template-columns:112px minmax(0,1.04fr) 80px minmax(0,1fr);grid-template-rows:auto 1fr auto;min-height:100vh;min-height:100svh;box-sizing:border-box;padding:64px 104px 44px 48px}
-.v-logo{grid-column:1 / 3;grid-row:1}
-.v-logo .word{font-size:26px}
-.view nav.v-nav{grid-column:4;grid-row:1;align-self:start}
-.v-media{grid-column:2;grid-row:2;align-self:start;margin-top:88px;min-width:0}
-.vinfo{grid-column:4;grid-row:2;align-self:start;margin-top:88px;padding-bottom:64px;font-size:13.5px;line-height:1.7;min-width:0}
-.v-cr{grid-column:1 / 3;grid-row:3;align-self:end;margin:0;font-size:13px;color:var(--muted)}
-.v-contact{grid-column:4;grid-row:3;align-self:end;margin:0}
-.stage-v{position:relative;background:var(--tile);aspect-ratio:var(--ar,16/9);overflow:hidden}
+.view{display:grid;grid-template-columns:minmax(0,55.5%) minmax(0,1fr);min-height:100vh;min-height:100svh}
+.v-left{position:sticky;top:0;box-sizing:border-box;height:100vh;height:100svh;display:flex;flex-direction:column;padding:64px 80px 32px 48px;min-width:0;overflow-y:auto;scrollbar-width:none}
+.v-left::-webkit-scrollbar{display:none}
+.v-media{margin:40px 0 0 112px;min-width:0}
+.v-right{box-sizing:border-box;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding:var(--vtop,250px) 104px 0 0;min-width:0}
+.vinfo{font-size:13.5px;line-height:1.7;min-width:0}
+.v-right .cr{margin:auto 0 0;padding:64px 0 44px;text-align:right}
+.stage-v{position:relative;background:var(--tile);aspect-ratio:16/9;overflow:hidden}
 .stage-v img,.stage-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:var(--bg)}
 .stage-v .nav{position:absolute;top:0;bottom:0;width:16%;display:flex;align-items:center;padding:0 14px;border:0;background:none;color:#fff;font:inherit;font-size:26px;line-height:1;cursor:pointer;opacity:.7;text-shadow:0 0 8px rgba(0,0,0,.6)}
 .stage-v .nav:hover{opacity:1}
 .stage-v .nav.p{left:0;justify-content:flex-start}
 .stage-v .nav.n{right:0;justify-content:flex-end}
-.stage-v .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 18px;border:1px solid rgba(255,255,255,.75);background:rgba(0,0,0,.3);color:#fff;font:inherit;font-size:13px;cursor:pointer}
-.stage-v .play:hover{background:rgba(0,0,0,.5)}
+.stage-v .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 18px;border:1px solid rgba(255,255,255,.75);background:rgba(0,0,0,.3);color:#fff;font:inherit;font-size:13px;cursor:pointer;transition:opacity .2s ease}
+.stage-v .play:hover{opacity:.7}
+.stage-v .soon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted)}
+.stage-v .cnt{position:absolute;right:12px;bottom:10px;font-size:12px;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
+.logo .word{display:block}
 .stage-v .scap{position:absolute;left:12px;bottom:10px;font-size:12px;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.7)}
+/* 여러 편: 편 목록 (유형별 묶음) */
+.eprow{display:flex;flex-direction:column;gap:18px;margin-top:20px}
+.eprow[hidden]{display:none}
+.epg{display:flex;flex-direction:column;gap:8px}
+.epg .gl{font-size:12px;color:var(--fg)}
+.epg .gl span{color:var(--muted);margin-left:6px}
+.epl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 8px}
+.epb{min-width:0;display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer;opacity:.45;transition:opacity .2s ease}
+.epb:hover,.epb[aria-current="true"]{opacity:1}
+.epb .t{position:relative;aspect-ratio:16/9;background:var(--tile);overflow:hidden}
+.epb .t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.epb.v .t img{object-fit:contain}
+.epb .t .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}
+.epb .n{font-size:12px;line-height:1.35}
 .strip{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px) / 4);gap:8px;margin-top:16px;overflow-x:auto;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .strip[hidden]{display:none}
-.strip button{position:relative;padding:0;border:0;background:var(--tile);aspect-ratio:var(--ar,16/9);overflow:hidden;cursor:pointer;opacity:.45;transition:opacity .2s ease}
+.strip button{position:relative;padding:0;border:0;background:var(--tile);aspect-ratio:16/9;overflow:hidden;cursor:pointer;opacity:.45;transition:opacity .2s ease}
 .strip button:hover,.strip button[aria-current="true"]{opacity:1}
 .strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .strip .v img{object-fit:contain}
-.vinfo .no{font-size:14px;font-variant-numeric:tabular-nums}
+.vinfo .no{font-size:14px;font-variant-numeric:tabular-nums;min-height:1.5em}
 .vinfo .hd{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-top:4px}
 .vinfo h2{margin:0;font-size:15px;font-weight:600;line-height:1.45;letter-spacing:-.01em}
 .vinfo .ep{margin-top:2px;color:var(--muted);font-size:13px}
-.vinfo .watch{flex:none;color:var(--fg);background:none;border:0;padding:0;font:inherit;font-size:14px;cursor:pointer}
-.vinfo .watch:hover{text-decoration:underline;text-underline-offset:3px}
+.vinfo .watch{flex:none;color:var(--fg);background:none;border:0;padding:0;font:inherit;font-size:14px;cursor:pointer;transition:opacity .2s ease}
 .vinfo dl.meta{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 0;margin:24px 0 0}
 .vinfo dl.meta dt{color:var(--muted)}
 .vinfo dl.meta dd{margin:0}
@@ -552,46 +569,50 @@ a.wtile:hover .wtitle{text-decoration:underline;text-underline-offset:3px;text-d
 .vinfo .focus{margin:0 0 4px}
 .vinfo .txt p{margin:0 0 .8em;color:#BDBDBD;max-width:38em}
 .vinfo .ft{display:flex;justify-content:space-between;align-items:baseline;margin-top:40px}
-.vinfo .tg{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--fg);cursor:pointer}
-.vinfo .tg:hover,.vinfo .close:hover{text-decoration:underline;text-underline-offset:3px}
-.vinfo .close{color:var(--fg);font-size:14px}
+.vinfo .tg{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--fg);cursor:pointer;transition:opacity .2s ease}
+.vinfo .close{color:var(--fg);font-size:14px;transition:opacity .2s ease}
 .vinfo .crl{margin-top:14px;color:var(--muted);font-size:12.5px;line-height:1.75}
 .vinfo .crl .h{margin-top:8px;color:var(--fg)}
 .vinfo .crl b{color:var(--fg);font-weight:600}
 @media (max-width:1100px){
-  .view{grid-template-columns:48px minmax(0,1fr) 48px minmax(0,1fr);padding:48px 48px 40px 32px}
-  .pane{padding-right:48px}
-  .side{padding-left:32px}
+  .side,.v-left{padding-left:32px}
+  .pane{padding-right:48px;padding-left:48px}
+  .v-left{padding-right:48px}
+  .v-media{margin-left:48px}
+  .v-right{padding-right:48px}
 }
 @media (max-width:860px){
   .shell{display:block}
   .side{position:static;height:auto;padding:24px 20px 0}
-  .side .logo{margin-top:48px}
-  .intro-l{margin-top:40px}
+  .headline{margin-top:40px}
   .contact-l{margin-top:24px}
-  .pane{padding:56px 20px 0}
-  .more{padding:56px 0 72px}
+  .pane{padding:56px 20px 0;min-height:0}
+  .arch{margin-top:72px}
+  .pane .cr{padding:40px 0 32px}
   .arch .row{grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px}
   .arch .row .fm,.arch .row .rl{display:none}
   #about .about{grid-template-columns:1fr}
-  .view{display:flex;flex-direction:column;padding:24px 20px 32px}
-  .v-nav{order:0}
-  .v-logo{order:1;margin-top:40px}
-  .v-media{order:2;margin-top:32px;align-self:stretch}
-  .vinfo{align-self:stretch}
-  .vinfo{order:3;margin-top:32px;padding-bottom:40px}
-  .v-contact{order:4;align-self:flex-start}
-  .v-cr{order:5;margin-top:12px;align-self:flex-start}
+  .view{display:block}
+  .v-left{position:static;height:auto;overflow:visible;padding:24px 20px 0}
+  .v-media{margin:32px 0 0}
+  .v-right{min-height:0;padding:32px 20px 0}
   .vinfo dl.parts{grid-template-columns:1fr;gap:0}
   .vinfo dl.parts dd{margin-bottom:10px}
+  .v-right .cr{padding:48px 0 32px}
 }
 @media (max-width:560px){
   nav.main{gap:28px}
-  /* 휴대폰: 한 줄로, 번호 순서대로 */
+  /* 휴대폰: 한 줄로, 화면에서 읽는 순서대로 */
   .wgrid{display:flex;flex-direction:column;gap:28px}
   .wcol{display:contents}
   .strip{grid-auto-columns:calc((100% - 16px) / 3)}
+  .epl{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+@media print{
+  .shell,.view,.peek{display:none !important}
+  #docView{position:static;overflow:visible}
+}
+
 </style>
 <style id="pageRule">@page{size:A4;margin:16mm 17mm}</style>
 </head>
@@ -602,25 +623,24 @@ a.wtile:hover .wtitle{text-decoration:underline;text-underline-offset:3px;text-d
   <aside class="side">
     <nav class="main" aria-label="주요 메뉴">
       <a href="#work" data-page="work">work</a>
-      <a href="#about" data-page="about">about</a>
-      <a href="#documents" data-page="documents">download</a>
+      <a href="#about" data-page="about">profile</a>
+      <a href="#resume" data-page="documents">download</a>
     </nav>
     <a class="logo" href="#work" aria-label="처음 화면으로"><h1 class="word" id="word"></h1></a>
     <p class="role-l" id="roleL"></p>
+    <p class="headline" id="headline"></p>
     <div class="intro-l" id="introText"></div>
     <div class="contact-l" id="contact"></div>
   </aside>
   <main class="pane">
     <section id="work" class="page" data-page="work">
       <div class="wgrid" id="indexList"></div>
-      <div class="more"><a href="#archive" id="moreBtn" aria-label="Archive 보기"><svg viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><polyline points="1,1 15,15 29,1"/></svg></a></div>
       <div class="arch" id="archive">
         <h2 class="pane-h">Archive</h2>
         <div id="archiveList"></div>
       </div>
     </section>
     <section id="about" class="page" data-page="about" hidden>
-      <h2 class="pane-h">About</h2>
       <div class="about" id="aboutGrid"></div>
     </section>
     <section id="documents" class="page" data-page="documents" hidden>
@@ -631,28 +651,32 @@ a.wtile:hover .wtitle{text-decoration:underline;text-underline-offset:3px;text-d
   </main>
 </div>
 
-<!-- 작업 상세: 왼쪽 큰 이미지 + 썸네일 줄, 오른쪽 작업 정보 -->
+<!-- 작업 상세: 왼쪽(메뉴 · 이름 · 큰 이미지 · 편 목록 · 썸네일 줄, 화면에 고정) + 오른쪽 작업 정보 -->
 <div class="view" id="view" hidden>
-  <a class="logo v-logo" href="#work" aria-label="처음 화면으로" id="vLogo"></a>
-  <nav class="main v-nav" aria-label="주요 메뉴">
-    <a href="#work" aria-current="page">work</a>
-    <a href="#about">about</a>
-    <a href="#documents">download</a>
-  </nav>
-  <div class="v-media">
-    <div class="stage-v" id="vStage"></div>
-    <div class="strip" id="vStrip"></div>
+  <div class="v-left">
+      <nav class="main" aria-label="주요 메뉴">
+        <a href="#work" data-page="work">work</a>
+        <a href="#about" data-page="about">profile</a>
+        <a href="#resume" data-page="documents">download</a>
+      </nav>
+    <a class="logo" href="#work" aria-label="처음 화면으로" id="vLogo"></a>
+    <div class="v-media">
+      <div class="stage-v" id="vStage"></div>
+      <div class="eprow" id="vEps" hidden></div>
+      <div class="strip" id="vStrip"></div>
+    </div>
   </div>
-  <div class="vinfo" id="vInfo"></div>
-  <p class="cr v-cr" id="vCopy"></p>
-  <div class="contact-l v-contact" id="vContact"></div>
+  <div class="v-right">
+    <div class="vinfo" id="vInfo"></div>
+    <p class="cr v-cr" id="vCopy"></p>
+  </div>
 </div>
 
 <div class="peek" id="peek" aria-hidden="true"></div>
 
 <div id="docView" hidden>
   <div class="doc-bar wrap">
-    <a class="back" href="#documents">← Back</a>
+    <a class="back" href="#work" id="docBack">← Back</a>
     <nav class="doc-tabs" aria-label="문서 선택">
       <a href="#resume" data-doc="resume">Resume</a>
       <a href="#career" data-doc="career">Career</a>
@@ -800,10 +824,17 @@ const allRefs = () => [
 const findRef = t => allRefs().find(([, w]) => (w.title || "").startsWith(t));
 const gridCols = () => (S.mainGrid || [[], []]).map(col => col.map(findRef).filter(Boolean));
 const onGrid = () => new Set(gridCols().flat().map(([r]) => r));
-/* 작업 번호: 메인 그리드 순서(왼쪽 열 → 오른쪽 열이 아니라, 위에서부터 엇갈려 읽는 순서) */
+/* 작업 번호: 작업한 순서(시작 날짜 → 끝 날짜)대로 001부터 */
+const startKey = w => { const d = (w.period || w.year || "").match(/\d{4}(?:\.\d{2})?/g) || ["9999"]; const [y, m] = d[0].split("."); return Number(y) * 100 + Number(m || 0); };
 function gridNumbers() {
+  const refs = gridCols().flat(), out = new Map();
+  refs.slice().sort((a, b) => startKey(a[1]) - startKey(b[1]) || endKey(a[1]) - endKey(b[1])).forEach(([r], i) => out.set(r, pad3(i + 1)));
+  return out;
+}
+/* 휴대폰 한 줄 목록 순서: 화면에서 위에서부터 엇갈려 읽는 순서 */
+function readOrder() {
   const cols = gridCols(), out = new Map(); let n = 0;
-  for (let i = 0; i < Math.max(...cols.map(c => c.length), 0); i++) cols.forEach(c => { if (c[i]) out.set(c[i][0], pad3(++n)); });
+  for (let i = 0; i < Math.max(0, ...cols.map(c => c.length)); i++) cols.forEach(c => { if (c[i]) out.set(c[i][0], ++n); });
   return out;
 }
 const nameHtml = () => S.nameEn.split(" ").map(l => `<span class="ln" aria-hidden="true">${[...l].map(c => `<span class="ch">${esc(c)}</span>`).join("")}</span>`).join("");
@@ -820,17 +851,18 @@ function renderSite() {
   rackFocus();
   $("roleL").textContent = S.roleSite || S.role;
   $("introText").innerHTML = (S.introSite || [S.intro]).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("");
-  $("contact").innerHTML = $("vContact").innerHTML = contactHtml();
+  $("contact").innerHTML = contactHtml();
+  $("headline").textContent = S.headline || "";
   $("copyright").textContent = $("vCopy").textContent = "© " + new Date().getFullYear() + " " + S.nameEn;
 
   /* 오른쪽 작업 2열: 메인 이미지(cover) 원본 비율 그대로 */
-  const nums = gridNumbers();
+  const nums = gridNumbers(), ord = readOrder();
   $("indexList").innerHTML = gridCols().map(col => `<div class="wcol">${col.map(([ref, w]) => {
     const img = w.cover || imageOf(w), yt = !w.cover && /i\.ytimg\.com/.test(img);
-    return `<a class="wtile" href="#view/${esc(ref)}" data-ref="${esc(ref)}" style="order:${parseInt(nums.get(ref), 10) || 0}">
+    return `<a class="wtile" href="#view/${esc(ref)}" data-ref="${esc(ref)}" style="order:${ord.get(ref) || 0}">
       <div class="wimg${yt ? " yt" : ""}">${img ? `<img alt="" loading="lazy" src="${esc(img)}">` : `<span class="ph">${esc(w.format)}</span>`}</div>
       <div class="wmeta"><span class="no">${nums.get(ref) || ""}</span><span class="cl">${esc(w.client || "")}</span><span class="fm">${esc(w.format || "")}</span></div>
-      <div class="wtitle">${esc(w.title.replace(/^\[[^\]]+\]\s*/, ""))}${/WIP/.test(w.period || "") ? ` <span class="wip">(WIP)</span>` : ""}</div>
+      <div class="wtitle"><span>${esc(w.title.replace(/^\[[^\]]+\]\s*/, ""))}${/WIP/.test(w.period || "") ? ` <span class="wip">(WIP)</span>` : ""}</span>${(w.episodes || []).length > 1 ? `<span class="cnt">${w.episodes.length} films</span>` : ""}</div>
     </a>`; }).join("")}</div>`).join("");
 
   const placed = onGrid();
@@ -1036,32 +1068,55 @@ document.addEventListener("click", e => {
   location.hash = "view/" + a.dataset.ref;
 });
 let lastWorkY = null;
-$("moreBtn").addEventListener("click", e => { e.preventDefault(); $("archive").scrollIntoView({ behavior: "smooth" }); });
 
 /* ============ 작업 상세 ============ */
-function slidesOf(w) {
+let V = null;
+/* 한 편(또는 단일 작업)의 큰 화면 목록: 영상 썸네일 → 스틸컷 */
+function slidesFor(w, ep, k) {
   const out = [], seen = new Set();
-  const add = (ep, src, kind, cap) => { if (!src || seen.has(src)) return; seen.add(src); out.push({ ep, src, kind, cap: cap || "" }); };
+  const add = (src, kind, cap) => { if (!src || seen.has(src)) return; seen.add(src); out.push({ ep, src, kind, cap: cap || "" }); };
   const pics = list => (list || []).map(pic).filter(x => x && x.src);
-  if ((w.episodes || []).length) {
-    w.episodes.forEach((ep, k) => {
-      const img = (k === 0 && w.cover && !w.groups) ? w.cover : imageOf(ep);
-      if (img) add(ep, img, "video", ep.title); else if (linkOf(ep)) out.push({ ep, src: "", kind: "video", cap: ep.title });
-      pics(ep.stills).forEach(x => add(ep, x.src, "still", x.caption));
-    });
-  } else add(null, w.cover || imageOf(w), "video", "");
-  [...pics(w.stills), ...pics(w.behind), ...pics(w.process)].forEach(x => add(null, x.src, "still", x.caption));
+  const target = ep || w;
+  const img = imageOf(target);
+  if (img) add(img, "video", ""); else out.push({ ep, src: "", kind: "video", cap: "" });
+  pics(ep ? ep.stills : null).forEach(x => add(x.src, "still", x.caption));
+  if (!ep || (k === 0 && !w.groups)) [...pics(w.stills), ...pics(w.behind), ...pics(w.process)].forEach(x => add(x.src, "still", x.caption));
   return out;
 }
-let V = null;
 function openView(ref, w) {
-  const no = gridNumbers().get(ref) || "";
-  V = { ref, w, no, slides: slidesOf(w), at: 0, playing: false };
-  const ar = w.ratio || "16/9";
-  $("vStage").style.setProperty("--ar", ar);
-  $("vStrip").style.setProperty("--ar", ar);
-  $("vStrip").innerHTML = V.slides.map((sl, i) => `<button type="button" class="${sl.ep && sl.ep.vertical && sl.kind === "video" ? "v" : ""}" data-i="${i}" aria-label="${esc(sl.cap || w.title)}">${sl.src ? `<img alt="" loading="lazy" src="${esc(sl.src)}">` : ""}</button>`).join("");
-  $("vStrip").hidden = V.slides.length < 2;
+  V = { ref, w, no: gridNumbers().get(ref) || "", eps: (w.episodes || []).length > 1 ? w.episodes : null, k: 0, slides: [], at: 0, playing: false };
+  /* 여러 편이면 편 목록(유형별 묶음), 아니면 숨김 */
+  const box = $("vEps");
+  box.hidden = !V.eps;
+  if (V.eps) {
+    const all = V.eps.map((e, k) => [e, k]);
+    const names = w.groups ? [...new Set(V.eps.map(e => e.group || ""))] : [""];
+    box.innerHTML = names.map(n => { const list = all.filter(([e]) => !w.groups || (e.group || "") === n);
+      return `<div class="epg">${n ? `<div class="gl">${esc(n)}<span>${list.length}</span></div>` : `<div class="gl">Films<span>${list.length}</span></div>`}<div class="epl">${list.map(([e, k]) => {
+        const img = imageOf(e), live = e.yt || e.href;
+        return `<button type="button" class="epb${e.vertical ? " v" : ""}" data-k="${k}"><span class="t">${img ? `<img alt="" loading="lazy" src="${esc(img)}">` : `<span class="ph">${live ? "" : esc(w.note || "공개 예정")}</span>`}</span><span class="n">${esc(e.title)}</span></button>`; }).join("")}</div></div>`; }).join("");
+    noImgOnError(box);
+  } else box.innerHTML = "";
+  document.querySelectorAll(".v-left nav.main a").forEach(a => { if (a.dataset.page === "work") a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  pickEp(0);
+  requestAnimationFrame(alignInfo);
+}
+/* 오른쪽 정보의 시작 높이를 왼쪽 큰 이미지 윗선에 맞춤 */
+function alignInfo() {
+  if ($("view").hidden || window.innerWidth <= 860) return;
+  const st = $("vStage").getBoundingClientRect(), lf = document.querySelector(".v-left").getBoundingClientRect();
+  $("view").style.setProperty("--vtop", Math.round(st.top - lf.top) + "px");
+}
+addEventListener("resize", () => requestAnimationFrame(alignInfo));
+function pickEp(k) {
+  V.k = k;
+  const ep = V.eps ? V.eps[k] : null;
+  V.slides = slidesFor(V.w, ep, k);
+  $("vEps").querySelectorAll(".epb").forEach(b => b.setAttribute("aria-current", String(Number(b.dataset.k) === k)));
+  const cur = $("vEps").querySelector(`.epb[data-k="${k}"]`); if (cur && cur.scrollIntoView && !$("vEps").hidden) cur.scrollIntoView({ block: "nearest", inline: "nearest" });
+  $("vStrip").innerHTML = V.slides.map((sl, i) => `<button type="button" class="${sl.ep && sl.ep.vertical && sl.kind === "video" ? "v" : ""}" data-i="${i}" aria-label="${esc(sl.cap || V.w.title)}">${sl.src ? `<img alt="" loading="lazy" src="${esc(sl.src)}">` : ""}</button>`).join("");
+  /* 여러 편이면 스틸컷은 큰 화면의 ‹ › 로만 넘김 (편 목록이 썸네일 줄 역할) */
+  $("vStrip").hidden = V.slides.length < 2 || !!V.eps;
   noImgOnError($("vStrip"));
   showSlide(0);
 }
@@ -1071,13 +1126,15 @@ function vBase(ep) {
 }
 function showSlide(i) {
   const n = V.slides.length;
-  if (!n) { $("vStage").innerHTML = ""; renderVInfo(null); return; }
   V.at = (i + n) % n; V.playing = false;
-  const sl = V.slides[V.at], target = sl.ep || V.w;
-  const canPlay = sl.kind === "video" && (target.yt || linkOf(target));
+  const sl = V.slides[V.at], target = (sl && sl.ep) || V.w;
+  const live = target.yt || linkOf(target);
+  const canPlay = sl.kind === "video" && live;
   $("vStage").innerHTML = `${sl.src ? `<img alt="" src="${esc(sl.src)}">` : ""}
+    ${!sl.src && !live ? `<span class="soon">${esc(V.w.note || "공개 예정")}</span>` : ""}
     ${canPlay ? `<button class="play" type="button" id="vPlay">${target.yt && !framed ? "Play ▶" : esc(target.platform || "Watch") + " ↗"}</button>` : ""}
     ${sl.cap && sl.kind === "still" ? `<span class="scap">${esc(sl.cap)}</span>` : ""}
+    ${n > 1 && V.eps ? `<span class="cnt">${V.at + 1} / ${n}</span>` : ""}
     ${n > 1 ? `<button class="nav p" type="button" aria-label="이전">‹</button><button class="nav n" type="button" aria-label="다음">›</button>` : ""}`;
   noImgOnError($("vStage"));
   $("vStrip").querySelectorAll("button").forEach(b => b.setAttribute("aria-current", String(Number(b.dataset.i) === V.at)));
@@ -1092,14 +1149,14 @@ function playSlide() {
 function renderVInfo(sl) {
   const w = V.w, ep = sl && sl.ep, b = vBase(ep);
   const target = ep || w, link = linkOf(target);
-  const watch = target.yt ? `<button class="watch" type="button" id="vWatch">Play film</button>` : (link ? `<a class="watch" href="${esc(link)}" target="_blank" rel="noopener">${esc(target.platform || "Watch")} ↗</a>` : "");
+  const watch = target.yt ? `<button class="watch" type="button" id="vWatch">Play film</button>` : (link ? `<a class="watch" href="${esc(link)}" target="_blank" rel="noopener">${esc(target.platform || "Watch")} ↗</a>` : (V.eps ? `<span class="watch" style="color:var(--muted);cursor:default">${esc(w.note || "공개 예정")}</span>` : ""));
   const rows = [[b.metaLabel || "Client", b.metaValue || b.client], ["Role", b.role], ["Period", b.period || b.year], ["Format", ep && ep.format ? ep.format : b.format]].filter(r => r[1]);
   const parts = (b.parts || []).filter(([, t]) => t);
   const about = b.summary || b.desc || "";
   const credits = parseCredits((ep && ep.credits) || b.credits || "");
   $("vInfo").innerHTML = `
     <div class="no">${esc(V.no)}</div>
-    <div class="hd"><div><h2>${esc(w.title)}</h2>${ep && (w.episodes || []).length > 1 ? `<div class="ep">${esc(ep.title)}</div>` : ""}</div>${watch}</div>
+    <div class="hd"><div><h2>${esc(w.title)}</h2>${ep && V.eps ? `<div class="ep">${esc(ep.title)}${ep.group ? " · " + esc(ep.group) : ""}</div>` : ""}</div>${watch}</div>
     <dl class="meta">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
     ${parts.length ? `<div class="blk"><div class="lab">My Part</div><dl class="parts">${parts.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join("")}</dl></div>`
       : (b.focus || (b.tasks || []).length ? `<div class="blk"><div class="lab">My Part</div>${b.focus ? `<p class="focus">${esc(b.focus)}</p>` : ""}${(b.tasks || []).length ? `<ul>${b.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div>` : "")}
@@ -1114,10 +1171,11 @@ $("vStage").addEventListener("click", e => {
   if (e.target.closest("#vPlay")) return playSlide();
 });
 $("vStrip").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) showSlide(Number(b.dataset.i)); });
+$("vEps").addEventListener("click", e => { const b = e.target.closest(".epb[data-k]"); if (b) pickEp(Number(b.dataset.k)); });
 $("vInfo").addEventListener("click", e => {
   if (e.target.closest("#vWatch")) {
     const sl = V.slides[V.at];
-    if (sl && sl.kind !== "video") { const k = V.slides.findIndex(x => x.kind === "video" && x.ep === sl.ep); if (k > -1) showSlide(k); }
+    if (sl && sl.kind !== "video") showSlide(0);
     playSlide();
   }
   if (e.target.closest("#vCr")) { const l = $("vCrList"); if (l) l.hidden = !l.hidden; }
@@ -1394,32 +1452,38 @@ function portfolioDoc() {
 
 /* ============ 화면 전환 ============ */
 let autoPrint = false;
+let underHash = null, underY = 0;   // 문서 창을 열기 전에 보던 화면과 스크롤 위치
 function route() {
-  const id = location.hash.slice(1);
+  let id = location.hash.slice(1);
+  if (id === "documents") { location.replace("#resume"); return; }
   const doc = DOCS.find(d => d.id === id);
   if (dlg.open) dlg.close();
   if (!doc) {
+    const wasDoc = document.body.classList.contains("doc-mode");
     document.body.classList.remove("doc-mode");
     $("docView").hidden = true;
     document.title = "parkjeongwoo";
+    /* 문서 창을 닫고 원래 보던 화면으로 돌아오면 그 화면을 그대로 둠 */
+    if (wasDoc && underHash !== null && id === underHash) { const y = underY; requestAnimationFrame(() => window.scrollTo(0, y)); return; }
+    underHash = id;
     /* 작업 상세(view/…) · work · about · download은 같은 틀 안에서 화면만 바꿈 */
     const ref = id.startsWith("view/") && decodeURIComponent(id.slice(5));
     const vw = ref && /^(commercial|original|archive):\d+$/.test(ref) && lookup(ref);
     $("view").hidden = !vw; $("top").hidden = !!vw;
-    if (vw) { openView(ref, vw); window.scrollTo(0, 0); return; }
+    if (vw) { openView(ref, vw); window.scrollTo(0, 0); requestAnimationFrame(() => window.scrollTo(0, 0)); return; }
     $("vStage").innerHTML = "";
-    const page = id === "about" || id === "documents" ? id : "work";
+    const page = id === "about" ? id : "work";
     document.querySelectorAll(".pane .page").forEach(sec => { sec.hidden = sec.dataset.page !== page; });
     document.querySelectorAll(".side nav.main a").forEach(a => {
       if (a.dataset.page === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     if (id === "archive") $("archive").scrollIntoView();
     else if (page === "work" && lastWorkY != null) { const y = lastWorkY; lastWorkY = null; requestAnimationFrame(() => window.scrollTo(0, y)); }
-    else window.scrollTo(0, 0);
+    else { window.scrollTo(0, 0); requestAnimationFrame(() => window.scrollTo(0, 0)); }
     return;
   }
+  if (!document.body.classList.contains("doc-mode")) { underY = window.scrollY; if (underHash === null) underHash = "work"; }
   document.body.classList.add("doc-mode");
-  $("view").hidden = true; $("top").hidden = false;
   $("docView").hidden = false;
   $("pageRule").textContent = doc.page;
   document.title = S.name + "_" + doc.ko;
@@ -1434,7 +1498,7 @@ function route() {
     : `<button class="btn" type="button" id="printBtn">PDF로 저장 ↓</button>`;
   if (!framed) $("printBtn").addEventListener("click", printNow);
   fitSheets();
-  window.scrollTo(0, 0);
+  $("docView").scrollTop = 0;
   if (autoPrint) { autoPrint = false; printNow(); }
 }
 /* 문서를 화면 폭에 맞춤: A4는 210mm, 포트폴리오는 320mm 기준으로 비율 계산 */
@@ -1456,6 +1520,8 @@ function printNow() {
 const touchOnly = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 document.addEventListener("click", e => { if (e.target.closest("a[data-print]") && !framed && !touchOnly) autoPrint = true; });
 window.addEventListener("hashchange", route);
+/* 문서 창의 Back: 원래 보던 화면으로 */
+$("docBack").addEventListener("click", e => { e.preventDefault(); location.hash = underHash !== null ? underHash : "work"; });
 
 
 renderSite();
