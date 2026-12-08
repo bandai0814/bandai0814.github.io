@@ -371,7 +371,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .w-pro .blk+.blk{margin-top:8mm}
 .w-pr{display:grid;grid-template-columns:15mm minmax(0,1fr);gap:3mm;padding:2.4mm 0;border-bottom:.5pt solid var(--rule);align-items:baseline}
 .w-pr .d{white-space:pre-line;font-size:6.5pt;color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1.5}
-.w-pr b{display:block;font-size:8pt;font-weight:600}
+.w-pr b{display:block;font-size:8pt;font-weight:600;white-space:pre-line}
 .w-pr small{display:block;font-size:6.5pt;color:var(--ink-2);margin-top:.4mm;white-space:pre-line}
 .w-lists .w-sec+.w-sec{margin-top:7mm}
 .w-li{grid-template-columns:22mm minmax(0,1fr) 40mm 18mm}
@@ -1481,7 +1481,7 @@ function portfolioDoc() {
     <div class="w-ttl">Profile</div>
     <div class="w-pro">
       <div>${blk("Education", (S.education || []).map(e => pr(String(e.period).replace(" – ", " –\n"), e.school + " " + e.major, [e.second && "복수전공 · " + e.second, e.gpa && "GPA " + e.gpa].filter(Boolean).join("\n"))).join(""))}
-        ${blk("Training", (S.training || []).map(t => { /* 괄호 안 과정 이름은 아래 작은 줄로 (한 줄에 들어가게) */ const m = String(t.name).match(/^(.*?)\s*\(([^)]+)\)\s*(.*)$/); return m ? pr(t.year, (m[1] + " " + m[3]).trim(), join([m[2], t.issuer])) : pr(t.year, t.name, t.issuer); }).join(""))}</div>
+        ${blk("Training", (S.training || []).map(t => { /* 괄호 안 과정 이름은 아래 작은 줄로 (한 줄에 들어가게) */ const m = String(t.name).match(/^(.*?)\s*\(([^)]+)\)\s*(.*)$/); return m ? pr(t.year, (m[1] + " " + m[3]).trim() + "\n(" + m[2] + ")", t.issuer) : pr(t.year, t.name, t.issuer); }).join(""))}</div>
       <div>${blk("Awards", (S.awards || []).map(a => pr(a.year, a.name, a.detail)).join(""))}</div>
       <div>${blk("Certificates", byYear((S.certificates || []).filter(c => !c.lang)).map(c => pr(String(c.date).slice(0, 4), c.name, c.detail)).join(""))}</div>
       <div>${blk("Language", byYear((S.certificates || []).filter(c => c.lang)).map(c => pr(String(c.date).slice(0, 4), c.name, c.detail)).join(""))}
@@ -1492,14 +1492,16 @@ function portfolioDoc() {
   /* Index: 묶음별, 쪽 번호와 함께. 여러 장인 작업(YeahFilms)은 한 줄에 쪽 범위 */
   const li = (n, title, sub, role, y) => `<div class="w-li"><span class="n">${esc(n)}</span><span><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span><span>${esc(role)}</span><span class="y">${esc(y)}</span></div>`;
   const yrRange = w => /WIP/.test(w.period || "") ? yr(w) : (() => { const ys = (String(w.period || w.year || "").match(/\d{4}/g) || []).map(Number); return ys.length ? (Math.min(...ys) === Math.max(...ys) ? String(ys[0]) : Math.min(...ys) + " – " + Math.max(...ys)) : yr(w); })();
-  const secHtml = sec => `<div class="w-sec"><h4>${esc(sec.label)}</h4>${sec.rows.map(r => li(r.pages.length > 1 ? pad3(r.from) + "–" + String(r.from + r.pages.length - 1).padStart(3, "0").slice(-2) : pad3(r.from), r.w.title.replace(/^\[[^\]]+\]\s*/, ""), r.pages.length > 1 ? r.pages.map(x => x.format).join(" · ") : (r.w.metaLabel ? "" : r.w.client || ""), r.w.role, yrRange(r.w))).join("")}</div>`;
-  const archSec = `<div class="w-sec"><h4>Archive</h4>${li(pad3(ARCH), "그 밖의 참여 작업", arch.length + "편", "", "")}</div>`;
+  let seq = 0;   // 목차 번호: 위에서부터 순서대로 001, 002 …
+  const secHtml = sec => `<div class="w-sec"><h4>${esc(sec.label)}</h4>${sec.rows.map(r => li(pad3(++seq), r.w.title.replace(/^\[[^\]]+\]\s*/, ""), r.pages.length > 1 ? r.pages.map(x => x.format).join(" · ") : (r.w.metaLabel ? "" : r.w.client || ""), r.w.role, yrRange(r.w))).join("")}</div>`;
+  const archSec = () => `<div class="w-sec"><h4>Archive</h4>${li(pad3(++seq), "Archive", arch.length + "편", "", "")}</div>`;
   const half = Math.ceil(secs.length / 2);
+  const leftCol = secs.slice(0, half).map(secHtml).join(""), rightCol = secs.slice(half).map(secHtml).join("") + (arch.length ? archSec() : "");
   const index = `<article class="sheet wide"><div class="w-proj">
     <div class="w-ttl">Index</div>
     <div class="w-lists">
-      <div>${secs.slice(0, half).map(secHtml).join("")}</div>
-      <div>${secs.slice(half).map(secHtml).join("")}${arch.length ? archSec : ""}</div>
+      <div>${leftCol}</div>
+      <div>${rightCol}</div>
     </div>
   </div>${wFoot(4)}</article>`;
 
