@@ -552,6 +552,7 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .pf-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding-block:9px;border-bottom:1px solid var(--line);align-items:baseline}
 .pf-row .d{white-space:pre-line;font-size:12.5px;line-height:1.45;color:var(--muted);font-variant-numeric:tabular-nums}
 .pf-row b{display:block;font-size:14.5px;font-weight:500;line-height:1.45;white-space:pre-line}
+.pf-row b .nw{white-space:nowrap}   /* 끝 괄호는 쪼개지 않음: 자리가 모자라면 괄호째 다음 줄로 */
 .pf-row small{display:block;margin-top:1px;font-size:12.5px;line-height:1.45;color:var(--muted);white-space:pre-line}
 /* 마우스를 올리면 밑줄 대신 흐려짐 */
 .shell a,.view a,.view button,#docView a{text-decoration:none !important}
@@ -913,7 +914,8 @@ function profileSecs(site) {
   const byYear = list => list.map((c, i) => [c, i]).sort((a, b) => String(b[0].date).slice(0, 4) - String(a[0].date).slice(0, 4) || a[1] - b[1]).map(([c]) => c);
   const certs = (S.certificates || []).filter(c => !site || c.onSite !== false);
   /* 괄호 안 과정 이름은 아래 줄로 (한 줄에 들어가게) */
-  const train = t => { const m = String(t.name).match(/^(.*?)\s*\(([^)]+)\)\s*(.*)$/); return m ? [t.year, (m[1] + " " + m[3]).trim() + "\n(" + m[2] + ")", t.issuer] : [t.year, t.name, t.issuer]; };
+  /* "○○ (과정) 수료" → "○○ 수료 (과정)": PDF에서는 괄호를 아래 줄로, 사이트에서는 한 줄로 */
+  const train = t => { const m = String(t.name).match(/^(.*?)\s*\(([^)]+)\)\s*(.*)$/); return m ? [t.year, (m[1] + " " + m[3]).trim() + (site ? " " : "\n") + "(" + m[2] + ")", t.issuer] : [t.year, t.name, t.issuer]; };
   return [
     ["Education", (S.education || []).map(e => [String(e.period).replace(" – ", " –\n"), e.school + " " + e.major, [e.second && "복수전공 · " + e.second, e.gpa && "GPA " + e.gpa].filter(Boolean).join("\n")])],
     ["Training", (S.training || []).map(train)],
@@ -958,7 +960,7 @@ function renderSite() {
   /* profile 화면: 포트폴리오 PDF Profile 쪽처럼 항목별로
      왼쪽 Education · Awards · Training / 오른쪽 Certificates · Language (Military는 사이트에서 뺌) */
   const ps = Object.fromEntries(profileSecs(true).filter(([, rows]) => rows.length));
-  const pBlk = h => ps[h] ? `<div class="pf-blk"><h3>${esc(h)}</h3>${ps[h].map(([d, b, sm]) => `<div class="pf-row"><span class="d">${esc(d)}</span><span><b>${esc(b)}</b>${sm ? `<small>${esc(sm)}</small>` : ""}</span></div>`).join("")}</div>` : "";
+  const pBlk = h => ps[h] ? `<div class="pf-blk"><h3>${esc(h)}</h3>${ps[h].map(([d, b, sm]) => `<div class="pf-row"><span class="d">${esc(d)}</span><span><b>${esc(b).replace(/ (\([^)]+\))$/, ' <span class="nw">$1</span>')}</b>${sm ? `<small>${esc(sm)}</small>` : ""}</span></div>`).join("")}</div>` : "";
   /* 두 줄로 나눠서 Training과 Language의 윗선을 맞춤: [Education+Awards | Certificates] / [Training | Language] */
   const PROFILE_GRID = [["Education", "Awards"], ["Certificates"], ["Training"], ["Language"]];
   $("aboutGrid").innerHTML = PROFILE_GRID.map(cell => `<div class="pf-col">${cell.map(pBlk).join("")}</div>`).join("");
