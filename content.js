@@ -66,7 +66,7 @@ window.SITE = {
         mainGrid   오른쪽 작업 배치: [왼쪽 열, 오른쪽 열]. 작업 제목의 앞부분만 적어도 됨 (Archive 작업도 넣을 수 있음)
         작업마다 cover = 메인 이미지(원본 비율 그대로), ratio = 상세 화면 큰 이미지 칸 비율(기본 16/9)
         parts = My Part [단계, 내용], summary = About 한두 줄, insight = Insight ── */
-  roleSite: "producer · assistant director",
+  roleSite: "Producer · Assistant Director",
   // 소개글 위에 굵게 들어가는 한 줄
   headline: "계획이 무너진 자리에서도, 꼭 필요한 컷은 지켜 냅니다.",
   introSite: [
