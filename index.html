@@ -506,6 +506,8 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 /* 오른쪽 여백을 왼쪽(80px)과 똑같이 보이게: 스크롤바가 늘 보이는 설정에서 스크롤되는 화면만 오른쪽이 좁아지지 않도록 페이지 스크롤바는 숨김 (스크롤은 그대로 됨) */
 html{scrollbar-width:none}
 html::-webkit-scrollbar{display:none;width:0;height:0}
+/* 화면 높이가 낮으면 소개글 줄 간격을 조금 좁혀 연락처와 겹치지 않게 */
+@media (max-height:720px) and (min-width:861px){.intro-l{line-height:1.75}}
 /* profile 화면: 왼쪽 소개글 자리에 사진과 한 줄 */
 .me-l{display:none;margin:clamp(24px,calc(100svh * .14 - 46px),80px) 0 0}
 .shell[data-page="about"] .headline,.shell[data-page="about"] .intro-l{display:none}
