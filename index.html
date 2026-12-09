@@ -499,10 +499,10 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 .word{margin:0;font-size:26px;font-weight:700;line-height:1.05;letter-spacing:-.02em;text-transform:uppercase}
 .lside .logo,.v-left .logo{margin-top:44px}
 .role-l{margin:14px 0 0;font-size:14.7px}
-.headline{margin:80px 0 0;max-width:34em;font-size:15px;font-weight:600;line-height:1.6;color:var(--fg)}
+.headline{margin:clamp(24px,calc(100svh * .14 - 46px),80px) 0 0;max-width:34em;font-size:15px;font-weight:600;line-height:1.6;color:var(--fg)}
 .headline:empty{display:none}
 .intro-l{margin-top:18px;max-width:34em;font-size:14px;line-height:1.95;color:var(--muted)}
-.intro-l p{margin:0 0 16px}
+.intro-l p{margin:0 0 16px;white-space:pre-line}
 /* 오른쪽 여백을 왼쪽(80px)과 똑같이 보이게: 스크롤바가 늘 보이는 설정에서 스크롤되는 화면만 오른쪽이 좁아지지 않도록 페이지 스크롤바는 숨김 (스크롤은 그대로 됨) */
 html{scrollbar-width:none}
 html::-webkit-scrollbar{display:none;width:0;height:0}
