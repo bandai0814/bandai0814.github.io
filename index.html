@@ -549,6 +549,8 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .arch .row .yr,.arch .row .ti,.arch .row .fm,.arch .row .rl,.arch .row .go{grid-column:auto;grid-row:auto;text-align:left}
 .arch .row .go{white-space:nowrap;text-align:right !important}
 #profile .about{grid-template-columns:1fr 1fr;gap:30px 40px;align-items:start}
+/* profile 오른쪽 칸 윗선을 왼쪽 이름(PARK) 윗선에 맞춤 */
+@media (min-width:861px){#profile .about{margin-top:58px}}
 .pf-col{display:flex;flex-direction:column;gap:30px;min-width:0}
 .pf-blk h3{margin:0;padding-bottom:9px;border-bottom:1px solid var(--line);font-size:13px;font-weight:400;color:var(--muted)}
 .pf-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding-block:9px;border-bottom:1px solid var(--line);align-items:baseline}
