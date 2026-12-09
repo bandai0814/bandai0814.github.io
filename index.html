@@ -491,7 +491,7 @@ body.doc-mode header, body.doc-mode footer{display:none}
 body{margin:0}
 .page[hidden],.view[hidden],.shell[hidden]{display:none !important}
 .shell{display:grid;grid-template-columns:41.7% minmax(0,1fr);min-height:100vh}
-.lside{position:sticky;top:0;box-sizing:border-box;height:100vh;height:100svh;display:flex;flex-direction:column;padding:64px 24px 44px 48px;min-width:0}
+.lside{position:sticky;top:0;box-sizing:border-box;height:100vh;height:100svh;display:flex;flex-direction:column;padding:64px 24px 44px 80px;min-width:0}
 nav.main{display:flex;gap:44px;font-size:14px;justify-content:flex-start;line-height:1}
 nav.main a{color:var(--muted);transition:color .2s ease}
 nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
@@ -504,11 +504,13 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 .intro-l{margin-top:18px;max-width:34em;font-size:13.5px;line-height:1.95;color:var(--muted)}
 .intro-l p{margin:0 0 16px}
 /* profile 화면: 왼쪽 소개글 자리에 사진과 한 줄 */
-.me-l{display:none;margin:80px 0 0}
+.me-l{display:none;margin:clamp(28px,calc(100svh * .09 - 1px),80px) 0 0}
 .shell[data-page="about"] .headline,.shell[data-page="about"] .intro-l{display:none}
 .shell[data-page="about"] .me-l{display:block}
-.me-l img{display:block;width:clamp(180px,calc((100svh - 470px) * .88),260px);height:auto}
-.me-l figcaption{margin-top:14px;max-width:30em;font-size:13.5px;line-height:1.7;color:var(--muted)}
+.me-l img{display:block;width:clamp(150px,calc((100svh - 500px) * .88),200px);height:auto}
+.me-l figcaption{margin-top:18px;max-width:30em;font-size:13.5px;line-height:1.7;color:var(--fg)}
+.me-l figcaption b{display:block;margin-bottom:4px;font-size:15px;font-weight:600}
+.me-l figcaption span{display:block}
 .me-l figcaption:empty{display:none}
 .contact-l{margin-top:auto;display:flex;flex-wrap:wrap;align-items:baseline;font-size:14px;color:var(--muted)}
 .contact-l .k{margin-right:.5em}
@@ -561,9 +563,9 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 }
 /* ---------- 상세 화면 ---------- */
 .view{display:grid;grid-template-columns:minmax(0,55.5%) minmax(0,1fr);min-height:100vh;min-height:100svh}
-.v-left{position:sticky;top:0;box-sizing:border-box;height:100vh;height:100svh;display:flex;flex-direction:column;padding:64px 80px 32px 48px;min-width:0;overflow-y:auto;scrollbar-width:none}
+.v-left{position:sticky;top:0;box-sizing:border-box;height:100vh;height:100svh;display:flex;flex-direction:column;padding:64px 80px 32px 80px;min-width:0;overflow-y:auto;scrollbar-width:none}
 .v-left::-webkit-scrollbar{display:none}
-.v-media{margin:40px 0 0 112px;min-width:0}
+.v-media{margin:40px 0 0 80px;min-width:0}
 .v-right{box-sizing:border-box;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding:var(--vtop,250px) 104px 0 0;min-width:0}
 .vinfo{font-size:13.5px;line-height:1.7;min-width:0}
 .v-right .cr{margin:auto 0 0;padding:64px 0 44px;text-align:right}
@@ -623,10 +625,10 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 .vinfo .crl .h{margin-top:8px;color:var(--fg)}
 .vinfo .crl b{color:var(--fg);font-weight:600}
 @media (max-width:1100px){
-  .lside,.v-left{padding-left:32px}
+  .lside,.v-left{padding-left:48px}
   .pane{padding-right:48px;padding-left:48px}
   .v-left{padding-right:48px}
-  .v-media{margin-left:48px}
+  .v-media{margin-left:32px}
   .v-right{padding-right:48px}
 }
 @media (max-width:860px){
@@ -634,7 +636,7 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
   .lside{position:static;height:auto;padding:24px 20px 0}
   .headline{margin-top:40px}
   .me-l{margin-top:40px}
-  .me-l img{width:200px}
+  .me-l img{width:170px}
   .contact-l{margin-top:24px}
   .pane{padding:56px 20px 0;min-height:0}
   .arch{margin-top:72px}
@@ -925,7 +927,7 @@ function renderSite() {
   $("contact").innerHTML = contactHtml();
   $("headline").textContent = S.headline || "";
   if (S.profilePhoto) $("meImg").src = S.profilePhoto; else $("meL").remove();
-  if ($("meCap")) $("meCap").textContent = S.profileCaption || "";
+  if ($("meCap")) $("meCap").innerHTML = (S.profileCaptionTitle ? `<b>${esc(S.profileCaptionTitle)}</b>` : "") + [].concat(S.profileCaption || []).map(t => `<span>${esc(t)}</span>`).join("");
   $("copyright").textContent = $("vCopy").textContent = "© " + new Date().getFullYear() + " " + S.nameEn;
 
   /* 오른쪽 작업 2열: 메인 이미지(cover) 원본 비율 그대로 */

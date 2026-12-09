@@ -77,7 +77,11 @@ window.SITE = {
   ],
   // profile 화면 왼쪽: 소개글 대신 들어가는 사진과 그 아래 한 줄
   profilePhoto: "images/profile-me-1.jpg",
-  profileCaption: "카메라 앞에서 포즈 잡던 아이는, 이제 카메라 뒤에서 컷을 챙깁니다.",
+  profileCaptionTitle: "달콤한 인생",   // 굵게
+  profileCaption: [
+    "굉장히 비극적일 것 같은 반전 결말이 예상되고",
+    "어딘가 익숙한 대사들이 향연한다."
+  ],
   // 메인 작업 번호 순서 (중요도순, 001부터)
   mainNumbers: ["죽은 연인에게로", "YeahFilms Originals", "HS접근성 프로젝트", "親不孝通り", "BOOGIENOVA", "[LG전자]  BOLD MOVE"],
   mainGrid: [
