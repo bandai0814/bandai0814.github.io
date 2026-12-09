@@ -503,6 +503,9 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 .headline:empty{display:none}
 .intro-l{margin-top:18px;max-width:34em;font-size:13.5px;line-height:1.95;color:var(--muted)}
 .intro-l p{margin:0 0 16px}
+/* 오른쪽 여백을 왼쪽(80px)과 똑같이 보이게: 스크롤바가 늘 보이는 설정에서 스크롤되는 화면만 오른쪽이 좁아지지 않도록 페이지 스크롤바는 숨김 (스크롤은 그대로 됨) */
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none;width:0;height:0}
 /* profile 화면: 왼쪽 소개글 자리에 사진과 한 줄 */
 .me-l{display:none;margin:clamp(28px,calc(100svh * .09 - 1px),80px) 0 0}
 .shell[data-page="about"] .headline,.shell[data-page="about"] .intro-l{display:none}
@@ -516,7 +519,7 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 .contact-l .k{margin-right:.5em}
 .contact-l a{color:var(--fg);transition:opacity .2s ease}
 .contact-l .sep{padding:0 .7em}
-.pane{min-width:0;padding:64px 104px 0 88px;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;box-sizing:border-box}
+.pane{min-width:0;padding:64px 80px 0 88px;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;box-sizing:border-box}
 .pane section{padding-block:0}
 /* 저작권: 오른쪽 아래 끝 (왼쪽 연락처와 같은 높이) */
 .cr{font-size:13px;color:var(--muted)}
@@ -543,7 +546,7 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 .arch .row:last-child{border-bottom:1px solid var(--line)}
 .arch .row .yr,.arch .row .ti,.arch .row .fm,.arch .row .rl,.arch .row .go{grid-column:auto;grid-row:auto;text-align:left}
 .arch .row .go{white-space:nowrap;text-align:right !important}
-#profile .about{grid-template-columns:1fr 1fr;gap:48px 40px;align-items:start}
+#profile .about{grid-template-columns:1fr 1fr;gap:30px 40px;align-items:start}
 .pf-col{display:flex;flex-direction:column;gap:30px;min-width:0}
 .pf-blk h3{margin:0;padding-bottom:9px;border-bottom:1px solid var(--line);font-size:13px;font-weight:400;color:var(--muted)}
 .pf-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding-block:9px;border-bottom:1px solid var(--line);align-items:baseline}
@@ -566,7 +569,7 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 .v-left{position:sticky;top:0;box-sizing:border-box;height:100vh;height:100svh;display:flex;flex-direction:column;padding:64px 80px 32px 80px;min-width:0;overflow-y:auto;scrollbar-width:none}
 .v-left::-webkit-scrollbar{display:none}
 .v-media{margin:40px 0 0 80px;min-width:0}
-.v-right{box-sizing:border-box;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding:var(--vtop,250px) 104px 0 0;min-width:0}
+.v-right{box-sizing:border-box;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding:var(--vtop,250px) 80px 0 0;min-width:0}
 .vinfo{font-size:13.5px;line-height:1.7;min-width:0}
 .v-right .cr{margin:auto 0 0;padding:64px 0 44px;text-align:right}
 .stage-v{position:relative;background:var(--tile);aspect-ratio:16/9;overflow:hidden}
@@ -644,6 +647,9 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
   .arch .row{grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px}
   .arch .row .fm,.arch .row .rl{display:none}
   #profile .about{grid-template-columns:1fr;gap:30px}
+  #profile .about > :nth-child(2){order:3}   /* 휴대폰: Education · Awards · Training · Certificates · Language */
+  #profile .about > :nth-child(3){order:2}
+  #profile .about > :nth-child(4){order:4}
   .view{display:block}
   .v-left{position:static;height:auto;overflow:visible;padding:24px 20px 0}
   .v-media{margin:32px 0 0}
@@ -953,8 +959,9 @@ function renderSite() {
      왼쪽 Education · Awards · Training / 오른쪽 Certificates · Language (Military는 사이트에서 뺌) */
   const ps = Object.fromEntries(profileSecs(true).filter(([, rows]) => rows.length));
   const pBlk = h => ps[h] ? `<div class="pf-blk"><h3>${esc(h)}</h3>${ps[h].map(([d, b, sm]) => `<div class="pf-row"><span class="d">${esc(d)}</span><span><b>${esc(b)}</b>${sm ? `<small>${esc(sm)}</small>` : ""}</span></div>`).join("")}</div>` : "";
-  const PROFILE_COLS = [["Education", "Awards", "Training"], ["Certificates", "Language"]];
-  $("aboutGrid").innerHTML = PROFILE_COLS.map(col => `<div class="pf-col">${col.map(pBlk).join("")}</div>`).join("");
+  /* 두 줄로 나눠서 Training과 Language의 윗선을 맞춤: [Education+Awards | Certificates] / [Training | Language] */
+  const PROFILE_GRID = [["Education", "Awards"], ["Certificates"], ["Training"], ["Language"]];
+  $("aboutGrid").innerHTML = PROFILE_GRID.map(cell => `<div class="pf-col">${cell.map(pBlk).join("")}</div>`).join("");
 
   const label = framed ? "Preview" : "Download";
   $("docList").innerHTML = DOCS.map(d => `
