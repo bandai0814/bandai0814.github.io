@@ -96,7 +96,7 @@ window.SITE = {
   pdfSections: [
     { label: "Concert Film", works: ["죽은 연인에게로", "제 2 미해결문제"] },
     { label: "Music Video", works: ["BOOGIENOVA", "親不孝通り"] },
-    { label: "Advertisement", works: ["HS접근성 프로젝트"] },
+    { label: "Commercial", works: ["HS접근성 프로젝트"] },
     { label: "Documentary · Visual Film", works: ["[LG전자]  BOLD MOVE", "YeahFilms Originals"] }
   ],
   aboutImages: ["images/about-1.jpg", "images/about-2.jpg", "images/about-3.jpg"],
@@ -187,7 +187,7 @@ Camera Operators | Jeong Yejoon, Ahn Jeongbin, Park Jeongwoo, Lee Yewon, An Dan,
     },
     {
       title: "HS접근성 프로젝트",
-      client: "LG전자", format: "Advertisement · Short-form", role: "AD · PD",
+      client: "LG전자", format: "Commercial · Short-form", role: "AD · PD",
       period: "2026.07 – 2026.09", year: "2026", href: "https://www.youtube.com/watch?v=GuMLcztFD-E",
       files: [],
       focus: "기획·연출 및 제작 관리와 현장 운영",
