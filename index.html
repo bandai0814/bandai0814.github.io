@@ -1317,7 +1317,7 @@ function careerEntry(p) {
       return `<dt>${esc(name)}</dt><dd>${g.role ? `<span class="c-grole">${esc(g.role)}</span>` : ""}<span class="c-geps">${esc(groupEps(p, name))}</span>${has ? `${g.focus ? `<b class="c-focus">${esc(g.focus)}</b>` : ""}<ul>${g.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : todo("[담당 업무]")}</dd>`;
     }).join("");
     return `<div class="c-entry">
-    <div class="c-head"><b>${esc(p.title)}</b><span>${esc(p.period || p.year)}</span></div>
+    <div class="c-head"><b>${esc(p.title.replace(/^\[[^\]]+\]\s*/, ""))}</b><span>${esc(p.period || p.year)}</span></div>
     <div class="c-meta">${esc(join([p.client, p.format]))}</div>
     <dl class="c-body c-groups">${blocks}</dl>
   </div>`;
@@ -1325,15 +1325,20 @@ function careerEntry(p) {
   const tasks = p.tasks && p.tasks.length ? `${p.focus ? `<b class="c-focus">${esc(p.focus)}</b>` : ""}<ul>${p.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : todo("[content.js의 tasks에 담당 업무를 적으면 여기에 들어갑니다]");
   const eps = p.episodes ? `<dt>구성</dt><dd>${esc(p.episodes.map(e => e.title).join(", "))}</dd>` : "";
   return `<div class="c-entry">
-    <div class="c-head"><b>${esc(p.title)}</b><span>${esc(p.period || p.year)}</span></div>
+    <div class="c-head"><b>${esc(p.title.replace(/^\[[^\]]+\]\s*/, ""))}</b><span>${esc(p.period || p.year)}</span></div>
     <div class="c-meta">${esc(join([p.client, p.format, p.role]))}</div>
     <dl class="c-body">${eps}<dt>담당 업무</dt><dd>${tasks}</dd></dl>
   </div>`;
 }
+/* 경력기술서에 넣을 작업: Selected Work 전부 + Archive 중 career: true, 그중 career: false 는 뺌
+   순서는 작업을 마친 날짜(period의 끝) 최신순, 진행 중(WIP)은 맨 위 */
+const careerWorks = () => [...works(), ...(S.archive || []).filter(a => !a.work && a.career === true)]
+  .filter(w => w.career !== false)
+  .map((w, n) => [w, n]).sort((a, b) => endKey(b[0]) - endKey(a[0]) || a[1] - b[1]).map(x => x[0]);
 function careerDoc() {
   return `<article class="sheet">
     <div class="c-top"><div class="c-title">경력기술서</div><div class="c-who">${esc(S.name)} · ${esc(S.role)}<br>${esc(S.email)}</div></div>
-    <div class="c-group"><h3>주요 작업</h3><div>${sortedWorks().map(([, w]) => careerEntry(w)).join("")}</div></div>
+    <div class="c-group"><h3>주요 작업</h3><div>${careerWorks().map(w => careerEntry(w)).join("")}</div></div>
   </article>`;
 }
 

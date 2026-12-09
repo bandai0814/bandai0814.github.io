@@ -48,7 +48,9 @@
    ── 순서 바꾸기 ─────────────────────────────────────────────
    사이트의 Selected Work는 commercial과 original을 합쳐서
    진행 중(WIP) → 최근 끝난 작업 순으로 자동 정렬됩니다 (period 기준).
-   이력서 · 경력기술서에서는 이 파일에 적힌 순서대로 나옵니다.
+   이력서에서는 이 파일에 적힌 순서대로 나옵니다.
+   경력기술서는 작업을 마친 날짜(period의 끝) 최신순, 진행 중(WIP)은 맨 위.
+   career: false 를 붙이면 경력기술서에서 빠지고, Archive 작업에 career: true 를 붙이면 들어갑니다.
 
    ── 문법 주의 ───────────────────────────────────────────────
    글자는 항상 "큰따옴표" 안에, 항목 사이에는 쉼표(,)를 꼭 붙입니다.
@@ -318,6 +320,7 @@ Special Thanks | MUSIC BAR SIDE:K`, desc: "후쿠오카 오야후코도리(親�
     {
       title: "제 2 미해결문제 第 2 未解決問題 : //",
       archiveTitle: "[DMY]  제 2 미해결문제 第 2 未解決問題 : //",   // Archive 목록에서만 이렇게 보임
+      career: false,   // 경력기술서에서 뺌
       client: "데이먼스 이어", format: "Concert Film", role: "AD",
       period: "2026.04 – 2026.06", year: "2026", yt: "chXvY65Dh_g",
       files: [],
@@ -483,6 +486,7 @@ TA | 정재영
     {
       year: "2026", title: "[LG전자]  BOLD MOVE 아카이빙 필름", client: "LG전자", format: "Documentary · Short-form", role: "AD · PD",
       period: "2026.04 – 2026.12",
+      career: true,    // Archive 쪽 작업이지만 경력기술서에 넣음
       focus: "기획·연출, 인터뷰 구성 및 촬영 현장 운영",
       cover: "images/boldmove-long.jpg",
       parts: [["Pre-production", "4회차 촬영 시트, 첫 촬영의 자기소개를 바탕으로 한 세대별 코어 멤버 선정과 스토리라인, ‘잔물결’ 컨셉의 내레이션과 인터뷰 질문"], ["Production", "현장 인터뷰 진행, 컷 체크와 촬영팀 디렉션, 매거진 감리 현장·스튜디오 추가 촬영"], ["Post-production", "롱폼 다큐·숏폼 편집본 검토와 피드백, LG전자·운영사와의 일정 조율"]],
