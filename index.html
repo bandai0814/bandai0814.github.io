@@ -534,7 +534,13 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 .arch .row:last-child{border-bottom:1px solid var(--line)}
 .arch .row .yr,.arch .row .ti,.arch .row .fm,.arch .row .rl,.arch .row .go{grid-column:auto;grid-row:auto;text-align:left}
 .arch .row .go{white-space:nowrap;text-align:right !important}
-#about .about{grid-template-columns:1fr 1fr;gap:48px 24px}
+#profile .about{grid-template-columns:1fr 1fr;gap:48px 40px;align-items:start}
+.pf-col{display:flex;flex-direction:column;gap:36px;min-width:0}
+.pf-blk h3{margin:0;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:13px;font-weight:400;color:var(--muted)}
+.pf-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding-block:11px;border-bottom:1px solid var(--line);align-items:baseline}
+.pf-row .d{white-space:pre-line;font-size:12.5px;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}
+.pf-row b{display:block;font-size:14.5px;font-weight:500;line-height:1.5;white-space:pre-line}
+.pf-row small{display:block;margin-top:2px;font-size:12.5px;line-height:1.55;color:var(--muted);white-space:pre-line}
 /* 마우스를 올리면 밑줄 대신 흐려짐 */
 .shell a,.view a,.view button,#docView a{text-decoration:none !important}
 @media (hover:hover){
@@ -626,7 +632,7 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
   .pane .cr{padding:40px 0 32px}
   .arch .row{grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px}
   .arch .row .fm,.arch .row .rl{display:none}
-  #about .about{grid-template-columns:1fr}
+  #profile .about{grid-template-columns:1fr}
   .view{display:block}
   .v-left{position:static;height:auto;overflow:visible;padding:24px 20px 0}
   .v-media{margin:32px 0 0}
@@ -675,7 +681,7 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
         <div id="archiveList"></div>
       </div>
     </section>
-    <section id="about" class="page" data-page="about" hidden>
+    <section id="profile" class="page" data-page="about" hidden>
       <div class="about" id="aboutGrid"></div>
     </section>
     <section id="documents" class="page" data-page="documents" hidden>
@@ -882,6 +888,22 @@ function contactHtml() {
     ["IG.", S.instagram && "@" + S.instagram, S.instagram && "https://www.instagram.com/" + S.instagram + "/"]
   ].filter(r => r[1]).map(([k, v, h]) => `<span class="k">${k}</span><a href="${esc(h)}" target="_blank" rel="noopener">${esc(v)}</a>`).join(`<span class="sep">/</span>`);
 }
+/* Profile: 사이트 profile 화면과 포트폴리오 PDF Profile 쪽이 같이 씀
+   [제목, [[날짜, 굵은 줄, 작은 줄], ...]] 순서: Education · Training · Awards · Certificates · Language · Military */
+function profileSecs(site) {
+  const byYear = list => list.map((c, i) => [c, i]).sort((a, b) => String(b[0].date).slice(0, 4) - String(a[0].date).slice(0, 4) || a[1] - b[1]).map(([c]) => c);
+  const certs = (S.certificates || []).filter(c => !site || c.onSite !== false);
+  /* 괄호 안 과정 이름은 아래 줄로 (한 줄에 들어가게) */
+  const train = t => { const m = String(t.name).match(/^(.*?)\s*\(([^)]+)\)\s*(.*)$/); return m ? [t.year, (m[1] + " " + m[3]).trim() + "\n(" + m[2] + ")", t.issuer] : [t.year, t.name, t.issuer]; };
+  return [
+    ["Education", (S.education || []).map(e => [String(e.period).replace(" – ", " –\n"), e.school + " " + e.major, [e.second && "복수전공 · " + e.second, e.gpa && "GPA " + e.gpa].filter(Boolean).join("\n")])],
+    ["Training", (S.training || []).map(train)],
+    ["Awards", (S.awards || []).map(a => [a.year, a.name, a.detail])],
+    ["Certificates", byYear(certs.filter(c => !c.lang)).map(c => [String(c.date).slice(0, 4), c.name, c.detail])],
+    ["Language", byYear(certs.filter(c => c.lang)).map(c => [String(c.date).slice(0, 4), c.name, c.detail])],
+    ["Military", S.military ? [[String(S.military.period).replace(" – ", " –\n"), S.military.detail, ""]] : []]
+  ];
+}
 function renderSite() {
   $("word").setAttribute("aria-label", S.nameEn);
   $("word").innerHTML = nameHtml();
@@ -912,13 +934,11 @@ function renderSite() {
     return `<div class="row">${cells}${href ? `<a class="go u" href="${esc(href)}" target="_blank" rel="noopener">Watch ↗</a>` : `<span class="go"></span>`}</div>`;
   }).join("");
 
-  const about = [
-    ["Education", S.education.map(e => ["", join([e.school, e.major]), [e.second && "복수전공 / " + e.second, e.gpa && "GPA " + e.gpa]])],
-    ["Awards", S.awards.map(a => [a.year, a.name + " · " + a.detail.split(" · ")[0]])],
-    ["Certificates", S.certificates.filter(c => c.onSite).map(c => ["", c.detail && c.detail.endsWith("점") ? c.name + " " + c.detail.replace("점", "") : c.name])]
-  ];
-  $("aboutGrid").innerHTML = about.map(([h, items]) =>
-    `<div><h3>${h}</h3><ul>${items.map(([y, t, subs]) => `<li>${y ? `<span>${esc(y)}</span>` : ""}${esc(t)}${(subs || []).filter(Boolean).map(s => `<small>${esc(s)}</small>`).join("")}</li>`).join("")}</ul></div>`).join("");
+  /* profile 화면: 포트폴리오 PDF Profile 쪽처럼 항목별로 (왼쪽 Education · Training · Awards / 오른쪽 Certificates · Language · Military) */
+  const ps = profileSecs(true).filter(([, rows]) => rows.length);
+  const pBlk = ([h, rows]) => `<div class="pf-blk"><h3>${esc(h)}</h3>${rows.map(([d, b, sm]) => `<div class="pf-row"><span class="d">${esc(d)}</span><span><b>${esc(b)}</b>${sm ? `<small>${esc(sm)}</small>` : ""}</span></div>`).join("")}</div>`;
+  const leftNames = ["Education", "Training", "Awards"];
+  $("aboutGrid").innerHTML = `<div class="pf-col">${ps.filter(([h]) => leftNames.includes(h)).map(pBlk).join("")}</div><div class="pf-col">${ps.filter(([h]) => !leftNames.includes(h)).map(pBlk).join("")}</div>`;
 
   const label = framed ? "Preview" : "Download";
   $("docList").innerHTML = DOCS.map(d => `
@@ -1481,19 +1501,19 @@ function portfolioDoc() {
     <div class="w-ab-t">${(S.portfolioAbout || [S.intro]).map(t => `<p>${esc(t)}</p>`).join("")}</div>
   ${wFoot(2, "", true)}</article>`;
 
-  /* Profile: 학력·교육 / 수상 / 자격 / 어학·병역 */
+  /* Profile: 학력·교육 / 수상 / 자격 / 어학·병역 (사이트 profile 화면과 같은 profileSecs) */
   const pr = (d, b, sm) => `<div class="w-pr"><span class="d">${esc(d)}</span><span><b>${esc(b)}</b>${sm ? `<small>${esc(sm)}</small>` : ""}</span></div>`;
   const blk = (h, rows) => rows ? `<div class="blk"><h4>${h}</h4>${rows}</div>` : "";
-  const byYear = list => list.map((c, i) => [c, i]).sort((a, b) => String(b[0].date).slice(0, 4) - String(a[0].date).slice(0, 4) || a[1] - b[1]).map(([c]) => c);
+  const P = Object.fromEntries(profileSecs(false).map(([h, rows]) => [h, rows.map(([d, b, sm]) => pr(d, b, sm)).join("")]));
   const profile = `<article class="sheet wide"><div class="w-proj">
     <div class="w-ttl">Profile</div>
     <div class="w-pro">
-      <div>${blk("Education", (S.education || []).map(e => pr(String(e.period).replace(" – ", " –\n"), e.school + " " + e.major, [e.second && "복수전공 · " + e.second, e.gpa && "GPA " + e.gpa].filter(Boolean).join("\n"))).join(""))}
-        ${blk("Training", (S.training || []).map(t => { /* 괄호 안 과정 이름은 아래 작은 줄로 (한 줄에 들어가게) */ const m = String(t.name).match(/^(.*?)\s*\(([^)]+)\)\s*(.*)$/); return m ? pr(t.year, (m[1] + " " + m[3]).trim() + "\n(" + m[2] + ")", t.issuer) : pr(t.year, t.name, t.issuer); }).join(""))}</div>
-      <div>${blk("Awards", (S.awards || []).map(a => pr(a.year, a.name, a.detail)).join(""))}</div>
-      <div>${blk("Certificates", byYear((S.certificates || []).filter(c => !c.lang)).map(c => pr(String(c.date).slice(0, 4), c.name, c.detail)).join(""))}</div>
-      <div>${blk("Language", byYear((S.certificates || []).filter(c => c.lang)).map(c => pr(String(c.date).slice(0, 4), c.name, c.detail)).join(""))}
-        ${S.military ? blk("Military", pr(S.military.period, S.military.detail)) : ""}</div>
+      <div>${blk("Education", P.Education)}
+        ${blk("Training", P.Training)}</div>
+      <div>${blk("Awards", P.Awards)}</div>
+      <div>${blk("Certificates", P.Certificates)}</div>
+      <div>${blk("Language", P.Language)}
+        ${blk("Military", P.Military)}</div>
     </div>
   </div>${wFoot(3)}</article>`;
 
