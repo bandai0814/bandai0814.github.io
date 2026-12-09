@@ -535,12 +535,12 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 .arch .row .yr,.arch .row .ti,.arch .row .fm,.arch .row .rl,.arch .row .go{grid-column:auto;grid-row:auto;text-align:left}
 .arch .row .go{white-space:nowrap;text-align:right !important}
 #profile .about{grid-template-columns:1fr 1fr;gap:48px 40px;align-items:start}
-.pf-col{display:flex;flex-direction:column;gap:36px;min-width:0}
-.pf-blk h3{margin:0;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:13px;font-weight:400;color:var(--muted)}
-.pf-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding-block:11px;border-bottom:1px solid var(--line);align-items:baseline}
-.pf-row .d{white-space:pre-line;font-size:12.5px;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}
-.pf-row b{display:block;font-size:14.5px;font-weight:500;line-height:1.5;white-space:pre-line}
-.pf-row small{display:block;margin-top:2px;font-size:12.5px;line-height:1.55;color:var(--muted);white-space:pre-line}
+.pf-col{display:flex;flex-direction:column;gap:30px;min-width:0}
+.pf-blk h3{margin:0;padding-bottom:9px;border-bottom:1px solid var(--line);font-size:13px;font-weight:400;color:var(--muted)}
+.pf-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding-block:9px;border-bottom:1px solid var(--line);align-items:baseline}
+.pf-row .d{white-space:pre-line;font-size:12.5px;line-height:1.45;color:var(--muted);font-variant-numeric:tabular-nums}
+.pf-row b{display:block;font-size:14.5px;font-weight:500;line-height:1.45;white-space:pre-line}
+.pf-row small{display:block;margin-top:1px;font-size:12.5px;line-height:1.45;color:var(--muted);white-space:pre-line}
 /* 마우스를 올리면 밑줄 대신 흐려짐 */
 .shell a,.view a,.view button,#docView a{text-decoration:none !important}
 @media (hover:hover){
@@ -632,7 +632,7 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
   .pane .cr{padding:40px 0 32px}
   .arch .row{grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px}
   .arch .row .fm,.arch .row .rl{display:none}
-  #profile .about{grid-template-columns:1fr}
+  #profile .about{grid-template-columns:1fr;gap:30px}
   .view{display:block}
   .v-left{position:static;height:auto;overflow:visible;padding:24px 20px 0}
   .v-media{margin:32px 0 0}
@@ -934,11 +934,12 @@ function renderSite() {
     return `<div class="row">${cells}${href ? `<a class="go u" href="${esc(href)}" target="_blank" rel="noopener">Watch ↗</a>` : `<span class="go"></span>`}</div>`;
   }).join("");
 
-  /* profile 화면: 포트폴리오 PDF Profile 쪽처럼 항목별로 (왼쪽 Education · Training · Awards / 오른쪽 Certificates · Language · Military) */
-  const ps = profileSecs(true).filter(([, rows]) => rows.length);
-  const pBlk = ([h, rows]) => `<div class="pf-blk"><h3>${esc(h)}</h3>${rows.map(([d, b, sm]) => `<div class="pf-row"><span class="d">${esc(d)}</span><span><b>${esc(b)}</b>${sm ? `<small>${esc(sm)}</small>` : ""}</span></div>`).join("")}</div>`;
-  const leftNames = ["Education", "Training", "Awards"];
-  $("aboutGrid").innerHTML = `<div class="pf-col">${ps.filter(([h]) => leftNames.includes(h)).map(pBlk).join("")}</div><div class="pf-col">${ps.filter(([h]) => !leftNames.includes(h)).map(pBlk).join("")}</div>`;
+  /* profile 화면: 포트폴리오 PDF Profile 쪽처럼 항목별로
+     왼쪽 Education · Awards · Training / 오른쪽 Certificates · Language (Military는 사이트에서 뺌) */
+  const ps = Object.fromEntries(profileSecs(true).filter(([, rows]) => rows.length));
+  const pBlk = h => ps[h] ? `<div class="pf-blk"><h3>${esc(h)}</h3>${ps[h].map(([d, b, sm]) => `<div class="pf-row"><span class="d">${esc(d)}</span><span><b>${esc(b)}</b>${sm ? `<small>${esc(sm)}</small>` : ""}</span></div>`).join("")}</div>` : "";
+  const PROFILE_COLS = [["Education", "Awards", "Training"], ["Certificates", "Language"]];
+  $("aboutGrid").innerHTML = PROFILE_COLS.map(col => `<div class="pf-col">${col.map(pBlk).join("")}</div>`).join("");
 
   const label = framed ? "Preview" : "Download";
   $("docList").innerHTML = DOCS.map(d => `
