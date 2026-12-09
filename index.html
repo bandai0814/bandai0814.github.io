@@ -503,6 +503,13 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 .headline:empty{display:none}
 .intro-l{margin-top:18px;max-width:34em;font-size:13.5px;line-height:1.95;color:var(--muted)}
 .intro-l p{margin:0 0 16px}
+/* profile 화면: 왼쪽 소개글 자리에 사진과 한 줄 */
+.me-l{display:none;margin:80px 0 0}
+.shell[data-page="about"] .headline,.shell[data-page="about"] .intro-l{display:none}
+.shell[data-page="about"] .me-l{display:block}
+.me-l img{display:block;width:clamp(180px,calc((100svh - 470px) * .88),260px);height:auto}
+.me-l figcaption{margin-top:14px;max-width:30em;font-size:13.5px;line-height:1.7;color:var(--muted)}
+.me-l figcaption:empty{display:none}
 .contact-l{margin-top:auto;display:flex;flex-wrap:wrap;align-items:baseline;font-size:14px;color:var(--muted)}
 .contact-l .k{margin-right:.5em}
 .contact-l a{color:var(--fg);transition:opacity .2s ease}
@@ -626,6 +633,8 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
   .shell{display:block}
   .lside{position:static;height:auto;padding:24px 20px 0}
   .headline{margin-top:40px}
+  .me-l{margin-top:40px}
+  .me-l img{width:200px}
   .contact-l{margin-top:24px}
   .pane{padding:56px 20px 0;min-height:0}
   .arch{margin-top:72px}
@@ -671,6 +680,8 @@ nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
     <p class="role-l" id="roleL"></p>
     <p class="headline" id="headline"></p>
     <div class="intro-l" id="introText"></div>
+    <!-- profile 화면에서만: 소개글 대신 사진 + 한 줄 -->
+    <figure class="me-l" id="meL"><img alt="" id="meImg"><figcaption id="meCap"></figcaption></figure>
     <div class="contact-l" id="contact"></div>
   </aside>
   <main class="pane">
@@ -913,6 +924,8 @@ function renderSite() {
   $("introText").innerHTML = (S.introSite || [S.intro]).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("");
   $("contact").innerHTML = contactHtml();
   $("headline").textContent = S.headline || "";
+  if (S.profilePhoto) $("meImg").src = S.profilePhoto; else $("meL").remove();
+  if ($("meCap")) $("meCap").textContent = S.profileCaption || "";
   $("copyright").textContent = $("vCopy").textContent = "© " + new Date().getFullYear() + " " + S.nameEn;
 
   /* 오른쪽 작업 2열: 메인 이미지(cover) 원본 비율 그대로 */
@@ -1578,6 +1591,7 @@ function route() {
     if (vw) { openView(ref, vw); window.scrollTo(0, 0); requestAnimationFrame(() => window.scrollTo(0, 0)); return; }
     $("vStage").innerHTML = "";
     const page = id === "about" ? id : "work";
+    $("top").dataset.page = page;   // profile 화면이면 왼쪽을 사진 버전으로
     document.querySelectorAll(".pane .page").forEach(sec => { sec.hidden = sec.dataset.page !== page; });
     document.querySelectorAll(".lside nav.main a").forEach(a => {
       if (a.dataset.page === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
