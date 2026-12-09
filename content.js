@@ -79,9 +79,9 @@ window.SITE = {
   profilePhoto: "images/profile-me-1.jpg",
   profileCaptionTitle: "달콤한 인생",   // 굵게
   profileCaption: [
-    "예상했듯, 결말은 비극.",
+    "예상했듯 결말은 뻔한 비극,",
     "그럼에도 끝까지 보게 되는 익숙한 맛의 무서움.",
-    "이걸 설계하는 사람."
+    "이 치밀한 설계자."
   ],
   // 메인 작업 번호 순서 (중요도순, 001부터)
   mainNumbers: ["죽은 연인에게로", "YeahFilms Originals", "HS접근성 프로젝트", "親不孝通り", "BOOGIENOVA", "[LG전자]  BOLD MOVE"],

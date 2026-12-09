@@ -1233,13 +1233,13 @@ function renderVInfo(sl) {
   const w = V.w, ep = sl && sl.ep, b = vBase(ep);
   const target = ep || w, link = linkOf(target);
   const watch = target.yt ? `<button class="watch" type="button" id="vWatch">Play film</button>` : (link ? `<a class="watch" href="${esc(link)}" target="_blank" rel="noopener">${esc(target.platform || "Watch")} ↗</a>` : (V.eps ? `<span class="watch" style="color:var(--muted);cursor:default">${esc(w.note || "공개 예정")}</span>` : ""));
-  const rows = [[b.metaLabel || "Client", b.metaValue || b.client], ["Role", b.role], ["Period", b.period || b.year], ["Format", ep && ep.format ? ep.format : b.format]].filter(r => r[1]);
+  const rows = [[b.metaLabel || "Client", b.metaValue || b.client], ["Role", b.role], ["Format", ep && ep.format ? ep.format : b.format], ["Period", b.period || b.year]].filter(r => r[1]);
   const parts = (b.parts || []).filter(([, t]) => t);
   const about = b.summary || b.desc || "";
   const credits = parseCredits((ep && ep.credits) || b.credits || "");
   $("vInfo").innerHTML = `
     <div class="no">${esc(V.no)}</div>
-    <div class="hd"><div><h2>${esc(w.title)}</h2>${ep && V.eps ? `<div class="ep">${esc(ep.title)}${ep.group ? " · " + esc(ep.group) : ""}</div>` : ""}</div>${watch}</div>
+    <div class="hd"><div><h2>${esc(w.title)}</h2>${ep && V.eps ? `<div class="ep">${esc(ep.title)}</div>` : ""}</div>${watch}</div>
     <dl class="meta">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
     ${parts.length ? `<div class="blk"><div class="lab">My Part</div><dl class="parts">${parts.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join("")}</dl></div>`
       : (b.focus || (b.tasks || []).length ? `<div class="blk"><div class="lab">My Part</div>${b.focus ? `<p class="focus">${esc(b.focus)}</p>` : ""}${(b.tasks || []).length ? `<ul>${b.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div>` : "")}
