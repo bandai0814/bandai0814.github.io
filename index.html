@@ -1620,7 +1620,7 @@ function route() {
   document.body.classList.add("doc-mode");
   $("docView").hidden = false;
   $("pageRule").textContent = doc.page;
-  document.title = S.name + "_" + doc.ko;
+  document.title = "parkjeongwoo_" + doc.id;   // PDF로 저장할 때 파일 이름: parkjeongwoo_resume / _career / _portfolio
   $("sheets").innerHTML = doc.id === "resume" ? resumeDoc() : doc.id === "career" ? careerDoc() : portfolioDoc();
   noImgOnError($("sheets"));
   if (doc.id === "portfolio") justifyBands($("sheets"));
