@@ -396,7 +396,7 @@ Special Thanks | MUSIC BAR SIDE:K`, desc: "후쿠오카 오야후코도리(親�
       client: "데이먼스 이어", format: "Concert Film", role: "AD",
       // 포트폴리오 PDF 프로세스 장: 007(죽은 연인에게로)과 같은 4단계. images = 자료 3장, items = [영어 라벨, 한글 소제목, 본문]
       pdfProcess: {
-        images: [],
+        images: ["images/process/unsolved-p1.jpg", "images/process/unsolved-p2.jpg", "images/process/unsolved-p3.jpg"],
         items: [
           ["[영어 제목 1]", "[소제목 1 작성 예정]", "[본문 1 작성 예정]"],
           ["[영어 제목 2]", "[소제목 2 작성 예정]", "[본문 2 작성 예정]"],
