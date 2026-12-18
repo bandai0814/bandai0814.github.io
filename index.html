@@ -400,6 +400,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .w-tt span{font-size:8pt;font-weight:400;letter-spacing:0;color:var(--ink-2)}
 .w-doc{background:#F4F4F4;outline:.3pt solid var(--rule);outline-offset:-.3pt}
 .w-doc img{object-fit:contain}
+.w-stack{display:flex;flex-direction:column;gap:3mm;background:none;overflow:visible}.w-stack>.w-c{min-height:0;width:100%}
 .w-no{position:absolute;z-index:2;right:0;bottom:0;padding:.8mm 1.4mm;font-size:5.5pt;font-weight:600;letter-spacing:.06em;color:#fff;background:#0A0A0A;font-variant-numeric:tabular-nums}
 .w-pband:not(.done){max-height:110mm}
 /* 2026-12-18 프로세스 장도 작업 장처럼 제목 바로 아래에서 이미지 시작 (제목–이미지 간격 통일) */
@@ -1533,10 +1534,13 @@ function wImages(p) {
    각 줄 안에서는 높이가 같고 폭은 화면비대로. 가장 크게 보이는 나눔을 고르고,
    높이가 MAXH를 넘으면 전체를 줄여 가운데에 둠 (단위 mm) */
 function justifyBand(band) {
-  const cells = [...band.querySelectorAll(".w-c")];
+  const cells = [...band.children].flatMap(x => x.classList.contains("w-row") ? [...x.children] : [x]).filter(x => x.classList.contains("w-c"));
   if (!cells.length) return;
   const W = Number(band.dataset.w) || 320, G = Number(band.dataset.g) || 1, MAXH = Number(band.dataset.maxh) || 81;
-  const ars = cells.map(c => { const i = c.querySelector("img"); return i && i.naturalWidth ? i.naturalWidth / i.naturalHeight : 16 / 9; });
+  const arOf = c => { const i = c.querySelector("img"); return i && i.naturalWidth ? i.naturalWidth / i.naturalHeight : 16 / 9; };
+  /* 위아래로 묶은 칸: 폭이 같고 높이를 나눠 가짐 → 칸 전체 비율 = 1 / (각 비율의 역수 합) */
+  const ars = cells.map(c => c.classList.contains("w-stack") ? 1 / [...c.children].reduce((s, k) => s + 1 / arOf(k), 0) : arOf(c));
+  cells.forEach(c => { if (c.classList.contains("w-stack")) [...c.children].forEach(k => { k.style.flex = (1 / arOf(k)).toFixed(4) + " 1 0"; }); });
   const sum = a => a.reduce((x, y) => x + y, 0);
   let best = null;
   const fixed = parseInt(band.dataset.first, 10);      // pdfRows를 적은 작업은 첫 줄 장수를 그대로 따름
@@ -1556,10 +1560,13 @@ function justifyBand(band) {
     const rh = (best.w - G * (r.length - 1)) / sum(r);
     const row = document.createElement("div");
     row.className = "w-row";
-    r.forEach(ar => { const c = cells[at++]; c.style.width = (rh * ar).toFixed(3) + "mm"; c.style.height = rh.toFixed(3) + "mm"; row.appendChild(c); });
+    r.forEach(ar => { const c = cells[at++];
+      /* 위아래 칸은 사이 간격(G)만큼 사진 높이가 줄어드니 폭도 그만큼 줄여 사진이 칸에 꼭 맞게 */
+      const cw = c.classList.contains("w-stack") ? (rh - G) * ar : rh * ar;
+      c.style.width = cw.toFixed(3) + "mm"; c.style.height = rh.toFixed(3) + "mm"; row.appendChild(c); });
     band.appendChild(row);
   });
-  band.style.width = best.w.toFixed(3) + "mm";
+  band.style.width = Math.max(...[...band.children].map(row => [...row.children].reduce((s, c) => s + parseFloat(c.style.width), 0) + G * (row.children.length - 1))).toFixed(3) + "mm";
   band.classList.add("done");
 }
 function justifyBands(root) {
@@ -1577,18 +1584,18 @@ function wProcess(p, pg, no) {
   const raw = pg.items || [];
   /* [영문 제목, 한글 소제목, 본문] 3칸이면 영문 라벨까지 표시 */
   const steps = raw.map(it => it.length >= 4 ? [it[2], it[3], it[1]] : it.length === 3 ? [it[1], it[2], it[0]] : [it[0], it[1], ""]);
-  const imgs = (pg.images || raw.filter(it => it.length >= 4).map(it => it[0])).slice(0, 3);  /* 프로세스 이미지는 3장 한 줄 */
+  const imgs = (pg.images || raw.filter(it => it.length >= 4).map(it => it[0])).slice(0, 6);  /* 프로세스 이미지는 한 줄 (보통 3장). [위, 아래] 배열은 한 칸에 위아래로 */
   const step = ([t, d, en], i) => true
     ? `<div class="w-pc w-pc3"><span class="en"><span class="n">${pad2(i + 1)}</span>${esc(en || "")}</span><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ""}</div>`
     : `<div class="w-pc"><b><span class="n">${pad2(i + 1)}</span>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ""}</div>`;
-  const cell = src => `<div class="w-c w-doc">${src ? `<img alt="" src="${esc(src)}">` : `<span class="w-todo">자료 추가 예정</span>`}</div>`;
+  const cell = src => Array.isArray(src) ? `<div class="w-c w-stack">${src.map(cell).join("")}</div>` : `<div class="w-c w-doc">${src ? `<img alt="" src="${esc(src)}">` : `<span class="w-todo">자료 추가 예정</span>`}</div>`;
   if (pg.layout === "side") return `<article class="sheet wide"><div class="w-proj">
     ${wHead(p.pdfFormat || p.format, p.title)}
     <div class="w-pside"><div class="w-pgrid">${imgs.map(cell).join("")}</div><div class="w-psteps">${steps.map(step).join("")}</div></div>
   </div>${wFoot(no, linkOf(p))}</article>`;
   return `<article class="sheet wide"><div class="w-proj">
     ${wHead(p.pdfFormat || p.format, p.title)}
-    <div class="w-band w-pband" data-w="292" data-maxh="${pg.maxh || 70}" data-first="3" data-g="3">${(imgs.length ? imgs : ["", "", ""]).map(cell).join("")}</div>
+    <div class="w-band w-pband" data-w="292" data-maxh="${pg.maxh || 70}" data-first="${Math.max(imgs.length, 3)}" data-g="3">${(imgs.length ? imgs : ["", "", ""]).map(cell).join("")}</div>
     <div class="w-pinfo nonote"><div class="w-pcaps" style="--n:${Math.max(steps.length, 1)}">${steps.map(step).join("")}</div>${pg.outro ? `<p class="w-pout">${esc(pg.outro)}</p>` : ""}${(() => { const [lead, ...rest] = String(pg.insight || "[Insight 작성 예정]").split("\n"); return `<div class="w-pins"><h4>INSIGHT</h4><div><b>${esc(lead)}</b>${rest.length ? `<p>${esc(rest.join(" "))}</p>` : ""}</div></div>`; })()}</div>
   </div>${wFoot(no, linkOf(p))}</article>`;
 }
