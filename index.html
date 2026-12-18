@@ -400,6 +400,10 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .w-tt span{font-size:8pt;font-weight:400;letter-spacing:0;color:var(--ink-2)}
 .w-doc{background:#F4F4F4;outline:.3pt solid var(--rule);outline-offset:-.3pt}
 .w-doc img{object-fit:contain}
+.w-pstep{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 6mm;padding:0 14mm;flex:none}
+.w-ps{display:flex;flex-direction:column;justify-content:flex-end;gap:3mm;min-height:0;height:100%}
+.w-ps>div{position:relative;flex:1 1 0;min-height:0;display:flex;align-items:flex-end}
+.w-ps img{display:block;max-width:100%;max-height:100%;outline:.3pt solid var(--rule)}
 .w-stack{display:flex;flex-direction:column;gap:3mm;background:none;overflow:visible}.w-stack>.w-c{min-height:0;width:100%}
 .w-no{position:absolute;z-index:2;right:0;bottom:0;padding:.8mm 1.4mm;font-size:5.5pt;font-weight:600;letter-spacing:.06em;color:#fff;background:#0A0A0A;font-variant-numeric:tabular-nums}
 .w-pband:not(.done){max-height:110mm}
@@ -1593,9 +1597,14 @@ function wProcess(p, pg, no) {
     ${wHead(p.pdfFormat || p.format, p.title)}
     <div class="w-pside"><div class="w-pgrid">${imgs.map(cell).join("")}</div><div class="w-psteps">${steps.map(step).join("")}</div></div>
   </div>${wFoot(no, linkOf(p))}</article>`;
+  /* layout "steps": 이미지 칸을 단계 칸과 똑같은 폭으로, 단계마다 한 칸 (아래쪽 맞춤) */
+  const scell = src => `<div class="w-ps">${(Array.isArray(src) ? src : [src]).map(s => `<div>${s ? `<img alt="" src="${esc(s)}">` : `<span class="w-todo">자료 추가 예정</span>`}</div>`).join("")}</div>`;
+  const band = pg.layout === "steps"
+    ? `<div class="w-pstep" style="--n:${Math.max(steps.length, 1)};height:${Number(pg.maxh) || 56}mm">${imgs.map(scell).join("")}</div>`
+    : `<div class="w-band w-pband" data-w="292" data-maxh="${pg.maxh || 70}" data-first="${Math.max(imgs.length, 3)}" data-g="3">${(imgs.length ? imgs : ["", "", ""]).map(cell).join("")}</div>`;
   return `<article class="sheet wide"><div class="w-proj">
     ${wHead(p.pdfFormat || p.format, p.title)}
-    <div class="w-band w-pband" data-w="292" data-maxh="${pg.maxh || 70}" data-first="${Math.max(imgs.length, 3)}" data-g="3">${(imgs.length ? imgs : ["", "", ""]).map(cell).join("")}</div>
+    ${band}
     <div class="w-pinfo nonote"><div class="w-pcaps" style="--n:${Math.max(steps.length, 1)}">${steps.map(step).join("")}</div>${pg.outro ? `<p class="w-pout">${esc(pg.outro)}</p>` : ""}${(() => { const [lead, ...rest] = String(pg.insight || "[Insight 작성 예정]").split("\n"); return `<div class="w-pins"><h4>INSIGHT</h4><div><b>${esc(lead)}</b>${rest.length ? `<p>${esc(rest.join(" "))}</p>` : ""}</div></div>`; })()}</div>
   </div>${wFoot(no, linkOf(p))}</article>`;
 }
