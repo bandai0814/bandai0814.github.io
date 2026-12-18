@@ -394,6 +394,16 @@ Special Thanks | MUSIC BAR SIDE:K`, desc: "후쿠오카 오야후코도리(親�
       archiveTitle: "[DMY]  제 2 미해결문제 第 2 未解決問題 : //",   // Archive 목록에서만 이렇게 보임
       career: false,   // 경력기술서에서 뺌
       client: "데이먼스 이어", format: "Concert Film", role: "AD",
+      // 포트폴리오 PDF 프로세스 장: 007(죽은 연인에게로)과 같은 4단계. images = 자료 3장, items = [영어 라벨, 한글 소제목, 본문]
+      pdfProcess: {
+        images: [],
+        items: [
+          ["step 1", "[소제목 작성 예정]", "[본문 작성 예정]"],
+          ["step 2", "[소제목 작성 예정]", "[본문 작성 예정]"],
+          ["step 3", "[소제목 작성 예정]", "[본문 작성 예정]"],
+          ["step 4", "[소제목 작성 예정]", "[본문 작성 예정]"]
+        ],
+        insight: "[Insight 작성 예정]" },
       period: "2026.04 – 2026.06", year: "2026", yt: "chXvY65Dh_g",
       files: [],
       focus: "연출 설계 및 현장 운영",
