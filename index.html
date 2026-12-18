@@ -402,7 +402,8 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .w-doc img{object-fit:contain}
 .w-no{position:absolute;z-index:2;right:0;bottom:0;padding:.8mm 1.4mm;font-size:5.5pt;font-weight:600;letter-spacing:.06em;color:#fff;background:#0A0A0A;font-variant-numeric:tabular-nums}
 .w-pband:not(.done){max-height:110mm}
-.w-pband{margin-top:auto}.w-pinfo{margin-bottom:auto;padding-bottom:12mm}
+/* 2026-12-18 프로세스 장도 작업 장처럼 제목 바로 아래에서 이미지 시작 (제목–이미지 간격 통일) */
+.w-pband{margin-top:0}.w-pinfo{margin-bottom:auto;padding-bottom:12mm}
 .w-pinfo{display:grid;grid-template-columns:58mm minmax(0,1fr);gap:12mm;padding:7mm 14mm 0}
 .w-pinfo.nonote{grid-template-columns:minmax(0,1fr)}
 .w-pnote{margin:0;font-size:8pt;line-height:1.75;word-break:keep-all;padding-left:3mm;border-left:1.2pt solid #0A0A0A}

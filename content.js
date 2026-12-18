@@ -176,7 +176,7 @@ window.SITE = {
       pdfImages: ["images/lover-highlight-4.jpg", "images/lover-highlight-1.jpg", "images/lover-highlight-2.jpg", "thumb", "images/lover-highlight-3.jpg"], pdfRows: [3, 2],
       // 포트폴리오 PDF 프로세스 장: images = 작업 흐름 순서대로 보여줄 문서 이미지, items = [번호 옆 소제목, 설명]
       pdfProcess: {
-        maxh: 52, images: ["images/process/lover-p2.jpg", "images/process/lover-p3.jpg", "images/process/lover-p4.jpg"],
+        maxh: 56.5, images: ["images/process/lover-p2.jpg", "images/process/lover-p3.jpg", "images/process/lover-p4.jpg"],
         items: [
           ["visual direction", "셋리스트 분석 및 연출 기획", "본 아티스트의 음악은 잔잔하고 어두운 듯하면서도 그 안에 묘한 리듬감이 있습니다. 빠른 컷 전환보다는 이런 곡의 분위기를 살리고 싶어, 조명 변화에 맞춰 캠코더와 여러 광학 필터를 활용하는 방식을 구상했습니다."],
           ["camera layout", "현장 답사 및 촬영 설계", "막상 공연장에서 보니 카메라와 무대 사이의 거리가 상당했습니다. 자칫 뻔하고 유사한 풀샷만 남을 것 같아, 아티스트의 표정이나 악기를 연주하는 손처럼 가까이서 담아야 할 장면은 리허설 때 미리 촬영하기로 했습니다."],
