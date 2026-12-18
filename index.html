@@ -1576,10 +1576,10 @@ function wProcess(p, pg, no) {
   /* 단계: [소제목, 설명] (예전 형식 [이미지, 영문 단계, 소제목, 설명]도 읽음). 메모 칸은 쓰지 않음 */
   const raw = pg.items || [];
   /* [영문 제목, 한글 소제목, 본문] 3칸이면 영문 라벨까지 표시 */
-  const steps = raw.map(it => it.length >= 4 ? [it[2], it[3]] : it.length === 3 ? [it[1], it[2], it[0]] : [it[0], it[1]]);
+  const steps = raw.map(it => it.length >= 4 ? [it[2], it[3], it[1]] : it.length === 3 ? [it[1], it[2], it[0]] : [it[0], it[1], ""]);
   const imgs = (pg.images || raw.filter(it => it.length >= 4).map(it => it[0])).slice(0, 3);  /* 프로세스 이미지는 3장 한 줄 */
-  const step = ([t, d, en], i) => en
-    ? `<div class="w-pc w-pc3"><span class="en"><span class="n">${pad2(i + 1)}</span>${esc(en)}</span><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ""}</div>`
+  const step = ([t, d, en], i) => true
+    ? `<div class="w-pc w-pc3"><span class="en"><span class="n">${pad2(i + 1)}</span>${esc(en || "")}</span><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ""}</div>`
     : `<div class="w-pc"><b><span class="n">${pad2(i + 1)}</span>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ""}</div>`;
   const cell = src => `<div class="w-c w-doc">${src ? `<img alt="" src="${esc(src)}">` : `<span class="w-todo">자료 추가 예정</span>`}</div>`;
   if (pg.layout === "side") return `<article class="sheet wide"><div class="w-proj">
@@ -1588,8 +1588,8 @@ function wProcess(p, pg, no) {
   </div>${wFoot(no, linkOf(p))}</article>`;
   return `<article class="sheet wide"><div class="w-proj">
     ${wHead(p.pdfFormat || p.format, p.title)}
-    <div class="w-band w-pband" data-w="320" data-maxh="${pg.maxh || 110}" data-first="3" data-g="3">${(imgs.length ? imgs : ["", "", ""]).map(cell).join("")}</div>
-    <div class="w-pinfo nonote"><div class="w-pcaps" style="--n:${Math.max(steps.length, 1)}">${steps.map(step).join("")}</div>${pg.outro ? `<p class="w-pout">${esc(pg.outro)}</p>` : ""}${pg.insight ? (() => { const [lead, ...rest] = String(pg.insight).split("\n"); return `<div class="w-pins"><h4>INSIGHT</h4><div><b>${esc(lead)}</b>${rest.length ? `<p>${esc(rest.join(" "))}</p>` : ""}</div></div>`; })() : ""}</div>
+    <div class="w-band w-pband" data-w="292" data-maxh="${pg.maxh || 70}" data-first="3" data-g="3">${(imgs.length ? imgs : ["", "", ""]).map(cell).join("")}</div>
+    <div class="w-pinfo nonote"><div class="w-pcaps" style="--n:${Math.max(steps.length, 1)}">${steps.map(step).join("")}</div>${pg.outro ? `<p class="w-pout">${esc(pg.outro)}</p>` : ""}${(() => { const [lead, ...rest] = String(pg.insight || "[Insight 작성 예정]").split("\n"); return `<div class="w-pins"><h4>INSIGHT</h4><div><b>${esc(lead)}</b>${rest.length ? `<p>${esc(rest.join(" "))}</p>` : ""}</div></div>`; })()}</div>
   </div>${wFoot(no, linkOf(p))}</article>`;
 }
 /* 챕터 표지: 큰 번호 + 챕터 이름, 오른쪽에 이 챕터의 작업과 쪽 번호 */
@@ -1612,7 +1612,7 @@ function wProject(p, no) {
   const part = `${pw.focus ? `<p class="focus">${esc(pw.focus)}</p>` : ""}<div class="w-gs">${["Pre", "Production", "Post"].map((l, i) => gauge(l, share[i])).join("")}</div>`;
   return `<article class="sheet wide"><div class="w-proj">
     ${wHead(p.pdfFormat || p.format, p.title, client)}
-    ${imgs.length ? `<div class="w-band"${p.pdfMaxh ? ` data-maxh="${Number(p.pdfMaxh)}"` : ""}${(p.pdfRows || [])[0] ? ` data-first="${Number(p.pdfRows[0])}"` : ""}>${imgs.map(wCell).join("")}</div>` : ""}
+    ${imgs.length ? `<div class="w-band" data-w="292" data-maxh="${Number(p.pdfMaxh) || 94}"${(p.pdfRows || [])[0] ? ` data-first="${Number(p.pdfRows[0])}"` : ""}>${imgs.map(wCell).join("")}</div>` : ""}
     <div class="w-info">
       <dl class="w-meta">
         <dt>${esc(p.metaLabel || "Client")}</dt><dd>${esc(p.metaValue || p.client || "")}</dd>
