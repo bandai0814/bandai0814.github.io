@@ -311,7 +311,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 /* 표지: 왼쪽 위 이름, 왼쪽 아래 한 줄 + 연도, 오른쪽에 화면 높이를 꽉 채운 이미지 */
 .w-head{position:absolute;left:12mm;top:11mm}
 .w-head .l1,.w-head .l2{font-size:42pt;font-weight:500;letter-spacing:-.045em;line-height:1;text-transform:uppercase;white-space:nowrap}
-.w-head .sub{margin-top:2.5mm;font-size:20pt;font-weight:300;letter-spacing:-.02em;line-height:1.1;text-transform:uppercase;white-space:nowrap}
+.w-head .sub{margin-top:2.5mm;font-size:16pt;font-weight:300;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
 .w-cov{position:absolute;right:0;top:0;height:100%;display:flex;gap:1mm}
 .w-cov img{display:block;height:100%;width:auto}
 .w-base{position:absolute;left:8mm;bottom:8mm}
@@ -339,6 +339,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .w-band:not(.done){flex-direction:row;flex-wrap:wrap;justify-content:center;max-height:98mm;overflow:hidden}
 .w-band:not(.done) .w-c{width:79.2mm;aspect-ratio:16/9}
 .w-row{display:flex;gap:1mm}
+.w-pband .w-row,.w-aband .w-row{gap:3mm}.w-pband.done,.w-aband.done{gap:3mm}
 .w-c{position:relative;flex:none;overflow:hidden;background:#EFEFEF}
 .w-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 .w-cap{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:5mm 2mm 1.4mm;font-size:6pt;font-weight:500;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
@@ -391,6 +392,105 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .w-about p{line-height:1.7}
 .w-end .say{margin:3mm 0 0;font-size:11pt;line-height:1.6;letter-spacing:-.01em;max-width:170mm}
 .w-end .sub{margin-top:7mm}
+
+/* 2026-12-16 포트폴리오 25쪽: 챕터 표지 · 프로세스 장 · 머리 타이포 · Archive 썸네일 */
+.w-ttl{height:30mm;flex-direction:column;gap:1.6mm}
+.w-kick{font-size:6pt;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2)}
+.w-tt{font-size:15pt;font-weight:600;letter-spacing:-.025em;line-height:1.1;display:flex;align-items:baseline;gap:3mm}
+.w-tt span{font-size:8pt;font-weight:400;letter-spacing:0;color:var(--ink-2)}
+.w-doc{background:#F4F4F4;outline:.3pt solid var(--rule);outline-offset:-.3pt}
+.w-doc img{object-fit:contain}
+.w-no{position:absolute;z-index:2;right:0;bottom:0;padding:.8mm 1.4mm;font-size:5.5pt;font-weight:600;letter-spacing:.06em;color:#fff;background:#0A0A0A;font-variant-numeric:tabular-nums}
+.w-pband:not(.done){max-height:110mm}
+.w-pband{margin-top:auto}.w-pinfo{margin-bottom:auto;padding-bottom:12mm}
+.w-pinfo{display:grid;grid-template-columns:58mm minmax(0,1fr);gap:12mm;padding:7mm 14mm 0}
+.w-pinfo.nonote{grid-template-columns:minmax(0,1fr)}
+.w-pnote{margin:0;font-size:8pt;line-height:1.75;word-break:keep-all;padding-left:3mm;border-left:1.2pt solid #0A0A0A}
+.w-pcaps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 6mm;padding-top:1.3mm}
+.w-pc{position:relative;border-top:.8pt solid #0A0A0A;padding-top:2.4mm}
+.w-pc::before{content:"";position:absolute;left:0;top:-1.25mm;width:1.7mm;height:1.7mm;border-radius:50%;background:#0A0A0A}
+.w-pc:not(:last-child)::after{content:"";position:absolute;right:-3.2mm;top:-.95mm;border-left:1.6mm solid #0A0A0A;border-top:.75mm solid transparent;border-bottom:.75mm solid transparent}
+.w-pc .n em{font-style:normal;margin-left:2mm;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
+.w-pc .n{display:block;font-size:6pt;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums;margin-bottom:1mm}
+.w-pc b{display:block;font-size:7.5pt;font-weight:600;line-height:1.4}
+.w-pc small{display:block;margin-top:.8mm;font-size:6.5pt;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.w-chap{position:absolute;inset:0}
+.w-cn{position:absolute;left:10mm;top:4mm;font-size:150pt;font-weight:200;letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums}
+.w-cname{position:absolute;left:12mm;bottom:16mm;font-size:30pt;font-weight:600;letter-spacing:-.035em;line-height:1}
+.w-cname small{display:block;margin-top:3mm;font-size:9pt;font-weight:400;letter-spacing:0;color:var(--ink-2)}
+.w-clist{position:absolute;right:14mm;bottom:16mm;width:120mm}
+.w-cr{display:grid;grid-template-columns:34mm minmax(0,1fr) 12mm;gap:3mm;align-items:baseline;padding:2.3mm 0;border-top:.5pt solid var(--rule)}
+.w-cr:last-child{border-bottom:.5pt solid var(--rule)}
+.w-cr .l{font-size:6pt;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.w-cr b{font-size:8.5pt;font-weight:600}
+.w-cr .p{font-size:6.5pt;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.w-ix{grid-template-columns:repeat(var(--c),minmax(0,1fr))}
+.w-ixh{height:9mm;display:flex;align-items:baseline;gap:2mm;font-size:10pt;font-weight:600;letter-spacing:-.02em}
+.w-ixh span{font-size:6.5pt;font-weight:500;letter-spacing:.1em;color:var(--ink-2)}
+.w-todo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:7pt;color:var(--ink-2);letter-spacing:.04em}
+.w-info{grid-template-columns:44mm 52mm minmax(0,1fr);gap:13mm}
+.w-part .focus{margin:0 0 3.2mm;font-weight:600;line-height:1.5;word-break:keep-all}
+.w-gs{display:grid;gap:2.3mm}
+.w-g{display:grid;grid-template-columns:13mm 24mm;justify-content:start;align-items:center;gap:2mm}
+.w-g .l{font-size:6.5pt;color:var(--ink-2)}
+.w-g .bar{position:relative;height:1.3mm;background:#ECECEC}
+.w-g .bar i{position:absolute;left:0;top:0;bottom:0;background:#0A0A0A}
+.w-g .v{font-size:7pt;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.w-about p+p{margin-top:.6em}
+.w-chh{display:flex;align-items:baseline;gap:2.5mm;margin:0 0 4mm;font-size:11pt;font-weight:600;letter-spacing:-.02em}
+.w-chh span{font-size:6.5pt;font-weight:500;letter-spacing:.1em;color:var(--ink-2)}
+.w-lists .w-chh~.w-chh{margin-top:9mm}
+.w-aband:not(.done){max-height:62mm}
+.w-aband+.w-arc{margin-top:7mm}
+
+/* 2026-12-18 프로세스: 번호+소제목, 설명 진하게 · 옆 배치(side) */
+.w-pc .n{display:inline;margin:0 2mm 0 0;font-size:inherit;font-weight:600;letter-spacing:0;color:var(--ink-2)}
+.w-pc b{font-size:9pt;font-weight:600;line-height:1.35}
+.w-pc small{margin-top:1.4mm;font-size:7.6pt;line-height:1.6;color:#2B2B2B}
+.w-pside{flex:1;min-height:0;display:grid;grid-template-columns:205mm minmax(0,1fr);gap:12mm;align-items:center;padding:0 14mm 6mm}
+.w-pgrid{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.w-pgrid .w-c{position:relative;aspect-ratio:16/9;overflow:hidden}
+.w-pgrid .w-c img{width:100%;height:100%;object-fit:contain;display:block}
+.w-psteps{display:grid;gap:5.5mm;border-left:.8pt solid #0A0A0A;padding-left:6mm}
+.w-psteps .w-pc{border-top:0;padding-top:0}
+.w-psteps .w-pc::before{left:-7.25mm;top:1.1mm}
+.w-psteps .w-pc::after{display:none}
+.w-about h4+p{margin-top:0}
+.w-about p+h4{margin-top:6mm!important}
+
+/* 2026-12-18 글자 크기 체계 (가로 PDF). 네 단계만 씀
+   T1 16pt 페이지 제목 · T2 10pt 소제목 · T3 8.5pt 본문 · T4 7pt 라벨/캡션/쪽번호
+   표지·챕터·엔딩의 큰 글자(42pt 등)는 디스플레이용으로 따로 둠 */
+.sheet.wide{font-size:8.5pt}
+/* T1 */
+.w-tt,.w-ttl,.w-head .sub{font-size:16pt}
+/* T2 */
+.w-pc b,.w-ixh,.w-chh,.w-ab-t,.w-base p,.w-end .say,.w-end .sub{font-size:10pt}
+/* T3 */
+.w-about p,.w-part .focus,.w-meta dd,.w-pc small,.w-li b,.w-pr b,.w-ar b,.w-cr b,.w-tt span,.w-cname small,.w-pnote{font-size:8.5pt}
+/* T4 */
+.sheet.wide h4,.w-meta dt,.w-info h4,.w-g .l,.w-g .v,.w-kick,.w-foot,.w-cap,.w-no,.w-todo,.w-li small,.w-li .n,.w-li .y,.w-pr .d,.w-pr small,.w-ar .y,.w-ar span,.w-cr .l,.w-cr .p,.w-ixh span,.w-chh span,.w-end ul{font-size:7pt}
+.w-pc .n{font-size:inherit}
+.w-about p{line-height:1.65}
+.w-pc small{line-height:1.55}
+.w-meta{grid-template-columns:13mm minmax(0,1fr)}
+.w-info{grid-template-columns:48mm 54mm minmax(0,1fr)!important;gap:12mm!important}
+.w-meta dd{white-space:nowrap}
+.w-g{grid-template-columns:15mm 24mm}
+/* 아래쪽 여백: 내용이 쪽번호 줄에 붙지 않게 */
+.w-foot{bottom:6mm}
+.sheet.wide .w-proj{box-sizing:border-box;padding-bottom:17mm}
+.w-pinfo{padding-bottom:0}
+.w-pinfo{row-gap:0}
+.w-pc3 .en{display:block;margin-bottom:1.6mm;font-size:7pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.w-pc3 .en .n{display:inline;margin:0 2.2mm 0 0;font-size:10pt;font-weight:600;letter-spacing:0;color:var(--ink)}
+.w-pc3 b{font-size:10pt;font-weight:600;line-height:1.35}
+.w-pc3 small{margin-top:1.6mm;font-size:8.5pt;line-height:1.6;color:#2B2B2B}
+.w-pins{display:grid;grid-template-columns:22mm minmax(0,1fr);gap:0 4mm;margin-top:7mm;padding-top:4mm;border-top:.5pt solid var(--rule)}
+.w-pins h4{margin:0;font-size:7pt;font-weight:500;color:var(--ink-2)}
+.w-pins b{display:block;font-size:10pt;font-weight:600;line-height:1.4}
+.w-pins p{margin:1.4mm 0 0;font-size:8.5pt;line-height:1.65;max-width:230mm}
+.w-pout{margin:0;padding-top:6mm;font-size:8.5pt;line-height:1.6;color:var(--ink)}
 
 /* ---------- mode switching ---------- */
 body.doc-mode header, body.doc-mode footer{display:none}
@@ -803,6 +903,7 @@ const DOCS = [
 ];
 
 const pad3 = n => String(n).padStart(3, "0");
+const pad2 = n => String(n).padStart(2, "0");
 const lookup = ref => { const [set, i] = ref.split(":"); return S[set][i]; };
 /* 사이트에는 기간 대신 연도만, 진행 중이면 "2026 (WIP)" */
 /* 화면용: (WIP)를 따로 감싸서 휴대폰에서는 연도 아래 줄로 */
@@ -918,8 +1019,8 @@ function profileSecs(site) {
   const byYear = list => list.map((c, i) => [c, i]).sort((a, b) => String(b[0].date).slice(0, 4) - String(a[0].date).slice(0, 4) || a[1] - b[1]).map(([c]) => c);
   const certs = (S.certificates || []).filter(c => !site || c.onSite !== false);
   /* 괄호 안 과정 이름은 아래 줄로 (한 줄에 들어가게) */
-  /* "○○ (과정) 수료" → "○○ 수료 (과정)": PDF에서는 괄호를 아래 줄로, 사이트에서는 한 줄로 */
-  const train = t => { const m = String(t.name).match(/^(.*?)\s*\(([^)]+)\)\s*(.*)$/); return m ? [t.year, (m[1] + " " + m[3]).trim() + (site ? " " : "\n") + "(" + m[2] + ")", t.issuer] : [t.year, t.name, t.issuer]; };
+  /* "○○ (과정) 수료" → 사이트: "○○ 수료 (과정)" 한 줄 · PDF: 굵은 줄 "○○ 수료", 과정 이름은 작은 줄로 */
+  const train = t => { const m = String(t.name).match(/^(.*?)\s*\(([^)]+)\)\s*(.*)$/); return !m ? [t.year, t.name, t.issuer] : site ? [t.year, (m[1] + " " + m[3]).trim() + " (" + m[2] + ")", t.issuer] : [t.year, (m[1] + " " + m[3]).trim(), [m[2], t.issuer].filter(Boolean).join(" · ")]; };
   return [
     ["Education", (S.education || []).map(e => [String(e.period).replace(" – ", " –\n"), e.school + " " + e.major, [e.second && "복수전공 · " + e.second, e.gpa && "GPA " + e.gpa].filter(Boolean).join("\n")])],
     ["Training", (S.training || []).map(train)],
@@ -1340,8 +1441,8 @@ function resumeDoc() {
       <div class="r-contact">${esc(S.email)}${S.instagram ? "<br>@" + esc(S.instagram) : ""}<br><a class="r-site" href="https://${esc(S.siteUrl)}" target="_blank" rel="noopener">${esc(S.siteUrl)}</a></div>
     </div>
     ${rSec("학력", S.education.map(e => rRow(e.period, `<b>${esc(e.school)}</b> ${esc(e.major)}${e.second ? "<br>복수전공 / " + esc(e.second) : ""}`, e.gpa ? "학점 " + e.gpa : "")).join(""))}
-    ${rSec("주요 작업", works().map(p => rRow(p.period || p.year, `<b>${esc(p.title)}</b>${p.client && !p.title.includes(p.client) ? " · " + esc(p.client) : ""}`, p.format)).join(""))}
-    ${rSec("기타 참여", plainArchive().map(a => rRow(a.year, `<b>${esc(a.title.replace(/^\[[^\]]+\]\s*/, ""))}</b>${/^\[/.test(a.title) ? " · " + esc(a.title.match(/^\[([^\]]+)\]/)[1]) : (a.client ? " · " + esc(a.client) : "")}`, a.format)).join(""))}
+    ${rSec("주요 작업", careerWorks().map(p => rRow(p.period || p.year, `<b>${esc(p.title)}</b>${p.client && !p.title.includes(p.client) ? " · " + esc(p.client) : ""}`, p.format)).join(""))}
+    ${rSec("기타 참여", [...works().filter(w => w.career === false), ...plainArchive().filter(a => a.career !== true)].map(a => rRow(a.year, `<b>${esc(a.title.replace(/^\[[^\]]+\]\s*/, ""))}</b>${/^\[/.test(a.title) ? " · " + esc(a.title.match(/^\[([^\]]+)\]/)[1]) : (a.client ? " · " + esc(a.client) : "")}`, a.format)).join(""))}
     ${rSec("수상", S.awards.map(a => rRow(a.year, `<b>${esc(a.name)}</b> · ${esc(a.detail)}`)).join(""))}
     ${rSec("자격", certRows(c => !c.lang))}
     ${rSec("어학", certRows(c => c.lang))}
@@ -1430,7 +1531,7 @@ function wImages(p) {
 function justifyBand(band) {
   const cells = [...band.querySelectorAll(".w-c")];
   if (!cells.length) return;
-  const W = 320, G = 1, MAXH = 98;
+  const W = Number(band.dataset.w) || 320, G = Number(band.dataset.g) || 1, MAXH = Number(band.dataset.maxh) || 81;
   const ars = cells.map(c => { const i = c.querySelector("img"); return i && i.naturalWidth ? i.naturalWidth / i.naturalHeight : 16 / 9; });
   const sum = a => a.reduce((x, y) => x + y, 0);
   let best = null;
@@ -1463,17 +1564,51 @@ function justifyBands(root) {
     band.querySelectorAll("img").forEach(i => { if (!i.complete || !i.naturalWidth) { i.addEventListener("load", () => justifyBand(band)); i.addEventListener("error", () => setTimeout(() => justifyBand(band), 0)); } });
   });
 }
+/* 페이지 머리: 위에 작은 대문자 라벨(유형), 아래 제목 + 클라이언트 */
+const wHead = (label, title) => `<div class="w-ttl"><div class="w-kick">${esc(label)}</div><div class="w-tt">${esc(String(title).replace(/^\[[^\]]+\]\s*/, ""))}</div></div>`;
+/* 프로세스 장: 단계 흐름이 보이게. 문서 이미지(번호) → 아래 번호·단계·제목·설명이 화살표 줄로 이어짐, 왼쪽에 한 문단 메모 */
+const PROC_TODO = { items: [["[자료 추가 예정]", ""], ["[자료 추가 예정]", ""], ["[자료 추가 예정]", ""]] };
+function wProcess(p, pg, no) {
+  /* 단계: [소제목, 설명] (예전 형식 [이미지, 영문 단계, 소제목, 설명]도 읽음). 메모 칸은 쓰지 않음 */
+  const raw = pg.items || [];
+  /* [영문 제목, 한글 소제목, 본문] 3칸이면 영문 라벨까지 표시 */
+  const steps = raw.map(it => it.length >= 4 ? [it[2], it[3]] : it.length === 3 ? [it[1], it[2], it[0]] : [it[0], it[1]]);
+  const imgs = (pg.images || raw.filter(it => it.length >= 4).map(it => it[0])).slice(0, 3);  /* 프로세스 이미지는 3장 한 줄 */
+  const step = ([t, d, en], i) => en
+    ? `<div class="w-pc w-pc3"><span class="en"><span class="n">${pad2(i + 1)}</span>${esc(en)}</span><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ""}</div>`
+    : `<div class="w-pc"><b><span class="n">${pad2(i + 1)}</span>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ""}</div>`;
+  const cell = src => `<div class="w-c w-doc">${src ? `<img alt="" src="${esc(src)}">` : `<span class="w-todo">자료 추가 예정</span>`}</div>`;
+  if (pg.layout === "side") return `<article class="sheet wide"><div class="w-proj">
+    ${wHead(p.pdfFormat || p.format, p.title)}
+    <div class="w-pside"><div class="w-pgrid">${imgs.map(cell).join("")}</div><div class="w-psteps">${steps.map(step).join("")}</div></div>
+  </div>${wFoot(no, linkOf(p))}</article>`;
+  return `<article class="sheet wide"><div class="w-proj">
+    ${wHead(p.pdfFormat || p.format, p.title)}
+    <div class="w-band w-pband" data-w="320" data-maxh="${pg.maxh || 110}" data-first="3" data-g="3">${(imgs.length ? imgs : ["", "", ""]).map(cell).join("")}</div>
+    <div class="w-pinfo nonote"><div class="w-pcaps" style="--n:${Math.max(steps.length, 1)}">${steps.map(step).join("")}</div>${pg.outro ? `<p class="w-pout">${esc(pg.outro)}</p>` : ""}${pg.insight ? (() => { const [lead, ...rest] = String(pg.insight).split("\n"); return `<div class="w-pins"><h4>Insight</h4><div><b>${esc(lead)}</b>${rest.length ? `<p>${esc(rest.join(" "))}</p>` : ""}</div></div>`; })() : ""}</div>
+  </div>${wFoot(no, linkOf(p))}</article>`;
+}
+/* 챕터 표지: 큰 번호 + 챕터 이름, 오른쪽에 이 챕터의 작업과 쪽 번호 */
+function wChapter(ch, k, no) {
+  const rows = ch.secs.flatMap(sec => sec.rows.map(r => `<div class="w-cr"><span class="l">${esc(sec.label)}</span><b>${esc(r.w.title.replace(/^\[[^\]]+\]\s*/, ""))}</b><span class="p">${pad3(r.from)}</span></div>`)).join("");
+  return `<article class="sheet wide"><div class="w-chap">
+    <div class="w-cn">${pad2(k + 1)}</div>
+    <div class="w-cname">${esc(ch.name)}${ch.sub ? `<small>${esc(ch.sub)}</small>` : ""}</div>
+    <div class="w-clist">${rows}</div>
+  </div>${wFoot(no)}</article>`;
+}
 function wProject(p, no) {
   const client = p.client && !p.metaLabel ? p.client : "";
   const imgs = wImages(p);
-  const parts = (p.parts || []).filter(([, t]) => t);
-  const about = p.summary || briefOf(p);
-  const part = parts.length
-    ? `<dl class="w-steps">${parts.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join("")}</dl>`
-    : `${p.focus ? `<p class="focus">${esc(p.focus)}</p>` : ""}${(p.tasks || []).length ? `<ul>${p.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}`;
+  /* PDF 글: content.js pdfWorks (제목 앞부분 일치, 유형별 페이지는 '제목 / 유형') */
+  const pw = Object.entries(S.pdfWorks || {}).map(([k, v]) => { const [t, g] = k.split(" / "); return (p.title.startsWith(t) && (!g || g === p.pdfFormat)) ? [g ? 2 : 1, v] : null; }).filter(Boolean).sort((a, b) => b[0] - a[0]).map(x => x[1])[0] || {};
+  const about = pw.about || p.summary || briefOf(p);
+  const share = pw.share || [];
+  const gauge = (lab, v) => `<div class="w-g"><span class="l">${lab}</span><span class="bar"><i style="width:${Math.max(0, Math.min(100, Number(v) || 0))}%"></i></span></div>`;
+  const part = `${pw.focus ? `<p class="focus">${esc(pw.focus)}</p>` : ""}<div class="w-gs">${["Pre", "Production", "Post"].map((l, i) => gauge(l, share[i])).join("")}</div>`;
   return `<article class="sheet wide"><div class="w-proj">
-    <div class="w-ttl">${esc(p.pdfFormat || p.format)} &lt;${esc(p.title.replace(/^\[[^\]]+\]\s*/, ""))}&gt;${client ? `<span>${esc(client)}</span>` : ""}</div>
-    ${imgs.length ? `<div class="w-band"${(p.pdfRows || [])[0] ? ` data-first="${Number(p.pdfRows[0])}"` : ""}>${imgs.map(wCell).join("")}</div>` : ""}
+    ${wHead(p.pdfFormat || p.format, p.title, client)}
+    ${imgs.length ? `<div class="w-band"${p.pdfMaxh ? ` data-maxh="${Number(p.pdfMaxh)}"` : ""}${(p.pdfRows || [])[0] ? ` data-first="${Number(p.pdfRows[0])}"` : ""}>${imgs.map(wCell).join("")}</div>` : ""}
     <div class="w-info">
       <dl class="w-meta">
         <dt>${esc(p.metaLabel || "Client")}</dt><dd>${esc(p.metaValue || p.client || "")}</dd>
@@ -1481,7 +1616,7 @@ function wProject(p, no) {
         <dt>Period</dt><dd>${esc(p.period || p.year)}</dd>
       </dl>
       <div class="w-part"><h4>My Part</h4>${part}</div>
-      <div class="w-about"><h4>About</h4><p>${about ? esc(about) : todo("[content.js의 summary에 작업 소개를 적으면 여기에 들어갑니다]")}</p>${p.insight ? `<h4>Insight</h4><p>${esc(p.insight)}</p>` : ""}</div>
+      <div class="w-about"><h4>About</h4>${about ? String(about).split("\n").map(t => `<p>${esc(t)}</p>`).join("") : `<p>${todo("[About 글 추가 예정]")}</p>`}${pw.insight ? `<h4>Insight</h4><p>${esc(pw.insight)}</p>` : ""}</div>
     </div>
   </div>${wFoot(no, linkOf(p))}</article>`;
 }
@@ -1498,12 +1633,32 @@ function portfolioDoc() {
       return { ...p, brief: "", ...Object.fromEntries(Object.entries(g).filter(([, v]) => v && (!Array.isArray(v) || v.length))), format: name, pdfFormat: name, period, episodes: eps, groups: undefined };
     });
   };
-  const secs = (S.pdfSections || [{ label: "Selected Work", works: works().map(w => w.title) }])
-    .map(sec => ({ label: sec.label, items: sec.works.map(findRef).filter(Boolean).map(([, w]) => w) }));
+  const chapters = (S.pdfChapters || [{ name: "Selected Work", sections: [{ label: "Selected Work", works: works().map(w => w.title) }] }])
+    .map(ch => ({ ...ch, secs: ch.sections.map(sec => ({ label: sec.label, items: sec.works.map(findRef).filter(Boolean).map(([, w]) => w) })) }));
+  const withPdf = w => w.pdf ? { ...w, ...w.pdf } : w;   // PDF 전용 내용(pdf: {...})을 덮어씀
   const FIRST = 5;
   let at = FIRST;
-  secs.forEach(sec => { sec.rows = sec.items.map(w => { const ps = expand(w); const r = { w, pages: ps, from: at }; at += ps.length; return r; }); });
-  const pages = secs.flatMap(sec => sec.rows.flatMap(r => r.pages));
+  const pages = [];   // 그릴 순서대로: () => html
+  chapters.forEach((ch, k) => {
+    const chNo = at++;
+    ch.secs.forEach(sec => {
+      sec.rows = sec.items.map(w => {
+        const r = { w: withPdf(w), from: at, pages: [] };
+        expand(withPdf(w)).forEach(p => {
+          r.pages.push(p);
+          const n1 = at++; pages.push(() => wProject(p, n1));
+          { const n2 = at++; pages.push(() => wProcess(p, p.pdfProcess || PROC_TODO, n2)); }
+        });
+        return r;
+      });
+    });
+    ch.at = chNo;
+  });
+  /* 챕터 표지는 각 챕터 첫 작업 앞에 끼움 */
+  const ordered = [];
+  { let i = 0; chapters.forEach((ch, k) => { const cnt = ch.secs.reduce((a, sec) => a + sec.rows.reduce((b, r) => b + r.pages.reduce((c, p) => c + 2, 0), 0), 0);
+    ordered.push(() => wChapter(ch, k, ch.at)); ordered.push(...pages.slice(i, i + cnt)); i += cnt; }); }
+  const secs = chapters.flatMap(ch => ch.secs);
   const ARCH = at, END = at + 1;
   const inPages = new Set(secs.flatMap(sec => sec.items));
   const arch = plainArchive().filter(a => !inPages.has(a));   // 작업 페이지가 있는 작업(BOLD MOVE)은 Archive 목록에서 뺌
@@ -1552,19 +1707,23 @@ function portfolioDoc() {
   let seq = 0;   // 목차 번호: 위에서부터 순서대로 001, 002 …
   const secHtml = sec => `<div class="w-sec"><h4>${esc(sec.label)}</h4>${sec.rows.map(r => li(pad3(++seq), r.w.title.replace(/^\[[^\]]+\]\s*/, ""), r.pages.length > 1 ? r.pages.map(x => x.format).join(" · ") : (r.w.metaLabel ? "" : r.w.client || ""), r.w.role, yrRange(r.w))).join("")}</div>`;
   const archSec = () => `<div class="w-sec"><h4>Archive</h4>${li(pad3(++seq), "그 밖의 참여 작업", arch.length + "편", "", "")}</div>`;
-  const half = Math.ceil(secs.length / 2);
-  const leftCol = secs.slice(0, half).map(secHtml).join(""), rightCol = secs.slice(half).map(secHtml).join("") + (arch.length ? archSec() : "");
+  /* Profile 페이지와 같은 틀: 칸마다 소제목(밑줄) + 줄마다 쪽 번호 · 제목 · 클라이언트/역할 */
+  const ixRow = (no, title, sub) => `<div class="w-pr"><span class="d">${esc(no)}</span><span><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span></div>`;
+  const ixBlk = sec => blk(esc(sec.label), sec.rows.map(r => ixRow(pad3(r.from), r.w.title.replace(/^\[[^\]]+\]\s*/, "").replace(/\s*第.*$/, ""), [r.w.metaLabel ? "" : r.w.client, r.w.role].filter(Boolean).join(" · "))).join(""));
+  const ixCols = [];
+  chapters.forEach((ch, k) => { const n = ch.secs.length, half = Math.ceil(n / 2), parts = n > 2 ? [ch.secs.slice(0, half), ch.secs.slice(half)] : [ch.secs];
+    parts.forEach((ss, j) => ixCols.push({ head: j === 0 ? `<span>${pad2(k + 1)}</span>${esc(ch.name)}` : "", body: ss.map(ixBlk).join("") })); });
+  if (arch.length) ixCols.push({ head: "", body: blk("Archive", ixRow(pad3(ARCH), "그 밖의 참여 작업", arch.length + "편")) });
   const index = `<article class="sheet wide"><div class="w-proj">
     <div class="w-ttl">Index</div>
-    <div class="w-lists">
-      <div>${leftCol}</div>
-      <div>${rightCol}</div>
-    </div>
+    <div class="w-pro w-ix" style="--c:${ixCols.length}">${ixCols.map(c => `<div><div class="w-ixh">${c.head}</div>${c.body}</div>`).join("")}</div>
   </div>${wFoot(4)}</article>`;
 
-  /* Archive: 목록만 */
+  /* Archive: 위에 썸네일 한 줄, 아래 목록 */
+  const athumbs = (S.pdfArchiveImages || []).map(src => `<div class="w-c"><img alt="" src="${esc(src)}"></div>`).join("");
   const archive = arch.length ? `<article class="sheet wide"><div class="w-proj">
-    <div class="w-ttl">Archive</div>
+    ${wHead("Archive", "그 밖의 참여 작업", "")}
+    ${athumbs ? `<div class="w-band w-aband" data-w="292" data-maxh="56" data-g="3">${athumbs}</div>` : ""}
     <div class="w-arc">${arch.map(a => `<div class="w-ar"><span class="y">${esc(yr(a))}</span><b>${esc(a.title)}</b><span>${esc(a.format || "")}</span><span>${esc(a.role || "")}</span></div>`).join("")}</div>
   </div>${wFoot(ARCH)}</article>` : "";
 
@@ -1576,11 +1735,10 @@ function portfolioDoc() {
       <li>${esc(S.email)}</li>
       ${S.phoneIntl || S.phone ? `<li>${esc(S.phoneIntl || S.phone)}</li>` : ""}
       ${S.instagram ? `<li>Instagram : @${esc(S.instagram)}</li>` : ""}
-      <li><a href="https://${esc(S.siteUrl)}" target="_blank" rel="noopener">${esc(S.siteUrl)}</a></li>
     </ul>
   </div></article>`;
 
-  return cover + intro + profile + index + pages.map((p, i) => wProject(p, FIRST + i)).join("") + archive + end;
+  return cover + intro + profile + index + ordered.map(f => f()).join("") + archive + end;
 }
 
 /* ============ 화면 전환 ============ */
