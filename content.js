@@ -115,7 +115,7 @@ window.SITE = {
   pdfWorks: {
     "죽은 연인에게로": { focus: "곡별 시각 연출 구상 및 촬영 시나리오 설계", share: [80, 70, 20], about: "데이먼스 이어의 단독 콘서트 〈죽은 연인에게로〉를 담은 콘서트 필름 6편입니다. 하이라이트, 곡별 라이브, 풀 아카이빙 영상으로 구성되며, 1st AD로 참여해 연출 기획부터 촬영 설계와 현장 운영을 맡았습니다.\n장충체육관의 압도적인 무대와 그 안에서 나지막이 노래하는 데이먼스 이어. 이 두 가지가 주는 묘한 대비를 영상에도 담아내고 싶었습니다. 무대 전체를 채우는 빛부터 건반 위를 움직이는 손끝까지, 곡마다 어떤 순간을 어떤 거리에서 바라볼지 고민했습니다. 여기에 캠코더와 광학 필터 특유의 질감을 더해 공연의 현장감 속에서도 데이먼스 이어만의 몽환적인 정서가 묻어나도록 했습니다." },
     "제 2 미해결문제": { focus: "연출 설계 및 현장 스크립팅", share: [80, 70, 30], about: "서소문성지 역사박물관에서 6일간 열린 싱어송라이터 데이먼스 이어의 단독 콘서트를 담은 라이브 필름. 감독 1명과 조연출 2명으로 구성된 소규모 촬영팀으로, 매일 조금씩 달라지는 무대 상황에 맞춰 카메라 배치와 구도를 재설계하며 촬영했습니다.\n처음 도전하는 콘서트 필름이었던 만큼 시행착오도 많았습니다. 한정된 인력과 장비로 원하는 장면들을 담기 위해 리허설부터 본공연까지 거의 매일 공연장을 찾았습니다. 그런데 같은 공연을 거듭해서 보다 보니 처음에는 미처 눈에 들어오지 않았던 것들이 보이기 시작했습니다. 아티스트의 작은 습관부터 무대 곳곳에 숨은 디테일까지. 그렇게 무대를 알아갈수록 담고 싶은 장면도, 그 장면을 표현하는 방식도 다양해졌습니다." },
-    "BOOGIENOVA": { focus: "기획·연출 및 현장 운영, 후반 믹스드 미디어 아트워크", share: [80, 80, 40], about: "자신만의 보금자리를 찾아 기묘한 경연에 참가한 소녀의 이야기를 담은 아티스트 유희의 뮤직비디오.\n거북이를 건네받으며 시작되는 영화적 서사에 개성 강한 인물들의 경쟁과 훌라 댄스, 엉뚱한 상황이 연출된다. 타인의 시기와 질투 속에서도 밝음을 잃지 않는 소녀의 모습을 통해, 보사노바 장르의 곡에 담긴 희망과 사랑을 유쾌하면서도 낯선 이미지로 풀어내고자 했다." },
+    "BOOGIENOVA": { focus: "기획·연출 및 현장 운영과 후반 작업", share: [80, 80, 40], about: "자신만의 보금자리를 찾아 기묘한 경연에 참가한 소녀의 이야기, 아티스트 유희의 뮤직비디오입니다. 조연출과 프로듀서로 참여해 줄콘티와 스토리보드 제작부터 촬영 현장 스크립팅, 후반 아트워크 제작까지 함께했습니다.\n거북이 한 마리를 건네받으며 시작되는 이야기에서 저마다 개성이 강한 참가자들의 경쟁과 난데없는 훌라 댄스, 연이어 벌어지는 엉뚱한 상황들이 등장합니다. 타인의 시기와 질투 속에서도 밝음을 잃지 않는 소녀를 통해, 보사노바 리듬에 담긴 희망과 사랑을 유쾌하면서도 낯선 이미지로 풀어내고자 했습니다." },
     "親不孝通り": { focus: "기획·연출, 제작 관리 및 현장 운영과 일본어 커뮤니케이션", share: [90, 80, 30], about: "후쿠오카의 오야후코도리(親不孝通り)를 배경으로 한 현지 아티스트 하마노 하루키의 뮤직 비디오. 사랑에 상처 받았지만 자유로운 주인공의 느낌을 어두운 배경 속에서도 밝은 분위기로 연출했다.\n당일 촬영에 예상치 못한 폭풍우와 야간 거리의 인파로 장비 운용과 촬영에 제약이 생겼지만, 남은 시간과 작품의 완성도에 필요한 필수 컷을 즉각 고려해 콘티와 촬영 순서를 재조정했다. 한·일 스태프 간 소통과 감독의 리테이크 요청을 조율하며 당일 촬영을 마무리했고, 정해진 예산과 일정 안에 작품을 완성해냈다." },
     "HS접근성 프로젝트": { focus: "기획·연출 및 제작 관리와 현장 운영", share: [80, 80, 20], about: "일상 속 작은 불편을 덜어주는 LG전자 제품의 쓰임을 담은 숏폼 프로젝트. 컴포트 키트 ‘오늘부터 이지하게’ 시리즈 3편과 퓨리케어 AI 냉동얼음정수기편을 제작했다.\n다양한 세대와 생활 방식 속에서 제품이 어떻게 편안함을 더하는지 보여주고자 했다. 컴포트 키트는 배드민턴·요리·그림 등 출연자의 취미가 자연스럽게 제품 사용으로 이어지도록 구성했다. 정수기편은 할머니와 손녀가 함께 보내는 여름방학을 배경으로, 음성인식과 레시피 출수 기능을 활용하는 모습을 따뜻하고 청량한 분위기로 담았다." },
     "[LG전자]  BOLD MOVE": { focus: "기획·연출, 인터뷰 구성 및 촬영 현장 운영", share: [90, 80, 60], about: "LG전자가 운영하는 접근성 커뮤니티 ‘볼드무브’ 시즌 2의 활동을 담은 아카이빙 필름. 장애 당사자와 청년, 시니어가 한 팀이 되어 가구와 가전을 더 편하게 쓰는 아이디어를 함께 고민하는 과정을 기록했다. 10분 분량의 롱폼 다큐와 함께, 이를 압축한 커뮤니티 숏폼과 접근성 매거진을 알리는 숏폼까지 영상 3편을 제작했다.\n다큐는 ‘잔물결’을 컨셉으로, 작은 모임에서 시작된 고민이 물결처럼 번져 더 많은 사람에게 닿는다는 이야기를 내레이션과 인터뷰로 풀었다." },
@@ -179,7 +179,7 @@ window.SITE = {
       cover: "images/damons-lover-main.jpg",
       parts: [["Pre-production", "셋리스트 순서로 짠 카메라 운용표와 장비 이동 큐, 곡마다 어울리는 구도·무빙·컷 전환 구상"], ["Production", "리허설과 본공연으로 나눈 소스 촬영, 정면 풀샷 카메라 운용, 캠코더와 빛 번짐 필터 컷 구성"], ["Post-production", "인트로 타이틀과 편집 효과 아이디어 제안"]],
       summary: "장충체육관에서 이틀 동안 열린 데이먼스 이어의 단독 콘서트를 담는 라이브 필름. 하이라이트와 곡별 라이브, 공연 전체를 담은 풀 아카이빙 영상으로 나눠 작업하고 있다.",
-      insight: "카메라가 여덟 대여도 곡의 감정을 먼저 정해 두지 않으면 화면은 다 비슷해진다. 그래서 운용표를 짜기 전에 곡마다 어떤 질감으로 남길지부터 정했다. 기억이나 그리움이 묻어나는 곡에는 깨끗한 화면 대신 캠코더의 거친 질감과 번지는 빛을 섞었다.",
+      insight: "모든 일을 직접 챙기는 것만큼이나 역할을 명확히 나누고 소통하는 것 역시 책임을 다하는 방식임을 다시금 깨달았습니다.\n짧은 준비 기간 안에 무대 상황부터 카메라와 촬영 인력의 운용까지, 혼자서 모든 걸 완벽히 통제해야 한다는 생각에 스스로를 옭아매던 순간이 있었습니다. 그때 먼저 손을 내밀어 준 동료 조연출들과 역할을 나누고, 각자가 놓치지 말아야 할 지점을 구체적으로 공유하며 비로소 현장 전체를 더 넓게 살필 수 있었습니다.",
       pdfImages: ["images/lover-highlight-4.jpg", "images/lover-highlight-1.jpg", "images/lover-highlight-2.jpg", "thumb", "images/lover-highlight-3.jpg"], pdfRows: [3, 2],
       // 포트폴리오 PDF 프로세스 장: images = 작업 흐름 순서대로 보여줄 문서 이미지, items = [번호 옆 소제목, 설명]
       pdfProcess: {
@@ -238,13 +238,16 @@ Camera Operators | Jeong Yejoon, Ahn Jeongbin, Park Jeongwoo, Lee Yewon, An Dan,
       title: "HS접근성 프로젝트",
       client: "LG전자", format: "Commercial · Short-form", role: "AD · PD",
       // 포트폴리오 PDF 프로세스 장(작품마다 한 장): 단계 이름, 왼쪽 메모, [이미지, 단계, 제목, 설명]
-      pdfProcess: { images: ["images/process/hs-ppm2.jpg", "images/process/hs-ppm9.jpg", "images/process/lg-sb2.jpg"], stage: "Pre-production → On-set", note: "컴포트 키트 3편은 출연자의 취미가 제품 사용으로 이어지도록 콘티를 짜고 하루 3편 일정으로 묶었다. 정수기편은 일러스트 스토리보드로 감정 컷과 제품 컷의 순서를 정하고 현장에서 PD 노트로 체크했다.", items: [
-        ["images/process/hs-ppm2.jpg", "PPM", "컴포트 키트 콘티", "컷 그림에 샷 사이즈·무빙·나레이션"],
-        ["images/process/kit-loca.jpg", "Location", "로케 헌팅", "가정집 실내외 후보와 공간별 사진"],
-        ["images/process/hs-ppm9.jpg", "Time Table", "촬영 타임테이블", "하루 3편 촬영의 세팅·출연자 동선"],
-        ["images/process/lg-sb2.jpg", "Storyboard", "정수기편 스토리보드", "컷 길이와 나레이션, 감정 컷의 흐름"],
-        ["images/process/lg-pdnote1.jpg", "On-set", "PD 노트", "스토리보드 옆에 실제 촬영 레퍼런스를 붙여 컷 체크"]
-      ] },
+      // 4단계로 줄이며 뺀 5단계: ["On-set", "PD 노트", "스토리보드 옆에 실제 촬영 레퍼런스를 붙여 컷 체크"] (images/process/lg-pdnote1.jpg)
+      pdfProcess: {
+        images: ["images/process/hs-ppm2.jpg", "images/process/hs-ppm9.jpg", "images/process/lg-sb2.jpg"],
+        items: [
+          ["PPM", "컴포트 키트 콘티", "컷 그림에 샷 사이즈·무빙·나레이션"],
+          ["Location", "로케 헌팅", "가정집 실내외 후보와 공간별 사진"],
+          ["Time Table", "촬영 타임테이블", "하루 3편 촬영의 세팅·출연자 동선"],
+          ["Storyboard", "정수기편 스토리보드", "컷 길이와 나레이션, 감정 컷의 흐름"]
+        ],
+        insight: "[강조 문장 작성 예정]\n[본문 작성 예정]" },
       period: "2026.07 – 2026.09", year: "2026", href: "https://www.youtube.com/watch?v=GuMLcztFD-E",
       files: [],
       focus: "기획·연출 및 제작 관리와 현장 운영",
@@ -292,15 +295,17 @@ Art Crew | Yewon Lee`, desc: "일상 속 작은 불편을 덜어주는 LG전자 
     {
       title: "BOOGIENOVA", pdfRows: [2, 3],
       client: "Yoohee", format: "M/V", role: "AD · PD · Mixed Media Artwork",
-      pdf: { role: "AD · PD", pdfFormat: "Music Video" },   // 포트폴리오 PDF에서만
+      pdf: { role: "AD · PD", pdfFormat: "Music Video", client: "Yoohee(유희)" },   // 포트폴리오 PDF에서만
       // 포트폴리오 PDF 프로세스 장(작품마다 한 장): 단계 이름, 왼쪽 메모, [이미지, 단계, 제목, 설명]
-      pdfProcess: { images: ["images/process/boogie-pension.jpg", "images/process/boogie-tt.jpg", "images/process/boogie-conti1.jpg"], stage: "Pre-production → Post", note: "장소마다 실제 헌팅 컷과 톤 레퍼런스를 짝지어 씬 번호를 붙이고, 이틀 일정을 분 단위로 쪼갰다. 현장에선 줄콘티로 컷마다 OK·NG를 표시했고, Mixed Media 스틸은 손으로 직접 만들었다.", items: [
-        ["images/process/boogie-pension.jpg", "Location", "펜션 · 실내", "헌팅 컷과 렌즈, 빛바랜 필름톤 레퍼런스"],
-        ["images/process/boogie-marine.jpg", "Location", "글로벌 마린 · 야외", "물놀이 씬 장소와 한여름 하이키 톤"],
-        ["images/process/boogie-tt.jpg", "Time Table", "펜션 촬영 타임테이블", "씬별 소요 시간과 세팅 전환까지 분 단위 배분"],
-        ["images/process/boogie-conti1.jpg", "On-set", "줄콘티 컷 체크", "컷별 OK 표시와 현장에서 바뀐 구도 메모"],
-        ["images/process/boogie-mm1.jpg", "Artwork", "Mixed Media 스틸", "촬영 스틸 출력물 위에 만든 아트워크"]
-      ] },
+      pdfProcess: {
+        images: ["images/process/boogie-pension.jpg", "images/process/boogie-tt.jpg", "images/process/boogie-conti1.jpg"],
+        items: [
+          ["PRODUCTION PLAN", "연출 구체화 및 스토리보드 제작", "감독이 구상한 컨셉에서 미술팀과 아티스트의 아이디어가 더해지며 세계관은 점차 풍성해졌습니다. 각 인물의 개성과 독특한 미술 요소들을 장면 안에서 어떻게 활용할지 고민하며 줄콘티와 스토리보드로 구체화했습니다."],
+          ["Location", "로케이션 헌팅 및 촬영 일정 설계", "인트로를 위한 스튜디오 촬영만으로도 뮤직비디오 한 편이 나올 만큼 촬영 분량이 많았습니다. 대부도의 펜션과 야외 촬영지를 물색하고, 장소별 이동과 미술 세팅 전환에 소요되는 시간을 고려해 회차별 타임테이블을 작성했습니다."],
+          ["ON-SET", "촬영 우선순위 및 현장 조율", "한여름 무더위 속에서 촬영 시간만큼이나 신경 써야 했던 건 출연진의 컨디션이었습니다. 예정된 장면을 모두 소화하기 어려울 때는 이미 촬영한 컷들을 어떻게 이어 붙일지 먼저 고민하고, 생략할 장면과 더 시간을 들일 장면을 구분했습니다."],
+          ["MIXED MEDIA", "믹스드 미디어 아트워크 제작", "인물의 머리 위 종이가 접혀 비행기로 날아가거나, 종이가 찢어진 틈 사이로 다음 장소가 드러나는 전환을 감독과 함께 만들었습니다. 마지막 해변의 훌라 댄스 장면에서는 출력한 촬영본 위에 칫솔로 물감을 흩뿌려 폭죽이 터지는 듯한 축제 분위기를 더했습니다."]
+        ],
+        insight: "[강조 문장 작성 예정]\n기획 단계부터 공들여 구상한 장면들인 만큼 어느 하나 쉽게 포기하기 어려웠습니다. 하지만 막상 편집본을 보니 어렵게 촬영하고도 쓰이지 않은 컷들이 적지 않았습니다. 그때부터는 한 장면을 기획할 때도 이 컷이 이야기에서 어떤 역할을 하는지, 꼭 필요한 장면인지 먼저 따져보게 되었습니다." },
       period: "2026.07 – 2026.08", year: "2026", yt: "oEJuHemNzgI",
       files: [],
       focus: "기획·연출 및 현장 운영, 믹스드 미디어 아트워크",
@@ -360,12 +365,15 @@ Behind-the-Scenes Film | Mokha Kim`, desc: "자신만의 보금자리를 찾아 
       insight: "촬영 당일 폭풍우가 들이쳤고 밤거리는 인파로 막혔다. 남은 시간 안에 무엇부터 찍을지 정해야 했는데, 기준은 하나였다. 이 컷이 없으면 영상이 성립하는가. 그 질문으로 콘티 순서를 다시 짜서 정해진 예산과 일정 안에 촬영을 끝냈다.",
       pdfImages: ["images/haruki-4.jpg", "images/haruki-1.jpg", "images/haruki-2.jpg", "thumb", "images/haruki-3.jpg"], pdfRows: [2, 3],
       // 포트폴리오 PDF 프로세스 장(작품마다 한 장): 단계 이름, 왼쪽 메모, [이미지, 단계, 제목, 설명]
-      pdfProcess: { images: ["images/process/haruki-ppm3.jpg", "images/process/haruki-ppm6.jpg", "images/process/haruki-sb5.jpg"], stage: "Pre-production", note: "가사 해석에서 출발해 파티가 끝난 뒤 혼자 남은 밤이라는 장면을 정하고, 그 밤의 색과 옷과 거리를 골랐다. 일본 스태프와 함께 보는 문서라 PPM과 콘티를 모두 일본어·한국어로 만들었다.", items: [
-        ["images/process/haruki-ppm3.jpg", "Tone & Mood", "색감 레퍼런스", "네온과 형광등이 섞인 후쿠오카의 밤"],
-        ["images/process/haruki-ppm4.jpg", "Styling", "스타일링 · 메이크업", "두 가지 룩과 글리터 메이크업 방향"],
-        ["images/process/haruki-ppm6.jpg", "Location", "로케이션 리스트", "오야후코도리 일대 장소와 지도 링크"],
-        ["images/process/haruki-sb5.jpg", "Storyboard", "스토리보드 (JP/KR)", "컷 길이·카메라 워크·액션 노트를 두 언어로"]
-      ] },
+      pdfProcess: {
+        images: ["images/process/haruki-ppm3.jpg", "images/process/haruki-ppm6.jpg", "images/process/haruki-sb5.jpg"],
+        items: [
+          ["Tone & Mood", "색감 레퍼런스", "네온과 형광등이 섞인 후쿠오카의 밤"],
+          ["Styling", "스타일링 · 메이크업", "두 가지 룩과 글리터 메이크업 방향"],
+          ["Location", "로케이션 리스트", "오야후코도리 일대 장소와 지도 링크"],
+          ["Storyboard", "스토리보드 (JP/KR)", "컷 길이·카메라 워크·액션 노트를 두 언어로"]
+        ],
+        insight: "[강조 문장 작성 예정]\n[본문 작성 예정]" },
       brief: "후쿠오카의 오야후코도리(親不孝通り)를 배경으로 한 현지 아티스트 하마노 하루키의 뮤직 비디오. 사랑에 상처 받았지만 자유로운 주인공의 느낌을 어두운 배경 속에서도 밝은 분위기로 연출했다. 당일 촬영에 예상치 못한 폭풍우와 야간 거리의 인파로 장비 운용과 촬영에 제약이 생겼지만, 남은 시간과 작품의 완성도에 필요한 필수 컷을 즉각 고려해 콘티와 촬영 순서를 재조정했다. 한·일 스태프 간 소통과 감독의 리테이크 요청을 조율하며 당일 촬영을 마무리했고, 정해진 예산과 일정 안에 작품을 완성해냈다.",
       tasks: [
         "현지 매니지먼트와의 비즈니스 컨택 및 한·일 스태프 간 현장 통역",
@@ -403,7 +411,7 @@ Special Thanks | MUSIC BAR SIDE:K`, desc: "후쿠오카 오야후코도리(親�
           ["CAMERA LAYOUT", "회차별 카메라 배치 및 구도 설계", "팀에서 적어도 한 명은 공연의 흐름을 살펴야 했기에 운용할 수 있는 카메라는 단 두 대였습니다. 매일 공연에 방문하고 촬영본을 확인하며 부족한 구도를 파악했습니다. 조금씩 달라지는 무대 상황에 맞춰 다음 회차의 카메라 배치를 지속 조정했습니다."],
           ["ON-SET", "현장 스크립팅", "아티스트가 건반으로 자리를 옮기는 순간부터 스트링의 등장, 조명의 색이 바뀌는 시점까지, 큐시트와 실제 무대를 대조하며 촬영자가 미처 놓칠 수 있는 연출 포인트를 짚어 전달했습니다."]
         ],
-        insight: "카메라 한 대라도 더 촬영에 투입하고 싶은 상황이었지만, 정작 모두가 카메라를 들여다보고 있으면 공연 전체의 흐름을 살필 사람이 없었습니다.\n아티스트의 포지션 변경부터 조명 변화, 다음 곡의 무대 연출까지 미리 짚어주는 역할을 맡으며, 직접 장면을 담지 않고도 영상의 완성도에 기여하는 서포터의 중요성을 체감했습니다." },
+        insight: "아티스트의 동선부터 조명 변화, 다음 곡의 연출까지 미리 짚어주는 역할을 맡으며, 직접 장면을 담지 않고도 영상의 완성도에 기여하는 서포터의 중요성을 체감했습니다.\n카메라 한 대라도 더 촬영에 투입하고 싶은 상황이었지만, 정작 모두가 카메라를 들여다보고 있으면 공연 전체의 흐름을 살필 사람이 없었습니다. 그 덕분에 오히려 좋은 경험을 얻었습니다." },
       period: "2026.04 – 2026.06", year: "2026", yt: "chXvY65Dh_g",
       files: [],
       focus: "연출 설계 및 현장 운영",
@@ -473,6 +481,15 @@ AUDIO MIXING | YU HYUNJIN`, desc: "서소문성지 역사박물관에서 6일간
       // (비워 둔 칸은 위의 작업 전체 내용이 대신 보임)
       groups: {
         "Visual Film": {
+          pdfProcess: {
+            images: [],
+            items: [
+              ["[영어 제목 1]", "[소제목 1 작성 예정]", "[본문 1 작성 예정]"],
+              ["[영어 제목 2]", "[소제목 2 작성 예정]", "[본문 2 작성 예정]"],
+              ["[영어 제목 3]", "[소제목 3 작성 예정]", "[본문 3 작성 예정]"],
+              ["[영어 제목 4]", "[소제목 4 작성 예정]", "[본문 4 작성 예정]"]
+            ],
+            insight: "[강조 문장 작성 예정 · Visual Film]\n[본문 작성 예정 · Visual Film]" },
           credits: `Directed by | Yejoon Jeong
 Assistant Director | Jeongwoo Park, Jungho Lee`,
           role: "Co-Producer · AD",
@@ -492,12 +509,15 @@ Assistant Director | Jeongwoo Park, Jungho Lee`,
           role: "Co-Producer · AD",
           pdf: { role: "Co-Producer" },   // 포트폴리오 PDF에서만
           // 포트폴리오 PDF 프로세스 장(작품마다 한 장): 단계 이름, 왼쪽 메모, [이미지, 단계, 제목, 설명]
-          pdfProcess: { images: ["images/process/eyes-sb1.jpg", "images/process/book2.jpg", "images/process/embrace-sb2.jpg"], stage: "Storyboard → Storybook", note: "‘눈 감고 일하기’는 약사에게 들은 ‘소명 의식’을 보여줄 장면을 콘티로 짜고 그 이야기를 동화책으로 그렸다. ‘미지의 세계를 포용하며’는 제주에서 상당 부분을 다시 짰고, 빠진 장면은 추가 촬영 콘티로 채웠다.", items: [
-            ["images/process/eyes-sb1.jpg", "Storyboard", "눈 감고 일하기 · 콘티", "약봉투와 카메라 인서트로 여는 첫 장면"],
-            ["images/process/book2.jpg", "Storybook", "동화책 〈눈 감고 일하기〉", "다큐의 메시지를 어린이 눈높이로"],
-            ["images/process/embrace-sb2.jpg", "Storyboard", "미지의 세계를 포용하며 · 콘티", "컷·카메라 위치·액션을 한 장에"],
-            ["images/process/embrace-sbadd.jpg", "Re-shoot", "추가 촬영 콘티", "편집 후 부족한 장면을 채운 추가 촬영"]
-          ] },
+          pdfProcess: {
+            images: ["images/process/eyes-sb1.jpg", "images/process/book2.jpg", "images/process/embrace-sb2.jpg"],
+            items: [
+              ["Storyboard", "눈 감고 일하기 · 콘티", "약봉투와 카메라 인서트로 여는 첫 장면"],
+              ["Storybook", "동화책 〈눈 감고 일하기〉", "다큐의 메시지를 어린이 눈높이로"],
+              ["Storyboard", "미지의 세계를 포용하며 · 콘티", "컷·카메라 위치·액션을 한 장에"],
+              ["Re-shoot", "추가 촬영 콘티", "편집 후 부족한 장면을 채운 추가 촬영"]
+            ],
+            insight: "[강조 문장 작성 예정 · Documentary]\n[본문 작성 예정 · Documentary]" },
           focus: "기획·연출, 촬영 및 프로덕션 전반",
       parts: [["Pre-production", "출연자 섭외와 제주·군포·수원·사천 로케 탐방, 실험 참여자 모집, 스토리보드"], ["Production", "B캠·짐벌·드론 촬영, 조명과 오디오, 헤어·메이크업과 미술"], ["Post-production", "내레이션 작성·녹음, 일러스트와 동화책 제작, 편집본 검토와 추가 촬영"]],
       summary: "일과 도전을 대하는 태도를 묻는 다큐멘터리 2편. 제주로 떠난 두 사람의 이야기 ‘미지의 세계를 포용하며’와, 약사의 소명 의식에서 출발한 ‘눈 감고 일하기’를 감독과 단둘이 만들었다.",
@@ -576,6 +596,16 @@ TA | 정재영
     { work: "제 2 미해결문제" },   // Selected Work 쪽 내용을 Archive 맨 위에 보여줌 (상세 화면 있음)
     {
       year: "2026", title: "[LG전자]  BOLD MOVE 아카이빙 필름", client: "LG전자", format: "Documentary · Short-form", role: "AD · PD",
+      // 포트폴리오 PDF 프로세스 장: images = 자료 3장, items = [영어 제목, 한글 소제목, 본문], insight = 강조 문장 \n 본문
+      pdfProcess: {
+        images: [],
+        items: [
+          ["[영어 제목 1]", "[소제목 1 작성 예정]", "[본문 1 작성 예정]"],
+          ["[영어 제목 2]", "[소제목 2 작성 예정]", "[본문 2 작성 예정]"],
+          ["[영어 제목 3]", "[소제목 3 작성 예정]", "[본문 3 작성 예정]"],
+          ["[영어 제목 4]", "[소제목 4 작성 예정]", "[본문 4 작성 예정]"]
+        ],
+        insight: "[강조 문장 작성 예정]\n[본문 작성 예정]" },
       period: "2026.04 – 2026.12",
       career: true,    // Archive 쪽 작업이지만 경력기술서에 넣음
       focus: "기획·연출, 인터뷰 구성 및 촬영 현장 운영",
@@ -606,11 +636,15 @@ TA | 정재영
         parts: [["Pre-production", "세계관 설정집과 장르 전환형 플롯, 캐릭터 시트와 공간 무드보드 방향, 씬·컷 콘티"], ["Production", "AI 이미지·영상 생성 결과 검수, 컷 간 연결과 인물 일관성 점검"], ["Post-production", "대사·효과음 구성, 편집본 피드백"]],
         summary: "모두가 똑같은 보급품을 쓰는 평화로운 엘리트 기숙학교. 1등을 놓치지 않으려던 가짜 신분의 소년 한서준이 징계방에 갇히는 순간, 학교가 외계 존재의 인간 사육장이었다는 사실이 드러난다. 노란 교복의 학원물로 시작해 크리처 생존 서스펜스로 뒤집히는 AI 드라마 트레일러를 5인 팀의 이끔이로 만들었다.",
         // 포트폴리오 PDF 프로세스 장(작품마다 한 장): 단계 이름, 왼쪽 메모, [이미지, 단계, 제목, 설명]
-        pdfProcess: { stage: "Worldbuilding → Character → Space", note: "‘기만적인 평화와 벼락같은 각성’. 설정집의 첫 줄에 적은 핵심 정서다. 앞의 절반은 지나치게 평온해야 뒤의 반전이 산다고 보고, 인물과 공간의 톤부터 그 기준으로 맞췄다.", items: [
-          ["images/process/ra-seojun.jpg", "Character", "캐릭터 시트 · 한서준", "정면·측면·후면과 교복 디테일 고정"],
-          ["images/process/ra-creature.jpg", "Character", "캐릭터 시트 · 크리처 A", "인간형 몸체에 다른 생물을 흉내 낸 머리"],
-          ["images/process/ra-mood.jpg", "Space", "공간 무드보드", "고전적인 학교 건축에 감시 장치를 겹친 내부"]
-        ] },
+        pdfProcess: {
+          images: ["images/process/ra-seojun.jpg", "images/process/ra-creature.jpg", "images/process/ra-mood.jpg"],
+          items: [
+            ["Character", "캐릭터 시트 · 한서준", "정면·측면·후면과 교복 디테일 고정"],
+            ["Character", "캐릭터 시트 · 크리처 A", "인간형 몸체에 다른 생물을 흉내 낸 머리"],
+            ["Space", "공간 무드보드", "고전적인 학교 건축에 감시 장치를 겹친 내부"],
+            ["[영어 제목 4]", "[소제목 4 작성 예정]", "[본문 4 작성 예정]"]
+          ],
+          insight: "[강조 문장 작성 예정]\n[본문 작성 예정]" },
       } },
     { year: "2026", title: "[ILLIT]  ‘BREAK EVEN’ Intro Design", format: "Teasing Video", role: "기획 · 연출 보조", yt: "-YuHyTD3a3s" },
     { year: "2026", title: "[백아연]  '들어봐'", format: "M/V Jacket Photo", role: "조명팀", yt: "ClbQHNIa2PM" },

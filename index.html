@@ -1596,7 +1596,7 @@ function wProcess(p, pg, no) {
 function wChapter(ch, k, no) {
   const rows = ch.secs.flatMap(sec => sec.rows.map(r => `<div class="w-cr"><span class="l">${esc(sec.label)}</span><b>${esc(r.w.title.replace(/^\[[^\]]+\]\s*/, ""))}</b><span class="p">${pad2(r.no)}</span></div>`)).join("");
   return `<article class="sheet wide"><div class="w-chap">
-    <div class="w-cn">${pad2(k + 1)}</div>
+    <div class="w-cn">#${k + 1}</div>
     <div class="w-cname">${esc(ch.name)}${ch.sub ? `<small>${esc(ch.sub)}</small>` : ""}</div>
     <div class="w-clist">${rows}</div>
   </div>${wFoot(no)}</article>`;
@@ -1717,7 +1717,7 @@ function portfolioDoc() {
   const ixBlk = sec => blk(esc(sec.label), sec.rows.map(r => ixRow(pad2(r.no), r.w.title.replace(/^\[[^\]]+\]\s*/, "").replace(/\s*第.*$/, ""), [r.w.metaLabel ? "" : r.w.client, r.w.role].filter(Boolean).join("\u00a0\u00a0|\u00a0\u00a0"))).join(""));
   const ixCols = [];
   chapters.forEach((ch, k) => { const n = ch.secs.length, half = Math.ceil(n / 2), parts = n > 2 ? [ch.secs.slice(0, half), ch.secs.slice(half)] : [ch.secs];
-    parts.forEach((ss, j) => ixCols.push({ head: j === 0 ? `<span>${pad2(k + 1)}</span>${esc(ch.name)}` : "", body: ss.map(ixBlk).join("") })); });
+    parts.forEach((ss, j) => ixCols.push({ head: j === 0 ? `<span>#${k + 1}</span>${esc(ch.name)}` : "", body: ss.map(ixBlk).join("") })); });
   if (arch.length) ixCols.push({ head: "", body: blk("Archive", ixRow(pad2(workNo + 1), "Other Works", "+" + arch.length)) });
   const index = `<article class="sheet wide"><div class="w-proj">
     <div class="w-ttl">Index</div>
