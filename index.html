@@ -1591,7 +1591,7 @@ function wProcess(p, pg, no) {
 }
 /* 챕터 표지: 큰 번호 + 챕터 이름, 오른쪽에 이 챕터의 작업과 쪽 번호 */
 function wChapter(ch, k, no) {
-  const rows = ch.secs.flatMap(sec => sec.rows.map(r => `<div class="w-cr"><span class="l">${esc(sec.label)}</span><b>${esc(r.w.title.replace(/^\[[^\]]+\]\s*/, ""))}</b><span class="p">${pad3(r.from)}</span></div>`)).join("");
+  const rows = ch.secs.flatMap(sec => sec.rows.map(r => `<div class="w-cr"><span class="l">${esc(sec.label)}</span><b>${esc(r.w.title.replace(/^\[[^\]]+\]\s*/, ""))}</b><span class="p">${pad2(r.no)}</span></div>`)).join("");
   return `<article class="sheet wide"><div class="w-chap">
     <div class="w-cn">${pad2(k + 1)}</div>
     <div class="w-cname">${esc(ch.name)}${ch.sub ? `<small>${esc(ch.sub)}</small>` : ""}</div>
@@ -1639,12 +1639,13 @@ function portfolioDoc() {
   const withPdf = w => w.pdf ? { ...w, ...w.pdf } : w;   // PDF 전용 내용(pdf: {...})을 덮어씀
   const FIRST = 5;
   let at = FIRST;
+  let workNo = 0;   // 목차·챕터 표지의 작업 번호: 01, 02 … (쪽 번호 아님)
   const pages = [];   // 그릴 순서대로: () => html
   chapters.forEach((ch, k) => {
     const chNo = at++;
     ch.secs.forEach(sec => {
       sec.rows = sec.items.map(w => {
-        const r = { w: withPdf(w), from: at, pages: [] };
+        const r = { w: withPdf(w), from: at, no: ++workNo, pages: [] };
         expand(withPdf(w)).forEach(p => {
           r.pages.push(p);
           const n1 = at++; pages.push(() => wProject(p, n1));
@@ -1710,11 +1711,11 @@ function portfolioDoc() {
   const archSec = () => `<div class="w-sec"><h4>Archive</h4>${li(pad3(++seq), "Other Works", arch.length + "편", "", "")}</div>`;
   /* Profile 페이지와 같은 틀: 칸마다 소제목(밑줄) + 줄마다 쪽 번호 · 제목 · 클라이언트/역할 */
   const ixRow = (no, title, sub) => `<div class="w-pr"><span class="d">${esc(no)}</span><span><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span></div>`;
-  const ixBlk = sec => blk(esc(sec.label), sec.rows.map(r => ixRow(pad3(r.from), r.w.title.replace(/^\[[^\]]+\]\s*/, "").replace(/\s*第.*$/, ""), [r.w.metaLabel ? "" : r.w.client, r.w.role].filter(Boolean).join(" · "))).join(""));
+  const ixBlk = sec => blk(esc(sec.label), sec.rows.map(r => ixRow(pad2(r.no), r.w.title.replace(/^\[[^\]]+\]\s*/, "").replace(/\s*第.*$/, ""), [r.w.metaLabel ? "" : r.w.client, r.w.role].filter(Boolean).join(" · "))).join(""));
   const ixCols = [];
   chapters.forEach((ch, k) => { const n = ch.secs.length, half = Math.ceil(n / 2), parts = n > 2 ? [ch.secs.slice(0, half), ch.secs.slice(half)] : [ch.secs];
     parts.forEach((ss, j) => ixCols.push({ head: j === 0 ? `<span>${pad2(k + 1)}</span>${esc(ch.name)}` : "", body: ss.map(ixBlk).join("") })); });
-  if (arch.length) ixCols.push({ head: "", body: blk("Archive", ixRow(pad3(ARCH), "Other Works", arch.length + "편")) });
+  if (arch.length) ixCols.push({ head: "", body: blk("Archive", ixRow(pad2(workNo + 1), "Other Works", arch.length + "편")) });
   const index = `<article class="sheet wide"><div class="w-proj">
     <div class="w-ttl">Index</div>
     <div class="w-pro w-ix" style="--c:${ixCols.length}">${ixCols.map(c => `<div><div class="w-ixh">${c.head}</div>${c.body}</div>`).join("")}</div>
