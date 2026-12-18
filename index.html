@@ -1674,7 +1674,7 @@ function portfolioDoc() {
     <div class="w-head">${S.nameEn.split(" ").map(l => `<div class="ln">${esc(l)}</div>`).join("")}
       <div class="sub">${esc(S.roleLong || S.role)}</div></div>
     <div class="w-cov">${(S.coverImages || []).map(src => `<img alt="" src="${esc(src)}">`).join("")}</div>
-    <div class="w-base">${(S.skills || []).length ? `<p>${esc(join(S.skills))}</p>` : ""}<div class="yr">${from === now ? yy(now) : yy(from) + yy(now)}</div></div>
+    <div class="w-base">${(S.skills || []).length ? `<p>${esc(join(S.skills))}</p>` : ""}<div class="yr">${S.pdfCoverLine ? esc(S.pdfCoverLine) : from === now ? yy(now) : yy(from) + yy(now)}</div></div>
   </article>`;
 
   /* 소개: aboutImages = [왼쪽 아래, 가운데 위, 가운데 아래], 글은 portfolioAbout */
@@ -1707,14 +1707,14 @@ function portfolioDoc() {
   const yrRange = w => /WIP/.test(w.period || "") ? yr(w) : (() => { const ys = (String(w.period || w.year || "").match(/\d{4}/g) || []).map(Number); return ys.length ? (Math.min(...ys) === Math.max(...ys) ? String(ys[0]) : Math.min(...ys) + " – " + Math.max(...ys)) : yr(w); })();
   let seq = 0;   // 목차 번호: 위에서부터 순서대로 001, 002 …
   const secHtml = sec => `<div class="w-sec"><h4>${esc(sec.label)}</h4>${sec.rows.map(r => li(pad3(++seq), r.w.title.replace(/^\[[^\]]+\]\s*/, ""), r.pages.length > 1 ? r.pages.map(x => x.format).join(" · ") : (r.w.metaLabel ? "" : r.w.client || ""), r.w.role, yrRange(r.w))).join("")}</div>`;
-  const archSec = () => `<div class="w-sec"><h4>Archive</h4>${li(pad3(++seq), "그 밖의 참여 작업", arch.length + "편", "", "")}</div>`;
+  const archSec = () => `<div class="w-sec"><h4>Archive</h4>${li(pad3(++seq), "Other Works", arch.length + "편", "", "")}</div>`;
   /* Profile 페이지와 같은 틀: 칸마다 소제목(밑줄) + 줄마다 쪽 번호 · 제목 · 클라이언트/역할 */
   const ixRow = (no, title, sub) => `<div class="w-pr"><span class="d">${esc(no)}</span><span><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span></div>`;
   const ixBlk = sec => blk(esc(sec.label), sec.rows.map(r => ixRow(pad3(r.from), r.w.title.replace(/^\[[^\]]+\]\s*/, "").replace(/\s*第.*$/, ""), [r.w.metaLabel ? "" : r.w.client, r.w.role].filter(Boolean).join(" · "))).join(""));
   const ixCols = [];
   chapters.forEach((ch, k) => { const n = ch.secs.length, half = Math.ceil(n / 2), parts = n > 2 ? [ch.secs.slice(0, half), ch.secs.slice(half)] : [ch.secs];
     parts.forEach((ss, j) => ixCols.push({ head: j === 0 ? `<span>${pad2(k + 1)}</span>${esc(ch.name)}` : "", body: ss.map(ixBlk).join("") })); });
-  if (arch.length) ixCols.push({ head: "", body: blk("Archive", ixRow(pad3(ARCH), "그 밖의 참여 작업", arch.length + "편")) });
+  if (arch.length) ixCols.push({ head: "", body: blk("Archive", ixRow(pad3(ARCH), "Other Works", arch.length + "편")) });
   const index = `<article class="sheet wide"><div class="w-proj">
     <div class="w-ttl">Index</div>
     <div class="w-pro w-ix" style="--c:${ixCols.length}">${ixCols.map(c => `<div><div class="w-ixh">${c.head}</div>${c.body}</div>`).join("")}</div>
@@ -1723,7 +1723,7 @@ function portfolioDoc() {
   /* Archive: 위에 썸네일 한 줄, 아래 목록 */
   const athumbs = (S.pdfArchiveImages || []).map(src => `<div class="w-c"><img alt="" src="${esc(src)}"></div>`).join("");
   const archive = arch.length ? `<article class="sheet wide"><div class="w-proj">
-    ${wHead("Archive", "그 밖의 참여 작업", "")}
+    ${wHead("Archive", "Other Works", "")}
     ${athumbs ? `<div class="w-band w-aband" data-w="292" data-maxh="56" data-g="3">${athumbs}</div>` : ""}
     <div class="w-arc">${arch.map(a => `<div class="w-ar"><span class="y">${esc(yr(a))}</span><b>${esc(a.title)}</b><span>${esc(a.format || "")}</span><span>${esc(a.role || "")}</span></div>`).join("")}</div>
   </div>${wFoot(ARCH)}</article>` : "";
