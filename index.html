@@ -734,12 +734,21 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .vinfo dl.parts dd{margin:0;color:#BDBDBD}
 .vinfo ul{margin:0;padding-left:1.1em;color:#BDBDBD}
 .vinfo .focus{margin:0 0 4px}
-.vinfo .v-gs{display:grid;gap:9px;margin-top:14px;max-width:340px}
+.vinfo .v-gs{display:grid;gap:9px;margin-top:14px;max-width:279px}   /* 막대 길이: 처음보다 1/4 짧게 (정우 요청) */
 .vinfo .v-g{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:12px}
 .vinfo .v-g .l{color:var(--muted);font-size:12.5px}
 .vinfo .v-g .bar{position:relative;height:3px;background:#2E2E2E}
 .vinfo .v-g .bar i{position:absolute;inset:0 auto 0 0;background:var(--fg)}
-.vinfo .txt p{margin:0 0 .8em;color:#BDBDBD;max-width:38em}
+/* About·Insight: 핵심 한 문단만 먼저 보이고, 나머지는 '더 읽기'를 눌러 펼침 */
+.vinfo .txt p{margin:0 0 1em;color:#B5B5B5;max-width:34em;line-height:1.85}
+.vinfo .txt p.first{color:var(--fg);font-size:14.5px;line-height:1.8}
+.vinfo .blk.txt{margin-top:40px}
+.vinfo details.more{margin-top:2px}
+.vinfo details.more summary{display:inline-block;cursor:pointer;list-style:none;color:var(--fg);font-size:14px;transition:opacity .2s ease}   /* (credits)·(close)와 같은 모양 */
+.vinfo details.more summary::-webkit-details-marker{display:none}
+.vinfo details.more summary:hover{opacity:.6}
+.vinfo details.more[open] summary{display:none}
+.vinfo details.more p:first-of-type{margin-top:.2em}
 .vinfo .ft{display:flex;justify-content:space-between;align-items:baseline;margin-top:40px}
 .vinfo .tg{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--fg);cursor:pointer;transition:opacity .2s ease}
 .vinfo .close{color:var(--fg);font-size:14px;transition:opacity .2s ease}
@@ -1372,8 +1381,7 @@ function renderVInfo(sl) {
     ${vpw && (vpw.share || []).length ? `<div class="blk"><div class="lab">My Part</div>${vpw.focus ? `<p class="focus">${esc(vpw.focus)}</p>` : ""}${vGauges(vpw.share)}</div>`
       : parts.length ? `<div class="blk"><div class="lab">My Part</div><dl class="parts">${parts.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join("")}</dl></div>`
       : (b.focus || (b.tasks || []).length ? `<div class="blk"><div class="lab">My Part</div>${b.focus ? `<p class="focus">${esc(b.focus)}</p>` : ""}${(b.tasks || []).length ? `<ul>${b.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div>` : "")}
-    ${about ? `<div class="blk txt"><div class="lab">About</div>${about.split(/\n+/).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
-    ${b.insight ? `<div class="blk txt"><div class="lab">Insight</div>${b.insight.split(/\n+/).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
+    ${about ? (() => { const [first, ...rest] = about.split(/\n+/).filter(Boolean); return `<div class="blk txt"><div class="lab">About</div><p class="first">${esc(first)}</p>${rest.length ? `<details class="more"><summary>(more)</summary>${rest.map(t => `<p>${esc(t)}</p>`).join("")}</details>` : ""}</div>`; })() : ""}
     <div class="ft">${credits.length ? `<button class="tg" type="button" id="vCr">(credits)</button>` : "<span></span>"}<a class="close" href="#work">(close)</a></div>
     ${credits.length ? `<div class="crl" id="vCrList" hidden>${credits.map(x => `${x.h ? `<div class="h">${esc(x.h)}</div>` : ""}${x.rows.map(([r, nm]) => `<div>${r ? esc(r) + " : " : ""}${meMark(nm)}</div>`).join("")}`).join("")}</div>` : ""}`;
 }
