@@ -1033,12 +1033,12 @@ function profileSecs(site) {
   /* "○○ (과정) 수료" → 사이트: "○○ 수료 (과정)" 한 줄 · PDF: 굵은 줄 "○○ 수료", 과정 이름은 작은 줄로 */
   const train = t => { const m = String(t.name).match(/^(.*?)\s*\(([^)]+)\)\s*(.*)$/); return !m ? [t.year, t.name, t.issuer] : site ? [t.year, (m[1] + " " + m[3]).trim() + " (" + m[2] + ")", t.issuer] : [t.year, (m[1] + " " + m[3]).trim(), [m[2], t.issuer].filter(Boolean).join(" · ")]; };
   return [
-    ["Education", (S.education || []).map(e => [site ? String(e.period).replace(" – ", " –\n") : yrsOnly(e.period), e.school + " " + e.major, [e.second && "복수전공 · " + e.second, e.gpa && "GPA " + e.gpa].filter(Boolean).join("\n")])],
+    ["Education", (S.education || []).map(e => [yrsOnly(e.period), e.school + " " + e.major, [e.second && "복수전공 · " + e.second, e.gpa && "GPA " + e.gpa].filter(Boolean).join("\n")])],
     ["Training", (S.training || []).map(train)],
     ["Awards", (S.awards || []).map(a => [a.year, a.name, a.detail])],
     ["Certificates", byYear(certs.filter(c => !c.lang)).map(c => [String(c.date).slice(0, 4), c.name, c.detail])],
     ["Language", byYear(certs.filter(c => c.lang)).map(c => [String(c.date).slice(0, 4), c.name, c.detail])],
-    ["Military", S.military ? [[site ? String(S.military.period).replace(" – ", " –\n") : yrsOnly(S.military.period), S.military.detail, ""]] : []]
+    ["Military", S.military ? [[yrsOnly(S.military.period), S.military.detail, ""]] : []]
   ];
 }
 function renderSite() {
