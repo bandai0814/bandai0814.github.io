@@ -734,6 +734,11 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .vinfo dl.parts dd{margin:0;color:#BDBDBD}
 .vinfo ul{margin:0;padding-left:1.1em;color:#BDBDBD}
 .vinfo .focus{margin:0 0 4px}
+.vinfo .v-gs{display:grid;gap:9px;margin-top:14px;max-width:340px}
+.vinfo .v-g{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:12px}
+.vinfo .v-g .l{color:var(--muted);font-size:12.5px}
+.vinfo .v-g .bar{position:relative;height:3px;background:#2E2E2E}
+.vinfo .v-g .bar i{position:absolute;inset:0 auto 0 0;background:var(--fg)}
 .vinfo .txt p{margin:0 0 .8em;color:#BDBDBD;max-width:38em}
 .vinfo .ft{display:flex;justify-content:space-between;align-items:baseline;margin-top:40px}
 .vinfo .tg{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--fg);cursor:pointer;transition:opacity .2s ease}
@@ -1345,19 +1350,27 @@ function playSlide() {
   V.playing = true;
   $("vStage").innerHTML = `<iframe title="${esc(target.title)}" src="https://www.youtube-nocookie.com/embed/${esc(target.yt)}?rel=0&autoplay=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
 }
+/* 포트폴리오 PDF용 작업 글(pdfWorks) 찾기: 제목 앞부분 일치, 유형별은 '제목 / 유형' */
+function pdfWorkOf(title, fmt) {
+  return Object.entries(S.pdfWorks || {}).map(([k, v]) => { const [t, g] = k.split(" / "); return (String(title).startsWith(t) && (!g || g === fmt)) ? [g ? 2 : 1, v] : null; }).filter(Boolean).sort((a, b) => b[0] - a[0]).map(x => x[1])[0] || null;
+}
+/* 사이트 My Part: PDF처럼 한 줄 + Pre / Production / Post 게이지 */
+const vGauges = share => `<div class="v-gs">${["Pre", "Production", "Post"].map((l, i) => `<div class="v-g"><span class="l">${l}</span><span class="bar"><i style="width:${Math.max(0, Math.min(100, Number(share[i]) || 0))}%"></i></span></div>`).join("")}</div>`;
 function renderVInfo(sl) {
   const w = V.w, ep = sl && sl.ep, b = vBase(ep);
   const target = ep || w, link = linkOf(target);
   const watch = target.yt ? `<button class="watch" type="button" id="vWatch">Play film</button>` : (link ? `<a class="watch" href="${esc(link)}" target="_blank" rel="noopener">${esc(target.platform || "Watch")} ↗</a>` : (V.eps ? `<span class="watch" style="color:var(--muted);cursor:default">${esc(w.note || "공개 예정")}</span>` : ""));
   const rows = [[b.metaLabel || "Client", b.metaValue || b.client], ["Role", b.role], ["Format", ep && ep.format ? ep.format : b.format], ["Period", b.period || b.year]].filter(r => r[1]);
   const parts = (b.parts || []).filter(([, t]) => t);
+  const vpw = pdfWorkOf(w.title, (ep && ep.format) || b.format);
   const about = b.summary || b.desc || "";
   const credits = parseCredits((ep && ep.credits) || b.credits || "");
   $("vInfo").innerHTML = `
     <div class="no">${esc(V.no)}</div>
     <div class="hd"><div><h2>${esc(w.title)}</h2>${ep && V.eps ? `<div class="ep">${esc(ep.title)}</div>` : ""}</div>${watch}</div>
     <dl class="meta">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
-    ${parts.length ? `<div class="blk"><div class="lab">My Part</div><dl class="parts">${parts.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join("")}</dl></div>`
+    ${vpw && (vpw.share || []).length ? `<div class="blk"><div class="lab">My Part</div>${vpw.focus ? `<p class="focus">${esc(vpw.focus)}</p>` : ""}${vGauges(vpw.share)}</div>`
+      : parts.length ? `<div class="blk"><div class="lab">My Part</div><dl class="parts">${parts.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join("")}</dl></div>`
       : (b.focus || (b.tasks || []).length ? `<div class="blk"><div class="lab">My Part</div>${b.focus ? `<p class="focus">${esc(b.focus)}</p>` : ""}${(b.tasks || []).length ? `<ul>${b.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div>` : "")}
     ${about ? `<div class="blk txt"><div class="lab">About</div>${about.split(/\n+/).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
     ${b.insight ? `<div class="blk txt"><div class="lab">Insight</div>${b.insight.split(/\n+/).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
