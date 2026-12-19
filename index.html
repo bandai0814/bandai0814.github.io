@@ -667,6 +667,7 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .pf-row b{display:block;font-size:14.5px;font-weight:500;line-height:1.45;white-space:pre-line}
 .pf-row b .nw{white-space:nowrap}   /* 끝 괄호는 쪼개지 않음: 자리가 모자라면 괄호째 다음 줄로 */
 .pf-row small{display:block;margin-top:1px;font-size:12.5px;line-height:1.45;color:var(--muted);white-space:pre-line}
+.pf-row small .s1{color:#C4C4C4}   /* Awards 공모전 이름 줄: 작품 설명보다 밝게 (정우 요청) */
 /* 마우스를 올리면 밑줄 대신 흐려짐 */
 .shell a,.view a,.view button,#docView a{text-decoration:none !important}
 @media (hover:hover){
@@ -1086,7 +1087,7 @@ function renderSite() {
   /* profile 화면: 포트폴리오 PDF Profile 쪽처럼 항목별로
      왼쪽 Education · Awards · Training / 오른쪽 Certificates · Language (Military는 사이트에서 뺌) */
   const ps = Object.fromEntries(profileSecs(true).filter(([, rows]) => rows.length));
-  const pBlk = h => ps[h] ? `<div class="pf-blk"><h3>${esc(h)}</h3>${ps[h].map(([d, b, sm]) => `<div class="pf-row"><span class="d">${esc(d)}</span><span><b>${esc(b).replace(/ (\([^)]+\))$/, ' <span class="nw">$1</span>')}</b>${sm ? `<small>${esc(sm)}</small>` : ""}</span></div>`).join("")}</div>` : "";
+  const pBlk = h => ps[h] ? `<div class="pf-blk"><h3>${esc(h)}</h3>${ps[h].map(([d, b, sm]) => `<div class="pf-row"><span class="d">${esc(d)}</span><span><b>${esc(b).replace(/ (\([^)]+\))$/, ' <span class="nw">$1</span>')}</b>${sm ? `<small>${h === "Awards" ? esc(sm).replace(/^([^\n]*)\n/, '<span class="s1">$1</span>\n') : esc(sm)}</small>` : ""}</span></div>`).join("")}</div>` : "";
   /* 두 줄로 나눠서 Training과 Language의 윗선을 맞춤: [Education+Awards | Certificates] / [Training | Language] */
   const PROFILE_GRID = [["Education", "Awards"], ["Certificates"], ["Training"], ["Language"]];
   $("aboutGrid").innerHTML = PROFILE_GRID.map(cell => `<div class="pf-col">${cell.map(pBlk).join("")}</div>`).join("");
@@ -1468,6 +1469,8 @@ const rSec = (h, rows) => `<div class="r-sec"><h3>${h}</h3><div class="r-rows">$
 const certRows = keep => S.certificates.filter(keep)
   .map((c, i) => [c, i]).sort((a, b) => String(b[0].date).slice(0, 4) - String(a[0].date).slice(0, 4) || a[1] - b[1])
   .map(([c]) => rRow(String(c.date).slice(0, 4), `<b>${esc(c.name)}</b>${c.detail ? " · " + esc(c.detail) : ""}`)).join("");
+/* 이력서 장르 칸: "Commercial · Short-form"처럼 겹친 장르에서는 Short-form을 뺌 (정우 요청) */
+const noSF = f => String(f || "").replace(/\s*·\s*Short-form/g, "");
 function resumeDoc() {
   return `<article class="sheet">
     <div class="r-word">${esc(S.nameEn).replace(" ", "<br>")}</div>
@@ -1476,10 +1479,10 @@ function resumeDoc() {
       <div></div>
       <div class="r-contact">${esc(S.email)}${S.instagram ? "<br>@" + esc(S.instagram) : ""}<br><a class="r-site" href="https://${esc(S.siteUrl)}" target="_blank" rel="noopener">${esc(S.siteUrl)}</a></div>
     </div>
-    ${rSec("학력", S.education.map(e => rRow(e.period, `<b>${esc(e.school)}</b> ${esc(e.major)}${e.second ? "<br>복수전공 / " + esc(e.second) : ""}`, e.gpa ? "학점 " + e.gpa : "")).join(""))}
-    ${rSec("주요 작업", careerWorks().map(p => rRow(p.period || p.year, `<b>${esc(p.title)}</b>${p.client && !p.title.includes(p.client) ? " · " + esc(p.client) : ""}`, p.format)).join(""))}
-    ${rSec("기타 참여", [...works().filter(w => w.career === false), ...plainArchive().filter(a => a.career !== true)].map(a => rRow(a.year, `<b>${esc(a.title.replace(/^\[[^\]]+\]\s*/, ""))}</b>${/^\[/.test(a.title) ? " · " + esc(a.title.match(/^\[([^\]]+)\]/)[1]) : (a.client ? " · " + esc(a.client) : "")}`, a.format)).join(""))}
-    ${rSec("수상", S.awards.map(a => rRow(a.year, `<b>${esc(a.name)}</b> · ${esc(a.detail)}`)).join(""))}
+    ${rSec("학력", S.education.map(e => rRow(e.period, `<b>${esc(e.school)}</b> ${esc(e.major)}${e.second ? "<br>복수전공 / " + esc(e.second) : ""}`, e.gpa ? "GPA " + e.gpa : "")).join(""))}
+    ${rSec("주요 작업", careerWorks().map(p => rRow(p.period || p.year, `<b>${esc(p.title)}</b>${p.client && !p.title.includes(p.client) ? " · " + esc(p.client) : ""}`, noSF(p.format))).join(""))}
+    ${rSec("기타 참여", [...works().filter(w => w.career === false), ...plainArchive().filter(a => a.career !== true)].map(a => rRow(a.year, `<b>${esc(a.title.replace(/^\[[^\]]+\]\s*/, ""))}</b>${/^\[/.test(a.title) ? " · " + esc(a.title.match(/^\[([^\]]+)\]/)[1]) : (a.client ? " · " + esc(a.client) : "")}`, noSF(a.format))).join(""))}
+    ${rSec("수상", S.awards.map(a => { const [c, ...rest] = String(a.detail || "").split("\n"); return rRow(a.year, `<b>${esc(a.name)}</b>${c ? " · " + esc(c) : ""}${rest.length ? `<span class="s">${esc(rest.join(" "))}</span>` : ""}`); }).join(""))}
     ${rSec("자격", certRows(c => !c.lang))}
     ${rSec("어학", certRows(c => c.lang))}
     ${(S.training || []).length ? rSec("교육 이수", S.training.map(t => rRow(t.year, `<b>${esc(t.name)}</b>${t.issuer ? `<span class="s">${esc(t.issuer)}</span>` : ""}`)).join("")) : ""}
