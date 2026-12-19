@@ -1618,7 +1618,7 @@ function wProcess(p, pg, no) {
   const raw = pg.items || [];
   /* [영문 제목, 한글 소제목, 본문] 3칸이면 영문 라벨까지 표시 */
   const steps = raw.map(it => it.length >= 4 ? [it[2], it[3], it[1]] : it.length === 3 ? [it[1], it[2], it[0]] : [it[0], it[1], ""]);
-  const imgs = (pg.images || raw.filter(it => it.length >= 4).map(it => it[0])).slice(0, 6);  /* 프로세스 이미지는 한 줄 (보통 3장). [위, 아래] 배열은 한 칸에 위아래로 */
+  const imgs = (pg.images || raw.filter(it => it.length >= 4).map(it => it[0])).slice(0, 8);  /* 프로세스 이미지는 한 줄 (보통 3장). [위, 아래] 배열은 한 칸에 위아래로 */
   const step = ([t, d, en], i) => true
     ? `<div class="w-pc w-pc3"><span class="en"><span class="n">${pad2(i + 1)}</span>${esc(en || "")}</span><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ""}</div>`
     : `<div class="w-pc"><b><span class="n">${pad2(i + 1)}</span>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ""}</div>`;
