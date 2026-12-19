@@ -376,6 +376,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .w-pr .d{white-space:pre-line;font-size:6.5pt;color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1.5}
 .w-pr b{display:block;font-size:8pt;font-weight:600;white-space:pre-line}
 .w-pr small{display:block;font-size:6.5pt;color:var(--ink-2);margin-top:.4mm;white-space:pre-line}
+.w-awards .w-pr small .s1{color:var(--ink)}   /* Awards 공모전 이름 줄: 진하게 (정우 요청) */
 .w-lists .w-sec+.w-sec{margin-top:7mm}
 .w-li{grid-template-columns:22mm minmax(0,1fr) 40mm 18mm}
 .w-arc{padding:0 30mm}
@@ -1708,7 +1709,9 @@ function portfolioDoc() {
   ${wFoot(2, "", true)}</article>`;
 
   /* Profile: 학력·교육 / 수상 / 자격 / 어학·병역 (사이트 profile 화면과 같은 profileSecs) */
-  const pr = (d, b, sm) => `<div class="w-pr"><span class="d">${esc(d)}</span><span><b>${esc(b)}</b>${sm ? `<small>${esc(sm)}</small>` : ""}</span></div>`;
+  /* 아래 작은 글이 두 줄이면 첫 줄(공모전 이름)을 진하게 */
+  const smHtml = sm => { const [first, ...rest] = String(sm).split("\n"); return rest.length ? `<span class="s1">${esc(first)}</span>\n${esc(rest.join("\n"))}` : esc(sm); };
+  const pr = (d, b, sm) => `<div class="w-pr"><span class="d">${esc(d)}</span><span><b>${esc(b)}</b>${sm ? `<small>${smHtml(sm)}</small>` : ""}</span></div>`;
   const blk = (h, rows) => rows ? `<div class="blk"><h4>${h}</h4>${rows}</div>` : "";
   const P = Object.fromEntries(profileSecs(false).map(([h, rows]) => [h, rows.map(([d, b, sm]) => pr(d, b, sm)).join("")]));
   const profile = `<article class="sheet wide"><div class="w-proj">
@@ -1716,7 +1719,7 @@ function portfolioDoc() {
     <div class="w-pro">
       <div>${blk("Education", P.Education)}
         ${blk("Training", P.Training)}</div>
-      <div>${blk("Awards", P.Awards)}</div>
+      <div class="w-awards">${blk("Awards", P.Awards)}</div>
       <div>${blk("Certificates", P.Certificates)}</div>
       <div>${blk("Language", P.Language)}
         ${blk("Military", P.Military)}</div>
