@@ -679,10 +679,11 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
   body.doc-mode{overflow:hidden}
 }
 /* ---------- 상세 화면 ---------- */
-.view{--u:min(1px,calc(100vw / 1920));display:grid;grid-template-columns:minmax(0,55.5%) minmax(0,1fr);height:100vh;height:100svh;overflow:hidden}   /* 상세 화면: 페이지는 안 움직이고 오른쪽 칸만 스크롤 (정우 요청) */
-.v-left{position:sticky;top:0;box-sizing:border-box;height:100vh;height:100svh;display:flex;flex-direction:column;padding:64px calc(80 * var(--u)) 32px 80px;min-width:0;overflow:hidden}   /* 왼쪽은 완전히 고정 */
+.view{display:grid;grid-template-columns:minmax(0,55.5%) minmax(0,1fr);height:100vh;height:100svh;overflow:hidden}   /* 상세 화면: 페이지는 안 움직이고 오른쪽 칸만 스크롤 (정우 요청) */
+.v-left{position:sticky;top:0;box-sizing:border-box;height:100vh;height:100svh;display:flex;flex-direction:column;padding:64px 80px 32px 80px;min-width:0;overflow-y:auto;scrollbar-width:none}
 .v-left::-webkit-scrollbar{display:none}
-.v-media{margin:calc(40 * var(--u)) 0 0 calc(80 * var(--u));min-width:0}   /* 메뉴·이름 자리는 메인과 같게 두고, 이미지 주변 여백만 1920 화면 기준 비율로 줄어듦: 노트북에서도 큰 모니터와 같은 배치 (정우 요청) */
+.v-left::-webkit-scrollbar{display:none}
+.v-media{margin:40px 0 0 80px;min-width:0}
 .v-right{box-sizing:border-box;display:flex;flex-direction:column;height:100vh;height:100svh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:63px 80px 0 0;min-width:0}   /* 001 글자 윗선을 메뉴(download) 글자 윗선에 맞춤 (1px 차이 보정). 처음부터 메뉴 높이에서 시작, 맨 아래 ©까지가 스크롤 끝 */
 .v-right::-webkit-scrollbar{display:none}
 .vinfo{font-size:13.5px;line-height:1.7;min-width:0}
@@ -1318,9 +1319,10 @@ function alignInfo() {
   $("view").style.setProperty("--vtop", Math.round(st.top - lf.top) + "px");
 }
 addEventListener("resize", () => requestAnimationFrame(alignInfo));
-/* 왼쪽은 고정이라, 왼쪽 위에서 휠을 굴려도 오른쪽 칸이 스크롤되게 */
+/* 왼쪽 위에서 휠을 굴릴 때: 왼쪽이 화면 안에 다 들어가면 오른쪽 칸을 스크롤 */
 document.querySelector(".v-left").addEventListener("wheel", e => {
-  if (window.innerWidth <= 860) return;
+  const l = e.currentTarget;
+  if (window.innerWidth <= 860 || l.scrollHeight > l.clientHeight) return;
   document.querySelector(".v-right").scrollBy({ top: e.deltaY });
 }, { passive: true });
 function pickEp(k) {
