@@ -1613,6 +1613,15 @@ function justifyBands(root) {
 const wHead = (label, title) => `<div class="w-ttl"><div class="w-kick">${esc(label)}</div><div class="w-tt">${esc(String(title).replace(/^\[[^\]]+\]\s*/, ""))}</div></div>`;
 /* 프로세스 장: 단계 흐름이 보이게. 문서 이미지(번호) → 아래 번호·단계·제목·설명이 화살표 줄로 이어짐, 왼쪽에 한 문단 메모 */
 const PROC_TODO = { items: [["[자료 추가 예정]", ""], ["[자료 추가 예정]", ""], ["[자료 추가 예정]", ""]] };
+/* 자료 보드 장(레드 아카데미처럼 기획 자료를 크게 보여 줄 작업만): content.js 작업의 pdf.pdfBoard = { images: [...], maxh }
+   작업 페이지와 프로세스 페이지 사이에 한 장. 이미지는 원본 비율 그대로 한 줄, [위, 아래] 배열은 한 칸에 위아래로 */
+function wBoard(p, pg, no) {
+  const cell = src => Array.isArray(src) ? `<div class="w-c w-stack">${src.map(cell).join("")}</div>` : `<div class="w-c w-doc">${src ? `<img alt="" src="${esc(src)}">` : `<span class="w-todo">자료 추가 예정</span>`}</div>`;
+  return `<article class="sheet wide"><div class="w-proj">
+    ${wHead(p.pdfFormat || p.format, p.title)}
+    <div class="w-band w-pband" data-w="292" data-maxh="${Number(pg.maxh) || 136}" data-first="${(pg.images || []).length}" data-g="3">${(pg.images || []).map(cell).join("")}</div>
+  </div>${wFoot(no, linkOf(p))}</article>`;
+}
 function wProcess(p, pg, no) {
   /* 단계: [소제목, 설명] (예전 형식 [이미지, 영문 단계, 소제목, 설명]도 읽음). 메모 칸은 쓰지 않음 */
   const raw = pg.items || [];
@@ -1698,6 +1707,7 @@ function portfolioDoc() {
         expand(withPdf(w)).forEach(p => {
           r.pages.push(p);
           const n1 = at++; pages.push(() => wProject(p, n1));
+          if (p.pdfBoard) { const nb = at++; pages.push(() => wBoard(p, p.pdfBoard, nb)); }
           { const n2 = at++; pages.push(() => wProcess(p, p.pdfProcess || PROC_TODO, n2)); }
         });
         return r;
@@ -1707,7 +1717,7 @@ function portfolioDoc() {
   });
   /* 챕터 표지는 각 챕터 첫 작업 앞에 끼움 */
   const ordered = [];
-  { let i = 0; chapters.forEach((ch, k) => { const cnt = ch.secs.reduce((a, sec) => a + sec.rows.reduce((b, r) => b + r.pages.reduce((c, p) => c + 2, 0), 0), 0);
+  { let i = 0; chapters.forEach((ch, k) => { const cnt = ch.secs.reduce((a, sec) => a + sec.rows.reduce((b, r) => b + r.pages.reduce((c, p) => c + 2 + (p.pdfBoard ? 1 : 0), 0), 0), 0);
     ordered.push(() => wChapter(ch, k, ch.at)); ordered.push(...pages.slice(i, i + cnt)); i += cnt; }); }
   const secs = chapters.flatMap(ch => ch.secs);
   const ARCH = at, END = at + 1;
