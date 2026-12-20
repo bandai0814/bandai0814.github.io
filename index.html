@@ -250,7 +250,8 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .stage{overflow-x:auto;padding:8px var(--gut-r) 64px var(--gut)}
 .sheets{display:flex;flex-direction:column;align-items:center;gap:24px;min-width:min-content}
 /* 화면 폭이 문서보다 좁으면(휴대폰 등) 문서 전체를 폭에 맞춰 줄여서 한눈에 보이게. 인쇄·PDF 저장에는 영향 없음 */
-@media screen{.sheets .sheet{zoom:var(--fit,1)}}
+/* 줄일 때는 zoom 대신 transform으로 그림 전체를 축소: 브라우저 최소 글자 크기 때문에 글이 커져 칸을 넘치는 일이 없음 (fitSheets에서 여백까지 계산) */
+@media print{.sheets .sheet{transform:none!important;margin:0!important}}
 
 .sheet{width:210mm;min-height:297mm;box-sizing:border-box;padding:16mm 17mm;background:var(--paper);color:var(--ink);font-size:9.5pt;line-height:1.55;letter-spacing:-.01em;box-shadow:0 1px 3px rgba(0,0,0,.14)}
 .sheet h3{margin:0;font-size:8pt;font-weight:600;color:var(--ink)}
@@ -675,8 +676,8 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 @media (min-width:861px){#profile .about{margin-top:58px}}
 .pf-col{display:flex;flex-direction:column;gap:30px;min-width:0}
 .pf-blk h3{margin:0;padding-bottom:9px;border-bottom:1px solid var(--line);font-size:13px;font-weight:400;color:var(--muted)}
-.pf-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding-block:9px;border-bottom:1px solid var(--line);align-items:baseline}
-.pf-row .d{white-space:pre-line;font-size:12.5px;line-height:1.45;color:var(--muted);font-variant-numeric:tabular-nums}
+.pf-row{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding-block:9px;border-bottom:1px solid var(--line);align-items:baseline}
+.pf-row .d{white-space:pre;font-size:12.5px;line-height:1.45;color:var(--muted);font-variant-numeric:tabular-nums}
 .pf-row b{display:block;font-size:14.5px;font-weight:500;line-height:1.45;white-space:pre-line}
 .pf-row b .nw{white-space:nowrap}   /* 끝 괄호는 쪼개지 않음: 자리가 모자라면 괄호째 다음 줄로 */
 .pf-row small{display:block;margin-top:1px;font-size:12.5px;line-height:1.45;color:var(--muted);white-space:pre-line}
@@ -1528,7 +1529,7 @@ function careerEntry(p) {
   const eps = p.episodes ? `<dt>구성</dt><dd>${esc(p.episodes.map(e => e.title).join(", "))}</dd>` : "";
   return `<div class="c-entry">
     <div class="c-head"><b>${esc(p.title.replace(/^\[[^\]]+\]\s*/, ""))}</b><span>${esc(p.period || p.year)}</span></div>
-    <div class="c-meta">${esc(join([p.client, p.format, p.role]))}</div>
+    <div class="c-meta">${esc(join([p.client, p.format]))}${p.role ? `&nbsp;&nbsp;|&nbsp;&nbsp;${esc(p.role)}` : ""}</div>
     <dl class="c-body">${eps}<dt>담당 업무</dt><dd>${tasks}</dd></dl>
   </div>`;
 }
@@ -1902,6 +1903,7 @@ function route() {
     : `<button class="btn" type="button" id="printBtn">PDF로 저장 ↓</button>`;
   if (!framed) $("printBtn").addEventListener("click", printNow);
   fitSheets();
+  $("sheets").querySelectorAll("img").forEach(i => { if (!i.complete) i.addEventListener("load", () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitSheets); }); });
   $("docView").scrollTop = 0;
   if (autoPrint) { autoPrint = false; printNow(); }
 }
@@ -1912,7 +1914,14 @@ function fitSheets() {
   const natural = (first.classList.contains("wide") ? 320 : 210) * 96 / 25.4;
   const st = sh.parentElement, cs = getComputedStyle(st);
   const avail = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-  sh.style.setProperty("--fit", Math.min(1, avail / natural).toFixed(4));
+  const f = Math.min(1, avail / natural);
+  sh.querySelectorAll(".sheet").forEach(el => {
+    if (f >= 1) { el.style.transform = el.style.transformOrigin = el.style.margin = ""; return; }
+    const w = el.offsetWidth, h = el.offsetHeight;
+    el.style.transform = `scale(${f.toFixed(4)})`;
+    el.style.transformOrigin = "top center";
+    el.style.margin = `0 ${((f - 1) * w / 2).toFixed(1)}px ${((f - 1) * h).toFixed(1)}px`;
+  });
 }
 let fitRaf = 0;
 addEventListener("resize", () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitSheets); });
