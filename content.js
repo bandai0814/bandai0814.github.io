@@ -624,7 +624,7 @@ TA | 정재영
         { title: "커뮤니티 하이라이트", href: "https://www.instagram.com/reel/DgEXX54M130/", platform: "Instagram", vertical: true, thumb: "images/boldmove-community.jpg", desc: "", stills: [] }
       ]
     },
-    { year: "2026", title: "레드아카데미", client: "팀프로젝트", format: "AI Drama Trailer", role: "제작", yt: "4peMRX9iVMI",
+    { year: "2026", title: "레드아카데미", client: "팀프로젝트", format: "AI Drama Trailer", role: "감독", yt: "4peMRX9iVMI",
       // 포트폴리오 PDF에서만 쓰는 내용 (사이트 Archive 칸에는 영향 없음)
       pdf: {
         title: "레드 아카데미", format: "AI Drama Trailer", role: "Team Lead · Director",
