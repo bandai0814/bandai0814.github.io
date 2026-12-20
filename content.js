@@ -239,7 +239,7 @@ Camera Operators | Jeong Yejoon, Ahn Jeongbin, Park Jeongwoo, Lee Yewon, An Dan,
       // 포트폴리오 PDF 프로세스 장(작품마다 한 장): 단계 이름, 왼쪽 메모, [이미지, 단계, 제목, 설명]
       // 4단계로 줄이며 뺀 5단계: ["On-set", "PD 노트", "스토리보드 옆에 실제 촬영 레퍼런스를 붙여 컷 체크"] (images/process/lg-pdnote1.jpg)
       pdfProcess: {
-        images: ["images/process/hs-ppm2.jpg", "images/process/hs-ppm9.jpg", "images/process/lg-sb2.jpg"],
+        images: ["images/process/hs-proc1.jpg", "images/process/hs-proc2.jpg", "images/process/hs-proc3.jpg", "images/process/hs-proc4.jpg"],
         items: [
           ["PLANNING", "소구 포인트 분석 및 기획", "LG전자가 처음 제안한 방향은 세탁기 문의 지문처럼 제품이 해결하는 불편을 먼저 보여 주는 방식이었습니다. 미팅에서 장애 당사자인 출연자에게 불편한 장면을 강요하지 말자는 의견이 나왔고, 감독, 동료 조연출과 함께 각자의 취미에서 제품 사용으로 넘어가는 구성으로 PPM을 다듬었습니다."],
           ["PRE-PRODUCTION", "콘티 제작 및 촬영 준비", "촬영 전 클라이언트와 장면을 미리 맞춰 볼 수 있도록 스토리보드 이미지를 모두 생성형 AI로 제작하여 빠른 시간 내에 구체적인 그림을 확인할 수 있게 했습니다. 로케이션 답사와 출연자·스튜디오 섭외, 작곡가 음원 의뢰, 촬영 동의서 등을 진행하며, 놓치는 항목이 없도록 관리했습니다."],
@@ -365,7 +365,7 @@ Behind-the-Scenes Film | Mokha Kim`, desc: "자신만의 보금자리를 찾아 
       pdfImages: ["images/haruki-4.jpg", "images/haruki-1.jpg", "images/haruki-2.jpg", "thumb", "images/haruki-3.jpg"], pdfRows: [2, 3],
       // 포트폴리오 PDF 프로세스 장(작품마다 한 장): 단계 이름, 왼쪽 메모, [이미지, 단계, 제목, 설명]
       pdfProcess: {
-        maxh: 56, images: ["images/process/haruki-ppm3.jpg", "images/process/haruki-ppm6.jpg", "images/process/haruki-sb5.jpg"],
+        images: ["images/process/haruki-proc1.jpg", "images/process/haruki-proc2.jpg", "images/process/haruki-proc3.jpg", "images/process/haruki-proc4.jpg"],
         items: [
           ["VISUAL DEVELOPMENT", "가사 해석 및 연출 구체화", "가사에 담긴 의미와 정서를 해석하고 감독과 함께 영상의 방향을 구상했습니다. 곡에서 떠올린 이미지들을 무드보드로 정리하고, 각 장면의 구도와 미술 요소를 구체화하며 스토리보드를 제작했습니다."],
           ["PRODUCTION MANAGEMENT", "현지 매니지먼트 소통 및 제작 관리", "일본 매니지먼트와 직접 연락을 주고받으며 제작에 필요한 사항들을 조율했습니다. 한정된 예산 안에서 기획한 장면들을 구현할 수 있도록 로케이션 헌팅과 프로덕션 디자인, 예산 관리까지 함께 맡았습니다."],
