@@ -360,7 +360,15 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .w-end li::before{content:"* "}
 
 /* 표지 이름: 세 줄, 굵게 */
-.w-head .ln{font-size:36pt;font-weight:600;letter-spacing:-.02em;line-height:1.02;text-transform:uppercase;white-space:nowrap}
+.w-head .ln{font-size:36pt;font-weight:700;letter-spacing:-.055em;line-height:.86;text-transform:uppercase;white-space:nowrap}
+/* 표지 이름 랙포커스 (S.pdfCoverFocus) */
+.w-head.rf .ln i{display:inline-block;font-style:normal}
+.w-head.rf .ln i.sp{width:.28em}
+.w-cph{position:absolute;left:12mm;top:72mm;height:56mm;width:auto;display:block}   /* 표지 사진: 이름과 아래 글 사이 왼쪽 */
+.w-cph.gray{filter:grayscale(1)}
+.w-cph.soft{filter:grayscale(1) blur(1.8px);clip-path:inset(0)}
+.w-cph.csoft{filter:blur(1.8px);clip-path:inset(0)}   /* 컬러 그대로 초점만 살짝 나감 */
+.w-head.rf-b .ln{font-size:68pt;letter-spacing:-.035em}
 /* 2026-12 포트폴리오: 표지 콘티 · Profile · 묶음 목차 · Archive · 작업 페이지 My Part 단계 + Insight */
 .w-conti{position:absolute;inset:0;pointer-events:none}
 .cc{position:absolute;margin:0;background:#fff;padding:1.6mm 1.6mm 0;box-shadow:0 .6mm 2.4mm rgba(0,0,0,.16),0 0 0 .2pt rgba(0,0,0,.08)}
@@ -1738,10 +1746,42 @@ function portfolioDoc() {
   const yy = y => String(y).slice(-2);
   const roleShort = footRole();
 
+  /* 표지 이름 랙포커스 (S.pdfCoverFocus): 글자마다 흐림 정도를 줘서 초점이 옮겨 가는 느낌
+       a = 줄마다 초점이 멀어짐(PARK 선명 → WOO 흐림)
+       b = 한 줄로 길게, 왼쪽에서 오른쪽으로 점점 흐려짐
+       c = 가운데 줄 JEONG에만 초점, 위아래가 흐림
+       m = 사이트 첫 화면 랙포커스의 중간 모습, u = 이름 전체가 고르게 흐림 */
+  function coverName() {
+    const rf = S.pdfCoverFocus || "";
+    const lines = S.nameEn.split(" ");
+    const L = (t, blur, cls = "ln") => `<div class="${cls}">${[...t].map((ch, i) => `<i style="filter:blur(${blur(i, t.length).toFixed(2)}px)">${esc(ch)}</i>`).join("")}</div>`;
+    if (rf === "m") {
+      /* 사이트 첫 화면 rackFocus()를 중간에 멈춘 모습: 같은 깊이 순서·같은 공식, 시간 t(ms, 기본 750 = 1.5초의 절반)
+         사이트 이름(약 190px)과 표지 이름(36pt = 48px) 크기 비율 k로 흐림·움직임을 줄임 */
+      const t = +(S.pdfCoverFocusT || 750), k = 48 / 190;
+      const ss = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+      let j = 0;
+      return `<div class="w-head rf rf-m">${lines.map(l => `<div class="ln">${[...l].map(ch => {
+        const d = [.55, .2, .9, .35, .75, .1, .6, .95, .3, .8, .45, .15][j++ % 12];
+        const e = (1 - ss((t - d * 500) / 1000)) * .9;
+        return e > .002 ? `<i style="filter:blur(${(e * (4 + d * 18) * k).toFixed(2)}px);transform:translateY(${(e * (d - .5) * 36 * k).toFixed(2)}px) scale(${(1 + e * d * .06).toFixed(3)});opacity:${(1 - e * (.25 + d * .35)).toFixed(3)}">${esc(ch)}</i>` : `<i>${esc(ch)}</i>`;
+      }).join("")}</div>`).join("")}`;
+    }
+    if (rf === "u") return `<div class="w-head rf rf-u">${lines.map(l => L(l, () => +(S.pdfCoverNameBlur || 3.2))).join("")}`;
+    if (rf === "a") return `<div class="w-head rf rf-a">${lines.map((l, k) => L(l, i => [0, 1.6, 4.2][k] + i * [0, .25, .5][k])).join("")}`;
+    if (rf === "c") return `<div class="w-head rf rf-c">${lines.map((l, k) => L(l, i => [3.2, 0, 3.2][k] + (k === 0 ? (l.length - i) * .3 : k === 2 ? i * .3 : 0))).join("")}`;
+    if (rf === "b") {
+      const all = S.nameEn, n = all.replace(/ /g, "").length; let j = 0;
+      return `<div class="w-head rf rf-b"><div class="ln">${[...all].map(ch => ch === " " ? `<i class="sp"> </i>` : `<i style="filter:blur(${(Math.pow(j++ / (n - 1), 1.6) * 7).toFixed(2)}px)">${esc(ch)}</i>`).join("")}</div>`;
+    }
+    return `<div class="w-head">${lines.map(l => `<div class="ln">${esc(l)}</div>`).join("")}`;
+  }
+
   /* 표지: 이름 두 줄 + 역할, 오른쪽에 coverImages (화면 높이에 맞춰 나란히, 자르지 않음) */
   const cover = `<article class="sheet wide">
-    <div class="w-head">${S.nameEn.split(" ").map(l => `<div class="ln">${esc(l)}</div>`).join("")}
+    ${coverName()}
       <div class="sub">${esc(S.roleLong || S.role)}</div></div>
+    ${S.pdfCoverPhoto ? `<img class="w-cph${(S.pdfCoverPhotoStyle || "").split(",").filter(Boolean).map(c => " " + c).join("")}" alt="" src="${esc(S.pdfCoverPhoto)}">` : ""}
     <div class="w-cov">${(S.coverImages || []).map(src => `<img alt="" src="${esc(src)}">`).join("")}</div>
     <div class="w-base">${S.pdfCoverTagline ? `<p>${esc(S.pdfCoverTagline)}</p>` : (S.skills || []).length ? `<p>${esc(join(S.skills))}</p>` : ""}<div class="yr">${S.pdfCoverLine ? esc(S.pdfCoverLine) : from === now ? yy(now) : yy(from) + yy(now)}</div></div>
   </article>`;
