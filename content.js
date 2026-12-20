@@ -634,7 +634,7 @@ TA | 정재영
         summary: "외딴 섬의 엘리트 기숙학교가 미지의 상위 존재를 인간에게 이식하는 숙주 육성 시설이었다는 이야기. 노란 교복의 학원물로 시작해 그로테스크한 서스펜스로 뒤집히는 AI 드라마 트레일러를 시나리오부터 영상 생성, 편집까지 직접 만들었다.",
         // 포트폴리오 PDF 프로세스 장(작품마다 한 장): 단계 이름, 왼쪽 메모, [이미지, 단계, 제목, 설명]
         pdfProcess: {
-          maxh: 52, images: ["images/process/ra-board-plot.jpg", "images/process/ra-board-seojun.jpg", "images/process/ra-board-conti.jpg", "images/process/ra-board-storyboard.jpg"],
+          maxh: 52, images: ["images/process/ra-board-plot.jpg", "images/process/ra-board-seojun.jpg", "images/process/ra-board-space.jpg", "images/process/ra-board-conti.jpg", "images/process/ra-board-storyboard.jpg"],
           items: [
             ["Story", "세계관 설정 및 시나리오 구성", "짧은 트레일러 안에서 평화로운 학원물이 그로테스크한 서스펜스로 뒤집히는 순간까지 보여 줘야 했습니다. 노란 자켓과 빨간 넥타이의 교복, 철저한 규율 아래의 일상을 먼저 쌓고, 가혹한 극한 훈련과 블랙 아카데미 이송을 분위기가 반전되는 지점으로 잡아 시나리오와 콘티를 구성했습니다."],
             ["Generation", "메인 모델 생성 및 컷 선별", "저렴한 모델에서 다듬은 프롬프트가 정작 메인 모델에서는 전혀 다르게 나오는 경우가 많았습니다. 그래서 GPT Image 2로 만든 캐릭터와 공간 이미지를 바탕으로 처음부터 Kling 3.0과 Seedance 2.0으로 영상을 생성했습니다. 배경과 캐릭터의 일관성만 맞는다면 30초 분량에서도 쓸 만한 5~10초의 컷을 골라 쓰고, 앞뒤로 이어질 컷이 필요할 때만 따로 생성했습니다."],
