@@ -682,8 +682,13 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .arch .row .yr,.arch .row .ti,.arch .row .fm,.arch .row .rl,.arch .row .go{grid-column:auto;grid-row:auto;text-align:left}
 .arch .row .go{white-space:nowrap;text-align:right !important}
 #profile .about{grid-template-columns:1fr 1fr;gap:30px 40px;align-items:start}
-/* profile 오른쪽 칸 윗선을 왼쪽 이름(PARK) 윗선에 맞춤 */
-@media (min-width:861px){#profile .about{margin-top:58px}}
+/* profile 오른쪽 칸 윗선(Education)을 왼쪽 메뉴(work) 윗선에 맞춤, 스크롤 없이 한 화면 */
+@media (min-width:861px){
+  #profile .about{margin-top:-4px}   /* Education 글자 윗선 = work 글자 윗선 (줄 간격 차이만큼 올림) */
+  #profile .pf-col{gap:24px}
+  #profile .pf-row{padding-block:8px}
+  .shell[data-page="about"] .pane .cr{padding-top:24px}
+}
 .pf-col{display:flex;flex-direction:column;gap:30px;min-width:0}
 .pf-blk h3{margin:0;padding-bottom:9px;border-bottom:1px solid var(--line);font-size:13px;font-weight:400;color:var(--muted)}
 .pf-row{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding-block:9px;border-bottom:1px solid var(--line);align-items:baseline}
