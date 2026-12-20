@@ -228,6 +228,7 @@ Assistant Directors | Park Jeongwoo, Ahn Jeongbin, Lee Yewon
 Camera Operators | Jeong Yejoon, Ahn Jeongbin, Park Jeongwoo, Lee Yewon, An Dan, Ko Byeonghak, Bang Sanghyun, Choi Jihwan`, desc: "데이먼스 이어의 단독 콘서트 ‘죽은 연인에게로’를 담은 라이브 필름. 공연의 주요 순간을 압축한 하이라이트와 곡별 라이브 영상, 공연 전체를 감상할 수 있는 풀 아카이빙 영상으로 구성된다. 각 곡의 정서에 맞춰 캠코더의 거친 질감과 빛이 번지는 필터 효과 등을 활용해, 무대에서 느껴지는 기억과 그리움, 고독을 화면에도 담아내고자 했다. 본공연의 현장감을 유지하면서도 아티스트의 표정과 연주를 가까이 담기 위해 리허설 촬영을 함께 고려했다. 공연 전체의 흐름과 개별 곡의 감정이 각 영상의 목적에 맞게 살아나도록 작업 중에 있다.", result: "", stills: [],
       // picker: true = 상세 화면 위쪽에 편 목록을 놓고, 누른 편이 메인 영상으로 나옴
       // 공개되면 각 편의 yt에 영상 ID를 넣기 (비어 있으면 '공개 예정'으로 보임)
+      careerComposition: "하이라이트 필름, 라이브 필름 4편, 풀 라이브 아카이빙",   // 경력기술서 ‘구성’ 줄에만 쓰임
       picker: true,
       episodes: [
         { title: "하이라이트 필름", feature: true, yt: "i1u8Vcy-J6E", desc: "",

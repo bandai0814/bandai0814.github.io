@@ -1529,7 +1529,7 @@ function careerEntry(p) {
   </div>`;
   }
   const tasks = p.tasks && p.tasks.length ? `${p.focus ? `<b class="c-focus">${esc(p.focus)}</b>` : ""}<ul>${p.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : todo("[content.js의 tasks에 담당 업무를 적으면 여기에 들어갑니다]");
-  const eps = p.episodes ? `<dt>구성</dt><dd>${esc(p.episodes.map(e => e.title).join(", "))}</dd>` : "";
+  const eps = p.careerComposition ? `<dt>구성</dt><dd>${esc(p.careerComposition)}</dd>` : p.episodes ? `<dt>구성</dt><dd>${esc(p.episodes.map(e => e.title).join(", "))}</dd>` : "";
   return `<div class="c-entry">
     <div class="c-head"><b>${esc(p.title.replace(/^\[[^\]]+\]\s*/, ""))}</b><span>${esc(p.period || p.year)}</span></div>
     <div class="c-meta">${esc(join([p.client, p.format]))}${p.role ? `&nbsp;&nbsp;|&nbsp;&nbsp;${esc(p.role)}` : ""}</div>
