@@ -132,7 +132,7 @@ window.SITE = {
       { label: "Documentary", works: ["[LG전자]  BOLD MOVE"] }
     ] },
     { name: "Original", sub: "개인적인 재미와 흥미에서 시작된 작업", sections: [
-      { label: "AI Drama", works: ["레드아카데미"] },
+      { label: "AI Drama", works: ["레드 아카데미"] },
       { label: "Visual Film · Documentary", works: ["YeahFilms Originals"] }
     ] }
   ],
@@ -624,7 +624,12 @@ TA | 정재영
         { title: "커뮤니티 하이라이트", href: "https://www.instagram.com/reel/DgEXX54M130/", platform: "Instagram", vertical: true, thumb: "images/boldmove-community.jpg", desc: "", stills: [] }
       ]
     },
-    { year: "2026", title: "레드아카데미", client: "팀프로젝트", format: "AI Drama Trailer", role: "감독", yt: "4peMRX9iVMI",
+    { year: "2026", title: "레드 아카데미", client: "팀프로젝트", format: "AI Drama Trailer", role: "Director", yt: "4peMRX9iVMI",
+      // 사이트 Archive 상세 창 (About = PDF About과 같은 글, Insight는 넣지 않음)
+      metaLabel: "Project", metaValue: "Team Project (5인)", period: "2026.03 – 2026.06",
+      stills: ["images/redacademy-5.jpg", "images/redacademy-1.jpg", "images/redacademy-2.jpg", "images/redacademy-3.jpg", "images/redacademy-6.jpg", "images/redacademy-4.jpg"],
+      summary: "태평양의 외딴 섬에 자리한 엘리트 기숙학교가 사실은 미지의 존재를 인간에게 이식하는 육성 시설이었다는 이야기를 담은 AI 드라마의 트레일러입니다. 전체 시나리오 중 핵심 장면을 골라 3분 분량으로 영상화했으며, 팀 프로젝트로 진행해 세계관과 시나리오, 콘티, 캐릭터 디자인과 대사부터 AI 영상 생성과 편집까지 맡았습니다.\n세상을 살다 보면 불의를 보고도 못 본 척 넘기는 순간이 있습니다. 대개는 자신이 피해를 입지 않기 위해서입니다. 가난에서 벗어나기 위해 엘리트 교육기관 레드 아카데미에 몰래 입학한 한서준은, 그곳이 상위 계층의 지배 구조를 유지하기 위한 세뇌 시설임을 알게 됩니다. 살아남으려면 외면해야만 하는 상황에서 그는 진실을 폭로할지, 침묵하고 성공의 길을 걸을지 갈등합니다. 불평등한 사회와 개인의 도덕적 딜레마를 통해, 이런 순간이 온다면 우리는 어떤 선택을 할 것인지 묻고자 했습니다.",
+      desc: "태평양의 외딴 섬에 자리한 엘리트 기숙학교가 사실은 미지의 존재를 인간에게 이식하는 육성 시설이었다는 이야기를 담은 AI 드라마의 트레일러입니다. 전체 시나리오 중 핵심 장면을 골라 3분 분량으로 영상화했으며, 팀 프로젝트로 진행해 세계관과 시나리오, 콘티, 캐릭터 디자인과 대사부터 AI 영상 생성과 편집까지 맡았습니다.\n세상을 살다 보면 불의를 보고도 못 본 척 넘기는 순간이 있습니다. 대개는 자신이 피해를 입지 않기 위해서입니다. 가난에서 벗어나기 위해 엘리트 교육기관 레드 아카데미에 몰래 입학한 한서준은, 그곳이 상위 계층의 지배 구조를 유지하기 위한 세뇌 시설임을 알게 됩니다. 살아남으려면 외면해야만 하는 상황에서 그는 진실을 폭로할지, 침묵하고 성공의 길을 걸을지 갈등합니다. 불평등한 사회와 개인의 도덕적 딜레마를 통해, 이런 순간이 온다면 우리는 어떤 선택을 할 것인지 묻고자 했습니다.",
       // 포트폴리오 PDF에서만 쓰는 내용 (사이트 Archive 칸에는 영향 없음)
       pdf: {
         title: "레드 아카데미", format: "AI Drama Trailer", role: "Team Lead · Director",
