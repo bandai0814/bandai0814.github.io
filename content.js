@@ -114,7 +114,7 @@ window.SITE = {
   // 표지 왼쪽 이름과 아래 글 사이 사진 (비우면 없음)
   pdfCoverPhoto: "images/profile-me-1.jpg",
   // 사진 모양: "csoft" = 컬러 그대로 초점만 살짝 나감, "soft" = 흑백+흐림, "gray" = 흑백, 비우면 원본
-  pdfCoverPhotoStyle: "csoft",
+  pdfCoverPhotoStyle: "",   // 2026-12-20 정우: 흐림 없이 원본
   // 표지 큰 글자 위 한 줄 (비우면 skills)・2쪽 아래 가운데 줄・마지막 장 역할 표기
   pdfCoverTagline: "좋은 작품은 누군가의 지나친 고민에서 시작됩니다.",
   pdfIntroFoot: "Production・Communication・Planning",

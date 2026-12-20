@@ -267,6 +267,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .r-head{display:flex;align-items:flex-end;gap:7mm}
 .r-mark{display:block;height:22mm;width:auto;flex:none;color:var(--ink)}
 .r-mnote{margin:0;white-space:pre-line;font-size:8pt;line-height:1.6;color:var(--ink-2)}
+.r-mhead{display:block;margin:0 0 .6mm;font-size:8pt;line-height:1.6;color:var(--ink);font-weight:400}   /* Plan・Journey・Work: 소개글과 같은 크기, 색만 검정 */
 .r-top{display:grid;grid-template-columns:42mm minmax(0,1fr) auto;gap:6mm;align-items:end;margin-top:7mm;padding-bottom:4mm;border-bottom:1pt solid var(--ink)}
 .r-name{font-size:12pt;font-weight:700}
 .r-sub{font-size:8.5pt;color:var(--ink-2)}
@@ -645,8 +646,9 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .me-l{display:none;margin:clamp(24px,calc(100svh * .14 - 46px),80px) 0 0}
 .shell[data-page="about"] .headline,.shell[data-page="about"] .intro-l{display:none}
 .shell[data-page="about"] .me-l{display:block}
-.me-l img{display:block;width:clamp(130px,calc((100svh - 500px) * .88),200px);height:auto}
-.me-l figcaption{margin-top:18px;max-width:30em;font-size:13.5px;line-height:1.7;color:var(--fg)}
+.me-l img{display:block;width:clamp(115px,calc((100svh - 500px) * .78),176px);height:auto}
+.me-l figcaption{margin-top:18px;max-width:30em;font-size:13.5px;line-height:1.8;color:#D4D4D4}   /* 첫 화면 소개글(intro-l)과 같은 크기·색 */
+.me-l figcaption b{color:var(--fg)}
 .me-l figcaption b{display:block;margin-bottom:4px;font-size:15px;font-weight:600}
 .me-l figcaption span{display:block}
 .me-l figcaption:empty{display:none}
@@ -793,7 +795,7 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
   .lside{position:static;height:auto;padding:24px 20px 0}
   .headline{margin-top:40px}
   .me-l{margin-top:40px}
-  .me-l img{width:170px}
+  .me-l img{width:150px}
   .contact-l{margin-top:24px}
   .pane{padding:56px 20px 0;min-height:0}
   .arch{margin-top:72px}
@@ -1507,7 +1509,7 @@ const noSF = f => String(f || "").replace(/\s*[·・]\s*Short-form/g, "");
 const pjwMark = () => `<svg class="r-mark" viewBox="26 19.5 50 61" aria-label="PJW"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2.2"><path d="M47 45.5 H55.5 A10.75 10.75 0 0 0 55.5 24 H47 V65 C47 72.5 43 76 38 76 C33 76 30 72 30 65"/><path d="M47 54 L58.5 75.5 L71 57"/></g></svg>`;
 function resumeDoc() {
   return `<article class="sheet">
-    <div class="r-head">${pjwMark()}${S.symbolNote ? `<p class="r-mnote">${esc(S.symbolNote)}</p>` : ""}</div>
+    <div class="r-head">${pjwMark()}${S.symbolNote ? `<div>${S.headline ? `<p class="r-mhead">${esc(S.headline)}</p>` : ""}<p class="r-mnote">${esc(S.symbolNote)}</p></div>` : ""}</div>
     <div class="r-top">
       <div><div class="r-name">${esc(S.name)}</div><div class="r-sub">${esc(S.role)}</div></div>
       <div></div>
