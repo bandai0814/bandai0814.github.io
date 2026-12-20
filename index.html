@@ -263,7 +263,10 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .todo{color:#A0A0A0}
 
 /* 이력서 */
-.r-word{font-size:34pt;font-weight:700;letter-spacing:-.05em;line-height:.9;text-transform:uppercase}
+/* 맨 위: PJW 돛단배 심볼 + 아래 짧은 설명 (content.js symbolNote) */
+.r-head{display:block}
+.r-mark{display:block;height:22mm;width:auto;flex:none;color:var(--ink)}
+.r-mnote{margin:4mm 0 0;white-space:pre-line;font-size:8pt;line-height:1.6;color:var(--ink-2)}
 .r-top{display:grid;grid-template-columns:42mm minmax(0,1fr) auto;gap:6mm;align-items:end;margin-top:7mm;padding-bottom:4mm;border-bottom:1pt solid var(--ink)}
 .r-name{font-size:12pt;font-weight:700}
 .r-sub{font-size:8.5pt;color:var(--ink-2)}
@@ -1489,9 +1492,10 @@ const certRows = keep => S.certificates.filter(keep)
   .map(([c]) => rRow(String(c.date).slice(0, 4), `<b>${esc(c.name)}</b>${c.detail ? "・" + esc(c.detail) : ""}`)).join("");
 /* 이력서 장르 칸: "Commercial · Short-form"처럼 겹친 장르에서는 Short-form을 뺌 (정우 요청) */
 const noSF = f => String(f || "").replace(/\s*[·・]\s*Short-form/g, "");
+const pjwMark = () => `<svg class="r-mark" viewBox="26 19.5 50 61" aria-label="PJW"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2.2"><path d="M47 45.5 H55.5 A10.75 10.75 0 0 0 55.5 24 H47 V65 C47 72.5 43 76 38 76 C33 76 30 72 30 65"/><path d="M47 54 L58.5 75.5 L71 57"/></g></svg>`;
 function resumeDoc() {
   return `<article class="sheet">
-    <div class="r-word">${esc(S.nameEn).replace(" ", "<br>")}</div>
+    <div class="r-head">${pjwMark()}${S.symbolNote ? `<p class="r-mnote">${esc(S.symbolNote)}</p>` : ""}</div>
     <div class="r-top">
       <div><div class="r-name">${esc(S.name)}</div><div class="r-sub">${esc(S.role)}</div></div>
       <div></div>
