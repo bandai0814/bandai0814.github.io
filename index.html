@@ -861,11 +861,11 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 
 <div id="docView" hidden>
   <div class="doc-bar wrap">
-    <a class="back" href="#work" id="docBack">← Back</a>
+    <a class="back" href="#work" id="docBack">← back</a>
     <nav class="doc-tabs" aria-label="문서 선택">
-      <a href="#resume" data-doc="resume">Resume</a>
-      <a href="#career" data-doc="career">Career</a>
-      <a href="#portfolio" data-doc="portfolio">Portfolio</a>
+      <a href="#resume" data-doc="resume">resume</a>
+      <a href="#career" data-doc="career">career</a>
+      <a href="#portfolio" data-doc="portfolio">portfolio</a>
     </nav>
     <div id="docAction"></div>
   </div>
@@ -917,9 +917,9 @@ let framed = false;
 try { framed = window.self !== window.top; } catch (e) { framed = true; }
 
 const DOCS = [
-  { id: "resume", ko: "이력서", en: "Resume", desc: (S.downloads || {}).resume || "", page: "@page{size:A4;margin:16mm 17mm}" },
-  { id: "career", ko: "경력기술서", en: "Career Description", desc: (S.downloads || {}).career || "", page: "@page{size:A4;margin:16mm 17mm}" },
-  { id: "portfolio", ko: "포트폴리오", en: "Portfolio", desc: (S.downloads || {}).portfolio || "", page: "@page{size:320mm 180mm;margin:0}" }
+  { id: "resume", ko: "이력서", en: "resume", desc: (S.downloads || {}).resume || "", page: "@page{size:A4;margin:16mm 17mm}" },
+  { id: "career", ko: "경력기술서", en: "career description", desc: (S.downloads || {}).career || "", page: "@page{size:A4;margin:16mm 17mm}" },
+  { id: "portfolio", ko: "포트폴리오", en: "portfolio", desc: (S.downloads || {}).portfolio || "", page: "@page{size:320mm 180mm;margin:0}" }
 ];
 
 const pad3 = n => String(n).padStart(3, "0");
@@ -1373,7 +1373,7 @@ const vGauges = share => `<div class="v-gs">${["Pre", "Production", "Post"].map(
 function renderVInfo(sl) {
   const w = V.w, ep = sl && sl.ep, b = vBase(ep);
   const target = ep || w, link = linkOf(target);
-  const watch = target.yt ? `<button class="watch" type="button" id="vWatch">Play film</button>` : (link ? `<a class="watch" href="${esc(link)}" target="_blank" rel="noopener">${esc(target.platform || "Watch")} ↗</a>` : (V.eps ? `<span class="watch" style="color:var(--muted);cursor:default">${esc(w.note || "공개 예정")}</span>` : ""));
+  const watch = target.yt ? `<button class="watch" type="button" id="vWatch">play film</button>` : (link ? `<a class="watch" href="${esc(link)}" target="_blank" rel="noopener">${esc(target.platform || "Watch")} ↗</a>` : (V.eps ? `<span class="watch" style="color:var(--muted);cursor:default">${esc(w.note || "공개 예정")}</span>` : ""));
   const rows = [[b.metaLabel || "Client", b.metaValue || b.client], ["Role", b.role], ["Format", ep && ep.format ? ep.format : b.format], ["Period", b.period || b.year]].filter(r => r[1]);
   const parts = (b.parts || []).filter(([, t]) => t);
   const vpw = pdfWorkOf(w.title, (ep && ep.format) || b.format);
