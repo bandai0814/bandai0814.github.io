@@ -107,6 +107,10 @@ window.SITE = {
   //   focus: My Part 한 줄・share: [Pre, Production, Post] 내 비중(%)・about: About 본문(줄바꿈 \n = 문단)
   // 포트폴리오 PDF 표지 왼쪽 아래 큰 글자 (비우면 연도 표시)
   pdfCoverLine: "Think Hot, Act Cool.",
+  // 표지 이름 랙포커스: "m" = 사이트 첫 화면 랙포커스의 중간 모습 (비우면 선명한 이름)
+  pdfCoverFocus: "m",
+  // 표지 왼쪽 이름과 아래 글 사이 사진 (비우면 없음)
+  pdfCoverPhoto: "images/profile-me-1.jpg",
   // 표지 큰 글자 위 한 줄 (비우면 skills)・2쪽 아래 가운데 줄・마지막 장 역할 표기
   pdfCoverTagline: "좋은 작품은 누군가의 지나친 고민에서 시작됩니다.",
   pdfIntroFoot: "Production・Communication・Planning",

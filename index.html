@@ -364,6 +364,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 /* 표지 이름 랙포커스 (S.pdfCoverFocus) */
 .w-head.rf .ln i{display:inline-block;font-style:normal}
 .w-head.rf .ln i.sp{width:.28em}
+.w-cph{position:absolute;left:12mm;top:72mm;height:56mm;width:auto;display:block}   /* 표지 사진: 이름과 아래 글 사이 왼쪽 */
 .w-head.rf-b .ln{font-size:68pt;letter-spacing:-.035em}
 /* 2026-12 포트폴리오: 표지 콘티 · Profile · 묶음 목차 · Archive · 작업 페이지 My Part 단계 + Insight */
 .w-conti{position:absolute;inset:0;pointer-events:none}
@@ -1750,6 +1751,18 @@ function portfolioDoc() {
     const rf = (new URLSearchParams(location.search).get("rf")) || S.pdfCoverFocus || "";
     const lines = S.nameEn.split(" ");
     const L = (t, blur, cls = "ln") => `<div class="${cls}">${[...t].map((ch, i) => `<i style="filter:blur(${blur(i, t.length).toFixed(2)}px)">${esc(ch)}</i>`).join("")}</div>`;
+    if (rf === "m") {
+      /* 사이트 첫 화면 rackFocus()를 중간에 멈춘 모습: 같은 깊이 순서·같은 공식, 시간 t(ms, 기본 750 = 1.5초의 절반)
+         사이트 이름(약 190px)과 표지 이름(36pt = 48px) 크기 비율 k로 흐림·움직임을 줄임 */
+      const t = +(new URLSearchParams(location.search).get("t") || S.pdfCoverFocusT || 750), k = 48 / 190;
+      const ss = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+      let j = 0;
+      return `<div class="w-head rf rf-m">${lines.map(l => `<div class="ln">${[...l].map(ch => {
+        const d = [.55, .2, .9, .35, .75, .1, .6, .95, .3, .8, .45, .15][j++ % 12];
+        const e = (1 - ss((t - d * 500) / 1000)) * .9;
+        return e > .002 ? `<i style="filter:blur(${(e * (4 + d * 18) * k).toFixed(2)}px);transform:translateY(${(e * (d - .5) * 36 * k).toFixed(2)}px) scale(${(1 + e * d * .06).toFixed(3)});opacity:${(1 - e * (.25 + d * .35)).toFixed(3)}">${esc(ch)}</i>` : `<i>${esc(ch)}</i>`;
+      }).join("")}</div>`).join("")}`;
+    }
     if (rf === "a") return `<div class="w-head rf rf-a">${lines.map((l, k) => L(l, i => [0, 1.6, 4.2][k] + i * [0, .25, .5][k])).join("")}`;
     if (rf === "c") return `<div class="w-head rf rf-c">${lines.map((l, k) => L(l, i => [3.2, 0, 3.2][k] + (k === 0 ? (l.length - i) * .3 : k === 2 ? i * .3 : 0))).join("")}`;
     if (rf === "b") {
@@ -1763,6 +1776,7 @@ function portfolioDoc() {
   const cover = `<article class="sheet wide">
     ${coverName()}
       <div class="sub">${esc(S.roleLong || S.role)}</div></div>
+    ${S.pdfCoverPhoto ? `<img class="w-cph" alt="" src="${esc(S.pdfCoverPhoto)}">` : ""}
     <div class="w-cov">${(S.coverImages || []).map(src => `<img alt="" src="${esc(src)}">`).join("")}</div>
     <div class="w-base">${S.pdfCoverTagline ? `<p>${esc(S.pdfCoverTagline)}</p>` : (S.skills || []).length ? `<p>${esc(join(S.skills))}</p>` : ""}<div class="yr">${S.pdfCoverLine ? esc(S.pdfCoverLine) : from === now ? yy(now) : yy(from) + yy(now)}</div></div>
   </article>`;
