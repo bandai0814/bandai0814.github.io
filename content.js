@@ -70,7 +70,7 @@ window.SITE = {
         parts = My Part [단계, 내용], summary = About 한두 줄, insight = Insight ── */
   roleSite: "Producer・Assistant Director",
   // 소개글(심볼 설명) 위에 굵게 들어가는 한 줄
-  headline: "Think Hot, Act Cool.",
+  headline: "Plan・Journey・Work",   // P・J・W 이니셜
   introSite: [
     // PJW 돛단배 심볼 설명 (이력서 symbolNote와 같은 글, 사이트 폭에 맞춰 줄바꿈)
     "이름의 머리글자 P, J, W를 조합한 돛단배입니다.\n제게 목적지는 콘텐츠가 전해야 할 이야기이며,\n바람과 물길은 예산과 일정, 사람과 현장입니다.\n선장으로, 때로는 선원으로\n배가 그 이야기에 닿을 수 있도록 함께 노를 젓겠습니다."
