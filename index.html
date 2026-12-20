@@ -1366,7 +1366,7 @@ function playSlide() {
 }
 /* 포트폴리오 PDF용 작업 글(pdfWorks) 찾기: 제목 앞부분 일치, 유형별은 '제목 / 유형' */
 function pdfWorkOf(title, fmt) {
-  return Object.entries(S.pdfWorks || {}).map(([k, v]) => { const [t, g] = k.split(" / "); return (String(title).startsWith(t) && (!g || g === fmt)) ? [g ? 2 : 1, v] : null; }).filter(Boolean).sort((a, b) => b[0] - a[0]).map(x => x[1])[0] || null;
+  return Object.entries(S.pdfWorks || {}).map(([k, v]) => { const [t, g] = k.split(" / "); const sp = x => String(x).replace(/\s+/g, ""); return (sp(title).startsWith(sp(t)) && (!g || g === fmt)) ? [g ? 2 : 1, v] : null; }).filter(Boolean).sort((a, b) => b[0] - a[0]).map(x => x[1])[0] || null;
 }
 /* 사이트 My Part: PDF처럼 한 줄 + Pre / Production / Post 게이지 */
 const vGauges = share => `<div class="v-gs">${["Pre", "Production", "Post"].map((l, i) => `<div class="v-g"><span class="l">${l}</span><span class="bar"><i style="width:${Math.max(0, Math.min(100, Number(share[i]) || 0))}%"></i></span></div>`).join("")}</div>`;
