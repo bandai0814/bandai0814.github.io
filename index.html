@@ -1081,7 +1081,7 @@ function renderSite() {
     const cells = `<span class="yr">${yrH(a)}</span><span class="ti">${esc(a.archiveTitle || a.title)}</span><span class="fm">${esc(a.format)}</span><span class="rl">${esc(a.role)}</span>`;
     /* 소개 · 담당 업무 · 여러 편이 있는 항목은 Selected Work처럼 미리보기 + 상세 화면 */
     if (hasDetail(a)) return `<a class="row" href="${esc(href || "#archive")}" target="_blank" rel="noopener" data-ref="${ref}" data-img="${esc(imageOf(a))}">${cells}<span class="go">View</span></a>`;
-    return `<div class="row">${cells}${href ? `<a class="go u" href="${esc(href)}" target="_blank" rel="noopener">Watch ↗</a>` : `<span class="go"></span>`}</div>`;
+    return `<div class="row">${cells}${href ? `<a class="go u" href="${esc(href)}" target="_blank" rel="noopener">watch ↗</a>` : `<span class="go"></span>`}</div>`;
   }).join("");
 
   /* profile 화면: 포트폴리오 PDF Profile 쪽처럼 항목별로
@@ -1092,7 +1092,7 @@ function renderSite() {
   const PROFILE_GRID = [["Education", "Awards"], ["Certificates"], ["Training"], ["Language"]];
   $("aboutGrid").innerHTML = PROFILE_GRID.map(cell => `<div class="pf-col">${cell.map(pBlk).join("")}</div>`).join("");
 
-  const label = framed ? "Preview" : "Download";
+  const label = framed ? "preview" : "download";
   $("docList").innerHTML = DOCS.map(d => `
     <div class="doc">
       <div class="ko">${d.en}<span class="en">${d.ko}</span></div>
@@ -1350,7 +1350,7 @@ function showSlide(i) {
   const canPlay = sl.kind === "video" && live;
   $("vStage").innerHTML = `${sl.src ? `<img alt="" src="${esc(sl.src)}">` : ""}
     ${!sl.src && !live ? `<span class="soon">${esc(V.w.note || "공개 예정")}</span>` : ""}
-    ${canPlay ? `<button class="play" type="button" id="vPlay">${target.yt && !framed ? "Play ▶" : esc(target.platform || "Watch") + " ↗"}</button>` : ""}
+    ${canPlay ? `<button class="play" type="button" id="vPlay">${target.yt && !framed ? "play ▶" : esc(target.platform || "watch") + " ↗"}</button>` : ""}
     ${sl.cap && sl.kind === "still" ? `<span class="scap">${esc(sl.cap)}</span>` : ""}
     ${n > 1 && V.eps ? `<span class="cnt">${V.at + 1} / ${n}</span>` : ""}
     ${n > 1 ? `<button class="nav p" type="button" aria-label="이전">‹</button><button class="nav n" type="button" aria-label="다음">›</button>` : ""}`;
@@ -1373,7 +1373,7 @@ const vGauges = share => `<div class="v-gs">${["Pre", "Production", "Post"].map(
 function renderVInfo(sl) {
   const w = V.w, ep = sl && sl.ep, b = vBase(ep);
   const target = ep || w, link = linkOf(target);
-  const watch = target.yt ? `<button class="watch" type="button" id="vWatch">play film</button>` : (link ? `<a class="watch" href="${esc(link)}" target="_blank" rel="noopener">${esc(target.platform || "Watch")} ↗</a>` : (V.eps ? `<span class="watch" style="color:var(--muted);cursor:default">${esc(w.note || "공개 예정")}</span>` : ""));
+  const watch = target.yt ? `<button class="watch" type="button" id="vWatch">play film</button>` : (link ? `<a class="watch" href="${esc(link)}" target="_blank" rel="noopener">${esc(target.platform || "watch")} ↗</a>` : (V.eps ? `<span class="watch" style="color:var(--muted);cursor:default">${esc(w.note || "공개 예정")}</span>` : ""));
   const rows = [[b.metaLabel || "Client", b.metaValue || b.client], ["Role", b.role], ["Format", ep && ep.format ? ep.format : b.format], ["Period", b.period || b.year]].filter(r => r[1]);
   const parts = (b.parts || []).filter(([, t]) => t);
   const vpw = pdfWorkOf(w.title, (ep && ep.format) || b.format);

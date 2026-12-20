@@ -629,7 +629,7 @@ TA | 정재영
       pdf: {
         title: "레드 아카데미", format: "AI Drama Trailer", role: "Team Lead · Director",
         metaLabel: "Project", metaValue: "Team Project (5인)", period: "2026.03 – 2026.06",
-        pdfImages: ["images/redacademy-5.jpg", "images/redacademy-1.jpg", "images/redacademy-2.jpg", "images/redacademy-3.jpg", "images/redacademy-4.jpg", "images/redacademy-6.jpg"], pdfRows: [3, 3],
+        pdfImages: ["images/redacademy-5.jpg", "images/redacademy-1.jpg", "images/redacademy-2.jpg", "images/redacademy-3.jpg", "images/redacademy-6.jpg", "images/redacademy-4.jpg"], pdfRows: [2, 4],
         parts: [["Pre-production", "세계관 설정집과 장르 전환형 플롯, 캐릭터 시트와 공간 무드보드 방향, 씬·컷 콘티"], ["Production", "AI 이미지·영상 생성 결과 검수, 컷 간 연결과 인물 일관성 점검"], ["Post-production", "대사·효과음 구성, 편집본 피드백"]],
         summary: "모두가 똑같은 보급품을 쓰는 평화로운 엘리트 기숙학교. 1등을 놓치지 않으려던 가짜 신분의 소년 한서준이 징계방에 갇히는 순간, 학교가 외계 존재의 인간 사육장이었다는 사실이 드러난다. 노란 교복의 학원물로 시작해 크리처 생존 서스펜스로 뒤집히는 AI 드라마 트레일러를 5인 팀의 이끔이로 만들었다.",
         // 포트폴리오 PDF 프로세스 장(작품마다 한 장): 단계 이름, 왼쪽 메모, [이미지, 단계, 제목, 설명]
