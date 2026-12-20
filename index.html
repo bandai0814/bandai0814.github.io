@@ -414,11 +414,12 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .w-pinfo.nonote{grid-template-columns:minmax(0,1fr)}
 .w-pnote{margin:0;font-size:8pt;line-height:1.75;word-break:keep-all;padding-left:3mm;border-left:1.2pt solid #0A0A0A}
 .w-pcaps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 6mm;padding-top:1.3mm}
-/* 2026-12-20 단계 줄: 점 중심 = 선 시작, 선 끝 = 화살표 끝(칸 오른쪽 끝). 점·선·화살표 세로 중심을 .85mm에 맞춤 (정우 요청) */
-.w-pc{position:relative;padding-top:3.4mm;background:linear-gradient(#0A0A0A,#0A0A0A) no-repeat .85mm .7mm / calc(100% - .85mm) .3mm}
-.w-pc:not(:last-child){background-size:calc(100% - 2.25mm) .3mm}
-.w-pc::before{content:"";position:absolute;left:0;top:0;width:1.7mm;height:1.7mm;border-radius:50%;background:#0A0A0A}
-.w-pc:not(:last-child)::after{content:"";position:absolute;right:0;top:.1mm;border-left:1.6mm solid #0A0A0A;border-top:.75mm solid transparent;border-bottom:.75mm solid transparent}
+/* 2026-12-20 단계 줄: 네 단계를 한 줄로 이어 그림. 단계마다 점, 끝에만 화살표 하나 (칸마다 화살표 → 다시 점이 끊겨 보인다고 해서, 정우 요청) */
+.w-pc{position:relative;padding-top:3.4mm}
+.w-pc::before{content:"";position:absolute;z-index:1;left:0;top:0;width:1.8mm;height:1.8mm;border-radius:50%;background:#0A0A0A}
+.w-pc:not(:last-child)::after{content:"";position:absolute;left:.9mm;right:-6mm;top:.775mm;height:.25mm;background:#0A0A0A}
+.w-pc:last-child{background:linear-gradient(#0A0A0A,#0A0A0A) no-repeat .9mm .775mm / calc(100% - 2.3mm) .25mm}
+.w-pc:last-child::after{content:"";position:absolute;right:0;top:.15mm;border-left:1.6mm solid #0A0A0A;border-top:.75mm solid transparent;border-bottom:.75mm solid transparent}
 .w-pc .n em{font-style:normal;margin-left:2mm;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
 .w-pc .n{display:block;font-size:6pt;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums;margin-bottom:1mm}
 .w-pc b{display:block;font-size:7.5pt;font-weight:600;line-height:1.4}
@@ -445,6 +446,9 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .w-g .l{font-size:6.5pt;color:var(--ink-2)}
 .w-g .bar{position:relative;height:4pt;background:#ECECEC}
 .w-g .bar i{position:absolute;left:0;top:0;bottom:0;background:#0A0A0A}
+/* 막대를 테두리 한 줄로 그림: 테두리 굵기는 화면·PDF 배율과 상관없이 같은 픽셀 수로 반올림돼서 세 막대 굵기가 늘 같음 (정우 요청 12-20) */
+.w-g .bar{height:0;background:none;border-style:solid;border-width:4pt 0 0;border-image:linear-gradient(to right,#0A0A0A var(--v),#ECECEC var(--v)) 1}
+.w-g .bar i{display:none}
 .w-g .v{font-size:7pt;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .w-about p+p{margin-top:.6em}
 .w-chh{display:flex;align-items:baseline;gap:2.5mm;margin:0 0 4mm;font-size:11pt;font-weight:600;letter-spacing:-.02em}
@@ -1657,7 +1661,7 @@ function wProject(p, no) {
   const pw = Object.entries(S.pdfWorks || {}).map(([k, v]) => { const [t, g] = k.split(" / "); return (p.title.startsWith(t) && (!g || g === p.pdfFormat)) ? [g ? 2 : 1, v] : null; }).filter(Boolean).sort((a, b) => b[0] - a[0]).map(x => x[1])[0] || {};
   const about = pw.about || p.summary || briefOf(p);
   const share = pw.share || [];
-  const gauge = (lab, v) => `<div class="w-g"><span class="l">${lab}</span><span class="bar"><i style="width:${Math.max(0, Math.min(100, Number(v) || 0))}%"></i></span></div>`;
+  const gauge = (lab, v) => { const pc = Math.max(0, Math.min(100, Number(v) || 0)); return `<div class="w-g"><span class="l">${lab}</span><span class="bar" style="--v:${pc}%"><i style="width:${pc}%"></i></span></div>`; };
   const part = `${pw.focus ? `<p class="focus">${esc(pw.focus)}</p>` : ""}<div class="w-gs">${["Pre", "Production", "Post"].map((l, i) => gauge(l, share[i])).join("")}</div>`;
   return `<article class="sheet wide"><div class="w-proj">
     ${wHead(p.pdfFormat || p.format, p.title, client)}
