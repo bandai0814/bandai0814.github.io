@@ -595,7 +595,7 @@ TA | 정재영
       year: "2026", title: "[LG전자]  BOLD MOVE 아카이빙 필름", client: "LG전자", format: "Documentary · Short-form", role: "AD · PD", href: "https://youtu.be/Aq3qv4ufMdI",
       // 포트폴리오 PDF 프로세스 장: images = 자료 3장, items = [영어 제목, 한글 소제목, 본문], insight = 강조 문장 \n 본문
       pdfProcess: {
-        images: ["images/process/boldmove-proc1.jpg", "images/process/boldmove-proc3.jpg", "images/process/boldmove-proc4.jpg"], maxh: 62,
+        images: ["images/process/boldmove-proc1.jpg", "images/process/boldmove-proc2.jpg", "images/process/boldmove-proc3.jpg", "images/process/boldmove-proc4.jpg"], maxh: 60,
         items: [
           ["PLANNING", "회차별 촬영 시트 작성", "커뮤니티가 4회차로 진행되어, 다큐에 필요한 소스를 그 안에서 모두 확보해야 했습니다. 회차마다 커뮤니티가 진행되는 모습은 스케치처럼 담고, 쉬는 시간이나 활동이 끝난 뒤에는 참여자와 멘토, 관계자 인터뷰를 진행할 수 있도록 촬영 시트를 짰습니다."],
           ["STORYLINE", "코어 멤버 선정 및 인터뷰 구성", "다큐의 중심이 될 인물은 첫 촬영 이후에 정해야 했습니다. 참여자들의 자기소개를 하나하나 기록하며 장애 당사자와 청년, 시니어를 각각 대표할 사람과 인터뷰에서 이야기를 잘 풀어낼 사람을 추렸고, 회의를 거쳐 코어 멤버를 정한 뒤 '잔물결' 컨셉에 맞춰 스토리라인과 내레이션, 인터뷰 질문을 구성했습니다."],
