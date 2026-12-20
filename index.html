@@ -626,9 +626,12 @@ nav.main{display:flex;gap:44px;font-size:14px;justify-content:flex-start;line-he
 nav.main a{color:var(--muted);transition:color .2s ease}
 nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 .logo{display:inline-block;align-self:flex-start;color:var(--fg);transition:opacity .2s ease}
-.word{margin:0;font-size:26px;font-weight:700;line-height:1.05;letter-spacing:-.02em;text-transform:uppercase}
+/* 로고: 위에 PJW 심볼, 아래 영문 이름 한 줄 */
+.logo .pjw{display:block;height:56px;width:auto}
+.word{margin:18px 0 0;font-size:15px;font-weight:700;line-height:1.2;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
+.logo .word .ln{display:inline}
 .lside .logo,.v-left .logo{margin-top:44px}
-.role-l{margin:14px 0 0;font-size:14.7px}
+.role-l{margin:4px 0 0;font-size:14.7px}
 .headline{margin:clamp(24px,calc(100svh * .14 - 46px),80px) 0 0;max-width:34em;font-size:15px;font-weight:600;line-height:1.6;color:var(--fg)}
 .headline:empty{display:none}
 .intro-l{margin-top:18px;max-width:34em;font-size:15px;line-height:1.8;color:#D4D4D4}
@@ -830,7 +833,7 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
       <a href="#about" data-page="about">profile</a>
       <a href="#resume" data-page="documents">download</a>
     </nav>
-    <a class="logo" href="#work" aria-label="처음 화면으로"><h1 class="word" id="word"></h1></a>
+    <a class="logo" href="#work" aria-label="처음 화면으로"><span id="markL"></span><h1 class="word" id="word"></h1></a>
     <p class="role-l" id="roleL"></p>
     <p class="headline" id="headline"></p>
     <div class="intro-l" id="introText"></div>
@@ -1001,6 +1004,7 @@ function rackFocus() {
   const w = $("word"), chs = [...document.querySelectorAll(".word .ch")];
   const depth = chs.map((_, i) => [.55, .2, .9, .35, .75, .1, .6, .95, .3, .8, .45, .15][i % 12]);
   const t0 = performance.now(), INTRO = 1500;
+  const k = (parseFloat(getComputedStyle(w).fontSize) || 26) / 26;   // 이름 글자 크기에 맞춰 흐림 정도 조절 (26px 기준)
   const ss = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
   let raf = 0;
   const draw = now => {
@@ -1012,8 +1016,8 @@ function rackFocus() {
       const d = depth[i];
       const intro = 1 - ss((it - d * 500) / (INTRO - 500));          // 깊이 순서대로 초점이 맞음
       const e = Math.max(p, intro * .9);
-      c.style.filter = e > .002 ? `blur(${(e * (4 + d * 18)).toFixed(2)}px)` : "";
-      c.style.transform = e > .002 ? `translateY(${(e * (d - .5) * 36).toFixed(1)}px) scale(${(1 + e * d * .06).toFixed(3)})` : "";
+      c.style.filter = e > .002 ? `blur(${(e * (4 + d * 18) * k).toFixed(2)}px)` : "";
+      c.style.transform = e > .002 ? `translateY(${(e * (d - .5) * 36 * k).toFixed(1)}px) scale(${(1 + e * d * .06).toFixed(3)})` : "";
       c.style.opacity = e > .002 ? (1 - e * (.25 + d * .35)).toFixed(3) : "";
     });
     if (it < INTRO + 50) raf = requestAnimationFrame(draw);
@@ -1047,7 +1051,9 @@ function readOrder() {
   for (let i = 0; i < Math.max(0, ...cols.map(c => c.length)); i++) cols.forEach(c => { if (c[i]) out.set(c[i][0], ++n); });
   return out;
 }
-const nameHtml = () => S.nameEn.split(" ").map(l => `<span class="ln" aria-hidden="true">${[...l].map(c => `<span class="ch">${esc(c)}</span>`).join("")}</span>`).join("");
+const nameHtml = () => S.nameEn.split(" ").map(l => `<span class="ln" aria-hidden="true">${[...l].map(c => `<span class="ch">${esc(c)}</span>`).join("")}</span>`).join(" ");
+/* PJW 돛단배 심볼 (파비콘·이력서와 같은 모양, 색은 글자색을 따름) */
+const markSvg = cls => `<svg class="${cls}" viewBox="26 19.5 50 61" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2.2"><path d="M47 45.5 H55.5 A10.75 10.75 0 0 0 55.5 24 H47 V65 C47 72.5 43 76 38 76 C33 76 30 72 30 65"/><path d="M47 54 L58.5 75.5 L71 57"/></g></svg>`;
 function contactHtml() {
   return [
     ["E.", S.email, S.email && "mailto:" + S.email],
@@ -1076,7 +1082,8 @@ function profileSecs(site) {
 function renderSite() {
   $("word").setAttribute("aria-label", S.nameEn);
   $("word").innerHTML = nameHtml();
-  $("vLogo").innerHTML = `<span class="word" aria-label="${esc(S.nameEn)}">${nameHtml()}</span>`;
+  $("markL").outerHTML = markSvg("pjw");
+  $("vLogo").innerHTML = `${markSvg("pjw")}<span class="word" aria-label="${esc(S.nameEn)}">${nameHtml()}</span>`;
   rackFocus();
   $("roleL").textContent = S.roleSite || S.role;
   $("introText").innerHTML = (S.introSite || [S.intro]).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("");
