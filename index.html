@@ -361,6 +361,10 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 
 /* 표지 이름: 세 줄, 굵게 */
 .w-head .ln{font-size:36pt;font-weight:600;letter-spacing:-.02em;line-height:1.02;text-transform:uppercase;white-space:nowrap}
+/* 표지 이름 랙포커스 (S.pdfCoverFocus) */
+.w-head.rf .ln i{display:inline-block;font-style:normal}
+.w-head.rf .ln i.sp{width:.28em}
+.w-head.rf-b .ln{font-size:68pt;letter-spacing:-.035em}
 /* 2026-12 포트폴리오: 표지 콘티 · Profile · 묶음 목차 · Archive · 작업 페이지 My Part 단계 + Insight */
 .w-conti{position:absolute;inset:0;pointer-events:none}
 .cc{position:absolute;margin:0;background:#fff;padding:1.6mm 1.6mm 0;box-shadow:0 .6mm 2.4mm rgba(0,0,0,.16),0 0 0 .2pt rgba(0,0,0,.08)}
@@ -1738,9 +1742,26 @@ function portfolioDoc() {
   const yy = y => String(y).slice(-2);
   const roleShort = footRole();
 
+  /* 표지 이름 랙포커스 (S.pdfCoverFocus): 글자마다 흐림 정도를 줘서 초점이 옮겨 가는 느낌
+       a = 줄마다 초점이 멀어짐(PARK 선명 → WOO 흐림)
+       b = 한 줄로 길게, 왼쪽에서 오른쪽으로 점점 흐려짐
+       c = 가운데 줄 JEONG에만 초점, 위아래가 흐림 */
+  function coverName() {
+    const rf = (new URLSearchParams(location.search).get("rf")) || S.pdfCoverFocus || "";
+    const lines = S.nameEn.split(" ");
+    const L = (t, blur, cls = "ln") => `<div class="${cls}">${[...t].map((ch, i) => `<i style="filter:blur(${blur(i, t.length).toFixed(2)}px)">${esc(ch)}</i>`).join("")}</div>`;
+    if (rf === "a") return `<div class="w-head rf rf-a">${lines.map((l, k) => L(l, i => [0, 1.6, 4.2][k] + i * [0, .25, .5][k])).join("")}`;
+    if (rf === "c") return `<div class="w-head rf rf-c">${lines.map((l, k) => L(l, i => [3.2, 0, 3.2][k] + (k === 0 ? (l.length - i) * .3 : k === 2 ? i * .3 : 0))).join("")}`;
+    if (rf === "b") {
+      const all = S.nameEn, n = all.replace(/ /g, "").length; let j = 0;
+      return `<div class="w-head rf rf-b"><div class="ln">${[...all].map(ch => ch === " " ? `<i class="sp"> </i>` : `<i style="filter:blur(${(Math.pow(j++ / (n - 1), 1.6) * 7).toFixed(2)}px)">${esc(ch)}</i>`).join("")}</div>`;
+    }
+    return `<div class="w-head">${lines.map(l => `<div class="ln">${esc(l)}</div>`).join("")}`;
+  }
+
   /* 표지: 이름 두 줄 + 역할, 오른쪽에 coverImages (화면 높이에 맞춰 나란히, 자르지 않음) */
   const cover = `<article class="sheet wide">
-    <div class="w-head">${S.nameEn.split(" ").map(l => `<div class="ln">${esc(l)}</div>`).join("")}
+    ${coverName()}
       <div class="sub">${esc(S.roleLong || S.role)}</div></div>
     <div class="w-cov">${(S.coverImages || []).map(src => `<img alt="" src="${esc(src)}">`).join("")}</div>
     <div class="w-base">${S.pdfCoverTagline ? `<p>${esc(S.pdfCoverTagline)}</p>` : (S.skills || []).length ? `<p>${esc(join(S.skills))}</p>` : ""}<div class="yr">${S.pdfCoverLine ? esc(S.pdfCoverLine) : from === now ? yy(now) : yy(from) + yy(now)}</div></div>
