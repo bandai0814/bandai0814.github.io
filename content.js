@@ -592,10 +592,10 @@ TA | 정재영
   archive: [
     { work: "제 2 미해결문제" },   // Selected Work 쪽 내용을 Archive 맨 위에 보여줌 (상세 화면 있음)
     {
-      year: "2026", title: "[LG전자]  BOLD MOVE 아카이빙 필름", client: "LG전자", format: "Documentary · Short-form", role: "AD · PD",
+      year: "2026", title: "[LG전자]  BOLD MOVE 아카이빙 필름", client: "LG전자", format: "Documentary · Short-form", role: "AD · PD", href: "https://youtu.be/Aq3qv4ufMdI",
       // 포트폴리오 PDF 프로세스 장: images = 자료 3장, items = [영어 제목, 한글 소제목, 본문], insight = 강조 문장 \n 본문
       pdfProcess: {
-        images: ["images/process/boldmove-proc1.jpg", "images/process/boldmove-proc2.jpg", "images/process/boldmove-proc3.jpg", "images/process/boldmove-proc4.jpg"], maxh: 52,
+        images: ["images/process/boldmove-proc1.jpg", "images/process/boldmove-proc3.jpg", "images/process/boldmove-proc4.jpg"], maxh: 62,
         items: [
           ["PLANNING", "회차별 촬영 시트 작성", "커뮤니티가 4회차로 진행되어, 다큐에 필요한 소스를 그 안에서 모두 확보해야 했습니다. 회차마다 커뮤니티가 진행되는 모습은 스케치처럼 담고, 쉬는 시간이나 활동이 끝난 뒤에는 참여자와 멘토, 관계자 인터뷰를 진행할 수 있도록 촬영 시트를 짰습니다."],
           ["STORYLINE", "코어 멤버 선정 및 인터뷰 구성", "다큐의 중심이 될 인물은 첫 촬영 이후에 정해야 했습니다. 참여자들의 자기소개를 하나하나 기록하며 장애 당사자와 청년, 시니어를 각각 대표할 사람과 인터뷰에서 이야기를 잘 풀어낼 사람을 추렸고, 회의를 거쳐 코어 멤버를 정한 뒤 '잔물결' 컨셉에 맞춰 스토리라인과 내레이션, 인터뷰 질문을 구성했습니다."],
@@ -619,7 +619,7 @@ TA | 정재영
       desc: "LG전자가 운영하는 접근성 커뮤니티 '볼드무브' 2기의 활동을 담은 아카이빙 필름 3편입니다. 스케치 다큐와 매거진 티저, 커뮤니티 하이라이트 영상으로 구성되며, 조연출과 프로듀서로 참여해 촬영 시트와 스토리라인 구성부터 인터뷰 진행, 푸티지 파일링, 편집 보조까지 함께했습니다.\n장애 당사자와 청년, 시니어가 한 팀이 되어 가구와 가전을 더 편하게 쓰는 방법을 함께 고민하는 커뮤니티였습니다. 누군가의 불편 해소를 위한 아이디어가 결국 모두에게 도움이 된다는 이 모임의 의미를, 조용한 호수에 떨어진 작은 돌 하나가 물결이 되어 멀리 퍼져 나가는 '잔물결'이라는 컨셉에 담았습니다. 흔한 스케치 영상에 머물지 않도록 익스트림 클로즈업 같은 시네마틱한 구도를 더하고, 커뮤니티의 다정하고 따뜻한 분위기를 부드러운 무드로 풀어내고자 했습니다.",
       // 인스타그램 영상은 썸네일을 자동으로 못 가져오므로, images 폴더에 아래 이름으로 캡처를 올리면 보임
       episodes: [
-        { title: "BOLD MOVE2 스케치 다큐", href: "https://www.instagram.com/reel/Dggakq_hjf_/", platform: "Instagram", vertical: false, thumb: "images/boldmove-long.jpg", desc: "", stills: [] },
+        { title: "BOLD MOVE2 스케치 다큐", yt: "Aq3qv4ufMdI", platform: "YouTube", vertical: false, thumb: "images/boldmove-long.jpg", desc: "", stills: [] },
         { title: "매거진 티저", href: "https://www.instagram.com/reel/DgWN6TcBO1L/", platform: "Instagram", vertical: true, thumb: "images/boldmove-magazine.jpg", desc: "", stills: [] },
         { title: "커뮤니티 하이라이트", href: "https://www.instagram.com/reel/DgEXX54M130/", platform: "Instagram", vertical: true, thumb: "images/boldmove-community.jpg", desc: "", stills: [] }
       ]
