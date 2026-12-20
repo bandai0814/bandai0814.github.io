@@ -414,12 +414,10 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .w-pinfo.nonote{grid-template-columns:minmax(0,1fr)}
 .w-pnote{margin:0;font-size:8pt;line-height:1.75;word-break:keep-all;padding-left:3mm;border-left:1.2pt solid #0A0A0A}
 .w-pcaps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 6mm;padding-top:1.3mm}
-/* 2026-12-20 단계 줄: 네 단계를 한 줄로 이어 그림. 단계마다 점, 끝에만 화살표 하나 (칸마다 화살표 → 다시 점이 끊겨 보인다고 해서, 정우 요청) */
-.w-pc{position:relative;padding-top:3.4mm}
-.w-pc::before{content:"";position:absolute;z-index:1;left:0;top:0;width:1.8mm;height:1.8mm;border-radius:50%;background:#0A0A0A}
-.w-pc:not(:last-child)::after{content:"";position:absolute;left:.9mm;right:-6mm;top:.775mm;height:.25mm;background:#0A0A0A}
-.w-pc:last-child{background:linear-gradient(#0A0A0A,#0A0A0A) no-repeat .9mm .775mm / calc(100% - 2.3mm) .25mm}
-.w-pc:last-child::after{content:"";position:absolute;right:0;top:.15mm;border-left:1.6mm solid #0A0A0A;border-top:.75mm solid transparent;border-bottom:.75mm solid transparent}
+/* 2026-12-20 단계 줄(시안 A): 칸마다 가는 선(.5pt) + 작은 점(1.2mm) + 끝에 열린 화살촉. 마지막 칸은 화살촉 없음 (정우 요청) */
+.w-pc{position:relative;padding-top:3.4mm;background:linear-gradient(#0A0A0A,#0A0A0A) no-repeat .6mm .5mm / calc(100% - .6mm) .5pt}
+.w-pc::before{content:"";position:absolute;left:0;top:0;width:1.2mm;height:1.2mm;border-radius:50%;background:#0A0A0A}
+.w-pc:not(:last-child)::after{content:"";position:absolute;right:.1mm;top:.13mm;width:.9mm;height:.9mm;box-sizing:border-box;border-top:.5pt solid #0A0A0A;border-right:.5pt solid #0A0A0A;transform:rotate(45deg)}
 .w-pc .n em{font-style:normal;margin-left:2mm;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
 .w-pc .n{display:block;font-size:6pt;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums;margin-bottom:1mm}
 .w-pc b{display:block;font-size:7.5pt;font-weight:600;line-height:1.4}
@@ -447,8 +445,8 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .w-g .bar{position:relative;height:4pt;background:#ECECEC}
 .w-g .bar i{position:absolute;left:0;top:0;bottom:0;background:#0A0A0A}
 /* 막대를 테두리 한 줄로 그림: 테두리 굵기는 화면·PDF 배율과 상관없이 같은 픽셀 수로 반올림돼서 세 막대 굵기가 늘 같음 (정우 요청 12-20) */
-.w-g .bar{height:0;background:none;border-style:solid;border-width:4pt 0 0;border-image:linear-gradient(to right,#0A0A0A var(--v),#ECECEC var(--v)) 1}
-.w-g .bar i{display:none}
+.w-gs{position:relative}
+.w-gs img.bars{position:absolute;left:17mm;top:0;width:24mm;height:48pt;display:block}
 .w-g .v{font-size:7pt;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .w-about p+p{margin-top:.6em}
 .w-chh{display:flex;align-items:baseline;gap:2.5mm;margin:0 0 4mm;font-size:11pt;font-weight:600;letter-spacing:-.02em}
@@ -1661,8 +1659,8 @@ function wProject(p, no) {
   const pw = Object.entries(S.pdfWorks || {}).map(([k, v]) => { const [t, g] = k.split(" / "); return (p.title.startsWith(t) && (!g || g === p.pdfFormat)) ? [g ? 2 : 1, v] : null; }).filter(Boolean).sort((a, b) => b[0] - a[0]).map(x => x[1])[0] || {};
   const about = pw.about || p.summary || briefOf(p);
   const share = pw.share || [];
-  const gauge = (lab, v) => { const pc = Math.max(0, Math.min(100, Number(v) || 0)); return `<div class="w-g"><span class="l">${lab}</span><span class="bar" style="--v:${pc}%"><i style="width:${pc}%"></i></span></div>`; };
-  const part = `${pw.focus ? `<p class="focus">${esc(pw.focus)}</p>` : ""}<div class="w-gs">${["Pre", "Production", "Post"].map((l, i) => gauge(l, share[i])).join("")}</div>`;
+  const gauge = lab => `<div class="w-g"><span class="l">${lab}</span></div>`;
+  const part = `${pw.focus ? `<p class="focus">${esc(pw.focus)}</p>` : ""}<div class="w-gs">${["Pre", "Production", "Post"].map(l => gauge(l)).join("")}<img class="bars" alt="" src="${barsImg(share)}"></div>`;
   return `<article class="sheet wide"><div class="w-proj">
     ${wHead(p.pdfFormat || p.format, p.title, client)}
     ${imgs.length ? `<div class="w-band" data-w="292" data-maxh="${Number(p.pdfMaxh) || 94}"${(p.pdfRows || [])[0] ? ` data-first="${Number(p.pdfRows[0])}"` : ""}>${imgs.map(wCell).join("")}</div>` : ""}
@@ -1676,6 +1674,20 @@ function wProject(p, no) {
       <div class="w-about"><h4>About</h4>${about ? String(about).split("\n").map(t => `<p>${esc(t)}</p>`).join("") : `<p>${todo("[About 글 추가 예정]")}</p>`}${pw.insight ? `<h4>Insight</h4><p>${esc(pw.insight)}</p>` : ""}</div>
     </div>
   </div>${wFoot(no, linkOf(p))}</article>`;
+}
+/* 게이지 막대 세 개를 그림(PNG) 한 장으로 넣음: 막대를 따로 그리면 PDF 뷰어·화면 배율에 따라
+   막대마다 굵기가 1픽셀씩 달라 보여서, 한 장 안에 그려 세 막대가 늘 같은 굵기로 보이게 함 (정우 요청 12-20)
+   크기(pt): 줄 높이 12 · 줄 간격 6 · 막대 굵기 4 → 그림 높이 48, 막대 위치 4 / 22 / 40 */
+function barsImg(share) {
+  const k = 8, w = Math.round(24 / 25.4 * 72 * k), h = 48 * k;
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  [0, 1, 2].forEach(i => {
+    const pc = Math.max(0, Math.min(100, Number(share[i]) || 0)), y = (4 + 18 * i) * k;
+    g.fillStyle = "#ECECEC"; g.fillRect(0, y, w, 4 * k);
+    g.fillStyle = "#0A0A0A"; g.fillRect(0, y, Math.round(w * pc / 100), 4 * k);
+  });
+  return c.toDataURL("image/png");
 }
 function portfolioDoc() {
   /* 순서: 표지 1 · 소개 2 · Profile 3 · Index 4 · 작업 페이지 · Archive · Thank you
