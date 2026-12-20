@@ -821,7 +821,7 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
     <section id="work" class="page" data-page="work">
       <div class="wgrid" id="indexList"></div>
       <div class="arch" id="archive">
-        <h2 class="pane-h">Archive</h2>
+        <h2 class="pane-h">archive</h2>
         <div id="archiveList"></div>
       </div>
     </section>
@@ -1080,7 +1080,7 @@ function renderSite() {
     const href = linkOf(a);
     const cells = `<span class="yr">${yrH(a)}</span><span class="ti">${esc(a.archiveTitle || a.title)}</span><span class="fm">${esc(a.format)}</span><span class="rl">${esc(a.role)}</span>`;
     /* 소개 · 담당 업무 · 여러 편이 있는 항목은 Selected Work처럼 미리보기 + 상세 화면 */
-    if (hasDetail(a)) return `<a class="row" href="${esc(href || "#archive")}" target="_blank" rel="noopener" data-ref="${ref}" data-img="${esc(imageOf(a))}">${cells}<span class="go">View</span></a>`;
+    if (hasDetail(a)) return `<a class="row" href="${esc(href || "#archive")}" target="_blank" rel="noopener" data-ref="${ref}" data-img="${esc(imageOf(a))}">${cells}<span class="go">view</span></a>`;
     return `<div class="row">${cells}${href ? `<a class="go u" href="${esc(href)}" target="_blank" rel="noopener">watch ↗</a>` : `<span class="go"></span>`}</div>`;
   }).join("");
 
