@@ -639,7 +639,7 @@ TA | 정재영
         { title: "커뮤니티 하이라이트", href: "https://www.instagram.com/reel/DgEXX54M130/", platform: "Instagram", vertical: true, thumb: "images/boldmove-community.jpg", desc: "", stills: [] }
       ]
     },
-    { year: "2026", title: "레드 아카데미", client: "Team Project (5인)", format: "AI Drama Trailer", role: "Team Lead・Director", yt: "4peMRX9iVMI",
+    { year: "2026", title: "레드 아카데미", client: "Team Project (5인)", format: "AI Drama Trailer", role: "Director", yt: "4peMRX9iVMI",
       // 사이트 Archive 상세 창 (About = PDF About과 같은 글, Insight는 넣지 않음)
       metaLabel: "Project", metaValue: "Team Project (5인)", period: "2026.03 - 2026.06",
       stills: ["images/redacademy-5.jpg", "images/redacademy-1.jpg", "images/redacademy-2.jpg", "images/redacademy-3.jpg", "images/redacademy-6.jpg", "images/redacademy-4.jpg"],
