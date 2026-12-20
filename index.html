@@ -263,10 +263,10 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .todo{color:#A0A0A0}
 
 /* 이력서 */
-/* 맨 위: PJW 돛단배 심볼 + 아래 짧은 설명 (content.js symbolNote) */
-.r-head{display:block}
+/* 맨 위: PJW 돛단배 심볼 + 오른쪽에 짧은 설명 (content.js symbolNote) */
+.r-head{display:flex;align-items:flex-end;gap:7mm}
 .r-mark{display:block;height:22mm;width:auto;flex:none;color:var(--ink)}
-.r-mnote{margin:4mm 0 0;white-space:pre-line;font-size:8pt;line-height:1.6;color:var(--ink-2)}
+.r-mnote{margin:0;white-space:pre-line;font-size:8pt;line-height:1.6;color:var(--ink-2)}
 .r-top{display:grid;grid-template-columns:42mm minmax(0,1fr) auto;gap:6mm;align-items:end;margin-top:7mm;padding-bottom:4mm;border-bottom:1pt solid var(--ink)}
 .r-name{font-size:12pt;font-weight:700}
 .r-sub{font-size:8.5pt;color:var(--ink-2)}
