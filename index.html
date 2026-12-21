@@ -433,8 +433,9 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .w-pcaps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 6mm;padding-top:1.3mm}
 /* 2026-12-20 단계 줄(시안 A): 칸마다 가는 선(.5pt) + 작은 점(1.2mm) + 끝에 열린 화살촉. 마지막 칸은 화살촉 없음 (정우 요청) */
 .w-pc{position:relative;padding-top:3.4mm;background:linear-gradient(#0A0A0A,#0A0A0A) no-repeat .6mm .5mm / calc(100% - .6mm) .5pt}
-.w-pc::before{content:"";position:absolute;left:0;top:0;width:1.2mm;height:1.2mm;border-radius:50%;background:#0A0A0A}
-.w-pc:not(:last-child):not(.end)::after{content:"";position:absolute;right:.1mm;top:.13mm;width:.9mm;height:.9mm;box-sizing:border-box;border-top:.5pt solid #0A0A0A;border-right:.5pt solid #0A0A0A;transform:rotate(45deg)}
+/* 2026-12-21 PDF에서 점이 찌그러지고 화살촉이 선 아래로 깨져 보여서(정우 요청), 점·화살촉을 회전 없이 SVG 그림으로 그림. 둘 다 선 한가운데(.5mm + .25pt)에 맞춤 */
+.w-pc::before{content:"";position:absolute;left:0;top:calc(.5mm + .25pt - .6mm);width:1.2mm;height:1.2mm;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='6' fill='%230A0A0A'/%3E%3C/svg%3E") no-repeat center / 100% 100%}
+.w-pc:not(:last-child):not(.end)::after{content:"";position:absolute;right:0;top:calc(.5mm + .25pt - .65mm);width:.75mm;height:1.3mm;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7.5 13'%3E%3Cpolyline points='.9,1.2 6.2,6.5 .9,11.8' fill='none' stroke='%230A0A0A' stroke-width='1.76' stroke-linejoin='miter'/%3E%3C/svg%3E") no-repeat center / 100% 100%}
 .w-pc .n em{font-style:normal;margin-left:2mm;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
 .w-pc .n{display:block;font-size:6pt;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums;margin-bottom:1mm}
 .w-pc b{display:block;font-size:7.5pt;font-weight:600;line-height:1.4}
