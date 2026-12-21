@@ -565,7 +565,7 @@ body.doc-mode header, body.doc-mode footer{display:none}
   dialog{width:100vw;max-height:100vh;height:100%}
   .d-in{padding:20px var(--gut-r) 32px var(--gut)}
   .stills{gap:6px}
-  /* 휴대폰 상세: 제목 → 편 고르기 → 영상 → 스틸컷 → 역할·업무 → About */
+  /* 휴대폰 상세: 제목 → 편 고르기 → 영상 → 스틸컷 → 역할·업무 → Overview */
   .d-in{gap:20px}
   .d-in>.d-head{order:0}
   .d-in>#dEps{order:1}
@@ -773,7 +773,7 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .vinfo .v-g .l{color:var(--muted);font-size:12.5px}
 .vinfo .v-g .bar{position:relative;height:3px;background:#2E2E2E}
 .vinfo .v-g .bar i{position:absolute;inset:0 auto 0 0;background:var(--fg)}
-/* About: 접지 않고 전체 문단을 바로 보여 줌 (정우 요청) */
+/* Overview: 접지 않고 전체 문단을 바로 보여 줌 (정우 요청) */
 .vinfo .txt p{margin:0 0 1em;color:var(--fg);max-width:34em;line-height:1.85}   /* My Part 글과 같은 크기(13.5px)·색 (정우 요청) */
 .vinfo .txt p.first{line-height:1.85}
 .vinfo .blk.txt{margin-top:40px}
@@ -910,7 +910,7 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
       <button class="d-close" id="dClose" type="button">Close ✕</button>
     </div>
     <div class="part" id="dPart"></div>
-    <div class="part d-about"><div class="lab">About</div><div class="val"><div class="d-desc" id="dDesc"></div><button class="d-more" id="dMore" type="button" hidden>더보기</button></div></div>
+    <div class="part d-about"><div class="lab">Overview</div><div class="val"><div class="d-desc" id="dDesc"></div><button class="d-more" id="dMore" type="button" hidden>더보기</button></div></div>
     <div class="part d-credits" id="dCredits" hidden><div class="lab">Credits</div><div class="val"><div class="cr-prev" id="crPrev"></div><div class="cr-full" id="crFull" hidden></div><button class="d-more" id="crMore" type="button">전체 크레딧 보기</button></div></div>
     <div class="eps" id="dEps" hidden></div>
     <div class="media" id="dMedia"><div class="player" id="dPlayer"></div><div class="side" id="dSide"></div></div>
@@ -1217,11 +1217,11 @@ function renderPart(w) {
   if (files.length) rows.push(`<div class="lab">Work Sample</div><div class="val files">${files.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.label || "자료")} ↗</a>`).join("")}</div>`);
   $("dPart").innerHTML = rows.join("");
 }
-/* About이 길면 첫 문단(최대 5줄)까지만 보이고 아래 2줄은 흐리게, '더보기'로 전체 */
+/* Overview이 길면 첫 문단(최대 5줄)까지만 보이고 아래 2줄은 흐리게, '더보기'로 전체 */
 function clampAbout() {
   const el = $("dDesc"), btn = $("dMore");
   el.classList.remove("clamp"); el.style.maxHeight = ""; btn.hidden = true;
-  return; /* 접기 기능 끔: About 전체를 바로 보여 줌 (정우 요청) */
+  return; /* 접기 기능 끔: Overview 전체를 바로 보여 줌 (정우 요청) */
   const first = el.querySelector(".dp");
   if (!first) return;
   const lh = parseFloat(getComputedStyle(el).lineHeight) || 26;
@@ -1421,7 +1421,7 @@ function renderVInfo(sl) {
     ${vpw && (vpw.share || []).length ? `<div class="blk"><div class="lab">My Part</div>${vpw.focus ? `<p class="focus">${esc(vpw.focus)}</p>` : ""}${vGauges(vpw.share)}</div>`
       : parts.length ? `<div class="blk"><div class="lab">My Part</div><dl class="parts">${parts.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join("")}</dl></div>`
       : (b.focus || (b.tasks || []).length ? `<div class="blk"><div class="lab">My Part</div>${b.focus ? `<p class="focus">${esc(b.focus)}</p>` : ""}${(b.tasks || []).length ? `<ul>${b.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div>` : "")}
-    ${about ? (() => { const [first, ...rest] = about.split(/\n+/).filter(Boolean); return `<div class="blk txt"><div class="lab">About</div><p class="first">${esc(first)}</p>${rest.map(t => `<p>${esc(t)}</p>`).join("")}</div>`; })() : ""}
+    ${about ? (() => { const [first, ...rest] = about.split(/\n+/).filter(Boolean); return `<div class="blk txt"><div class="lab">Overview</div><p class="first">${esc(first)}</p>${rest.map(t => `<p>${esc(t)}</p>`).join("")}</div>`; })() : ""}
     <div class="ft">${credits.length ? `<button class="tg" type="button" id="vCr">(credits)</button>` : "<span></span>"}<a class="close" href="#work">(close)</a></div>
     ${credits.length ? `<div class="crl" id="vCrList" hidden>${credits.map(x => `${x.h ? `<div class="h">${esc(x.h)}</div>` : ""}${x.rows.map(([r, nm]) => `<div>${r ? esc(r) + " : " : ""}${meMark(nm)}</div>`).join("")}`).join("")}</div>` : ""}`;
 }
@@ -1705,7 +1705,7 @@ function wProject(p, no) {
         <dt>Period</dt><dd>${esc(p.period || p.year)}</dd>
       </dl>
       <div class="w-part"><h4>My Part</h4>${part}</div>
-      <div class="w-about"><h4>About</h4>${about ? String(about).split("\n").map(t => `<p>${esc(t)}</p>`).join("") : `<p>${todo("[About 글 추가 예정]")}</p>`}${pw.insight ? `<h4>Insight</h4><p>${esc(pw.insight)}</p>` : ""}</div>
+      <div class="w-about"><h4>Overview</h4>${about ? String(about).split("\n").map(t => `<p>${esc(t)}</p>`).join("") : `<p>${todo("[Overview 글 추가 예정]")}</p>`}${pw.insight ? `<h4>Insight</h4><p>${esc(pw.insight)}</p>` : ""}</div>
     </div>
   </div>${wFoot(no, linkOf(p))}</article>`;
 }

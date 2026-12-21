@@ -20,7 +20,7 @@
              [{ label: "담당 작업 폴더", url: "https://..." }] 처럼 적기
    focus     담당 업무 한 줄 요약 (예: "연출 설계 및 현장・후반 작업 지원") → My Part 맨 위에 굵게
    tasks     내가 맡은 일 → 사이트 상세 화면 맨 위 ‘My Part’, 경력기술서에 들어감
-   credits   크레딧 → 사이트 상세 화면 About 아래 (접혀 있다가 ‘전체 크레딧’으로 펼침, PDF에는 안 들어감)
+   credits   크레딧 → 사이트 상세 화면 Overview 아래 (접혀 있다가 ‘전체 크레딧’으로 펼침, PDF에는 안 들어감)
              `역할 | 이름, 이름` 한 줄씩, [구역 이름] 으로 묶음. 내 이름은 자동으로 굵게
    desc      작업 소개 (줄을 바꾸려면 \n) → 사이트 상세 화면에 들어감
    brief     포트폴리오 PDF에 들어가는 작업 소개 (문단을 나누려면 \n). 비워두면 desc의 첫 두 문장이 대신 들어감
@@ -67,7 +67,7 @@ window.SITE = {
         introSite  소개글 (문단마다 "큰따옴표" 하나)
         mainGrid   오른쪽 작업 배치: [왼쪽 열, 오른쪽 열]. 작업 제목의 앞부분만 적어도 됨 (Archive 작업도 넣을 수 있음)
         작업마다 cover = 메인 이미지(원본 비율 그대로), ratio = 상세 화면 큰 이미지 칸 비율(기본 16/9)
-        parts = My Part [단계, 내용], summary = About 한두 줄, insight = Insight ── */
+        parts = My Part [단계, 내용], summary = Overview 한두 줄, insight = Insight ── */
   roleSite: "Producer・Assistant Director",
   // 소개글(심볼 설명) 위에 굵게 들어가는 한 줄
   headline: "Plan・Journey・Work",   // P・J・W 이니셜
@@ -106,7 +106,7 @@ window.SITE = {
   closing: "장르는 달라도 현장에 필요한 근육은 같습니다.",
   // 포트폴리오 PDF 목차와 작업 페이지 순서: 묶음 이름 + 작업 제목 앞부분
   // 포트폴리오 PDF 작업 페이지 글 (사이트에는 영향 없음). 키: 작품 제목 앞부분, 유형별 페이지는 '제목 / 유형'
-  //   focus: My Part 한 줄・share: [Pre, Production, Post] 내 비중(%)・about: About 본문(줄바꿈 \n = 문단)
+  //   focus: My Part 한 줄・share: [Pre, Production, Post] 내 비중(%)・about: Overview 본문(줄바꿈 \n = 문단)
   // 포트폴리오 PDF 표지 왼쪽 아래 큰 글자 (비우면 연도 표시)
   pdfCoverLine: "Think Hot, Act Cool.",
   // 표지 이름 흐림: 비우면 선명 (시안: "a" "b" "c" "m" "u", index.html coverName 참고)
@@ -487,7 +487,7 @@ AUDIO MIXING | YU HYUNJIN`, desc: "서소문성지 역사박물관에서 6일간
       period: "2024.09 - 2026.06", year: "2024 - 2026", href: "https://www.youtube.com/@yeahfilm",
       files: [],
       tasks: [], credits: "", desc: "", result: "",
-      // 유형별 공통 내용: 상세 화면에서 그 유형의 작품을 고르면 Role・My Part・Work Sample・About이 이 내용으로 바뀜
+      // 유형별 공통 내용: 상세 화면에서 그 유형의 작품을 고르면 Role・My Part・Work Sample・Overview이 이 내용으로 바뀜
       // (비워 둔 칸은 위의 작업 전체 내용이 대신 보임)
       groups: {
         "Visual Film": {
@@ -639,7 +639,7 @@ TA | 정재영
       ]
     },
     { year: "2026", title: "레드 아카데미", client: "Team Project (5인)", format: "AI Drama Trailer", role: "Director", yt: "4peMRX9iVMI",
-      // 사이트 Archive 상세 창 (About = PDF About과 같은 글, Insight는 넣지 않음)
+      // 사이트 Archive 상세 창 (Overview = PDF Overview과 같은 글, Insight는 넣지 않음)
       metaLabel: "Project", metaValue: "Team Project (5인)", period: "2026.03 - 2026.06",
       stills: ["images/redacademy-5.jpg", "images/redacademy-1.jpg", "images/redacademy-2.jpg", "images/redacademy-3.jpg", "images/redacademy-6.jpg", "images/redacademy-4.jpg"],
       summary: "태평양의 외딴 섬에 자리한 엘리트 기숙학교가 사실은 미지의 존재를 인간에게 이식하는 육성 시설이었다는 이야기를 담은 AI 드라마의 트레일러입니다. 전체 시나리오 중 핵심 장면을 골라 3분 분량으로 영상화했으며, 팀 프로젝트로 진행해 세계관과 시나리오, 콘티, 캐릭터 디자인과 대사부터 AI 영상 생성과 편집까지 맡았습니다.\n세상을 살다 보면 불의를 보고도 못 본 척 넘기는 순간이 있습니다. 대개는 자신이 피해를 입지 않기 위해서입니다. 가난에서 벗어나기 위해 엘리트 교육기관 레드 아카데미에 몰래 입학한 한서준은, 그곳이 상위 계층의 지배 구조를 유지하기 위한 세뇌 시설임을 알게 됩니다. 살아남으려면 외면해야만 하는 상황에서 그는 진실을 폭로할지, 침묵하고 성공의 길을 걸을지 갈등합니다. 불평등한 사회와 개인의 도덕적 딜레마를 통해, 이런 순간이 온다면 우리는 어떤 선택을 할 것인지 묻고자 했습니다.",
