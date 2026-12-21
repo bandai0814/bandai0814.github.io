@@ -1705,7 +1705,7 @@ function wProject(p, no) {
         <dt>Period</dt><dd>${esc(p.period || p.year)}</dd>
       </dl>
       <div class="w-part"><h4>My Part</h4>${part}</div>
-      <div class="w-about"><h4>overview</h4>${about ? String(about).split("\n").map(t => `<p>${esc(t)}</p>`).join("") : `<p>${todo("[overview 글 추가 예정]")}</p>`}${pw.insight ? `<h4>Insight</h4><p>${esc(pw.insight)}</p>` : ""}</div>
+      <div class="w-about"><h4>Overview</h4>${about ? String(about).split("\n").map(t => `<p>${esc(t)}</p>`).join("") : `<p>${todo("[Overview 글 추가 예정]")}</p>`}${pw.insight ? `<h4>Insight</h4><p>${esc(pw.insight)}</p>` : ""}</div>
     </div>
   </div>${wFoot(no, linkOf(p))}</article>`;
 }
