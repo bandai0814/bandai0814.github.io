@@ -910,7 +910,7 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
       <button class="d-close" id="dClose" type="button">Close ✕</button>
     </div>
     <div class="part" id="dPart"></div>
-    <div class="part d-about"><div class="lab">Overview</div><div class="val"><div class="d-desc" id="dDesc"></div><button class="d-more" id="dMore" type="button" hidden>더보기</button></div></div>
+    <div class="part d-about"><div class="lab">overview</div><div class="val"><div class="d-desc" id="dDesc"></div><button class="d-more" id="dMore" type="button" hidden>더보기</button></div></div>
     <div class="part d-credits" id="dCredits" hidden><div class="lab">Credits</div><div class="val"><div class="cr-prev" id="crPrev"></div><div class="cr-full" id="crFull" hidden></div><button class="d-more" id="crMore" type="button">전체 크레딧 보기</button></div></div>
     <div class="eps" id="dEps" hidden></div>
     <div class="media" id="dMedia"><div class="player" id="dPlayer"></div><div class="side" id="dSide"></div></div>
@@ -1421,7 +1421,7 @@ function renderVInfo(sl) {
     ${vpw && (vpw.share || []).length ? `<div class="blk"><div class="lab">My Part</div>${vpw.focus ? `<p class="focus">${esc(vpw.focus)}</p>` : ""}${vGauges(vpw.share)}</div>`
       : parts.length ? `<div class="blk"><div class="lab">My Part</div><dl class="parts">${parts.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join("")}</dl></div>`
       : (b.focus || (b.tasks || []).length ? `<div class="blk"><div class="lab">My Part</div>${b.focus ? `<p class="focus">${esc(b.focus)}</p>` : ""}${(b.tasks || []).length ? `<ul>${b.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div>` : "")}
-    ${about ? (() => { const [first, ...rest] = about.split(/\n+/).filter(Boolean); return `<div class="blk txt"><div class="lab">Overview</div><p class="first">${esc(first)}</p>${rest.map(t => `<p>${esc(t)}</p>`).join("")}</div>`; })() : ""}
+    ${about ? (() => { const [first, ...rest] = about.split(/\n+/).filter(Boolean); return `<div class="blk txt"><div class="lab">overview</div><p class="first">${esc(first)}</p>${rest.map(t => `<p>${esc(t)}</p>`).join("")}</div>`; })() : ""}
     <div class="ft">${credits.length ? `<button class="tg" type="button" id="vCr">(credits)</button>` : "<span></span>"}<a class="close" href="#work">(close)</a></div>
     ${credits.length ? `<div class="crl" id="vCrList" hidden>${credits.map(x => `${x.h ? `<div class="h">${esc(x.h)}</div>` : ""}${x.rows.map(([r, nm]) => `<div>${r ? esc(r) + " : " : ""}${meMark(nm)}</div>`).join("")}`).join("")}</div>` : ""}`;
 }
@@ -1705,7 +1705,7 @@ function wProject(p, no) {
         <dt>Period</dt><dd>${esc(p.period || p.year)}</dd>
       </dl>
       <div class="w-part"><h4>My Part</h4>${part}</div>
-      <div class="w-about"><h4>Overview</h4>${about ? String(about).split("\n").map(t => `<p>${esc(t)}</p>`).join("") : `<p>${todo("[Overview 글 추가 예정]")}</p>`}${pw.insight ? `<h4>Insight</h4><p>${esc(pw.insight)}</p>` : ""}</div>
+      <div class="w-about"><h4>overview</h4>${about ? String(about).split("\n").map(t => `<p>${esc(t)}</p>`).join("") : `<p>${todo("[overview 글 추가 예정]")}</p>`}${pw.insight ? `<h4>Insight</h4><p>${esc(pw.insight)}</p>` : ""}</div>
     </div>
   </div>${wFoot(no, linkOf(p))}</article>`;
 }
