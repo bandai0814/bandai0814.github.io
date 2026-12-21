@@ -427,18 +427,17 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .w-pband:not(.done){max-height:110mm}
 /* 2026-12-18 프로세스 장도 작업 장처럼 제목 바로 아래에서 이미지 시작 (제목–이미지 간격 통일) */
 .w-pband{margin-top:0}.w-pinfo{margin-bottom:auto;padding-bottom:12mm}
+/* 2026-12-21 사진 줄 높이가 작업마다 달라 단계 줄 높이가 페이지마다 달랐음(정우 지적) → 사진 칸을 고정 높이(PZONE) 영역 안에 세로 가운데로 두고, 단계 줄은 모든 프로세스 페이지에서 같은 높이 */
+.w-pzone{flex:none;display:flex;flex-direction:column;justify-content:center}
 .w-pinfo{display:grid;grid-template-columns:58mm minmax(0,1fr);gap:12mm;padding:7mm 14mm 0}
 .w-pinfo.nonote{grid-template-columns:minmax(0,1fr)}
 .w-pnote{margin:0;font-size:8pt;line-height:1.75;word-break:keep-all;padding-left:3mm;border-left:1.2pt solid #0A0A0A}
 .w-pcaps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 6mm;padding-top:1.3mm}
 /* 2026-12-20 단계 줄(시안 A): 칸마다 가는 선(.5pt) + 작은 점(1.2mm) + 끝에 열린 화살촉. 마지막 칸은 화살촉 없음 (정우 요청) */
 .w-pc{position:relative;padding-top:3.4mm}
-/* 2026-12-21 PDF로 저장 후 확대하면 점이 타원, 화살촉 굵기가 선과 다르게 보여서(정우 요청): 선·점·화살촉을 칸마다 SVG 한 장(.w-pl)으로 그림.
-   CSS 배경 그림·그라데이션은 인쇄할 때 픽셀 단위로 반올림돼 찌그러지지만, SVG 안 도형은 벡터 그대로 PDF에 들어감 */
-.w-pl{position:absolute;left:0;top:0;width:100%;height:1.2mm;overflow:visible;display:block}
-.w-pl circle,.w-pl path{fill:#0A0A0A}
-.w-pl line,.w-pl polyline{stroke:#0A0A0A;fill:none}
-.w-pc:last-child .w-pl .hd,.w-pc.end .w-pl .hd{display:none}
+/* 2026-12-21 단계 줄은 stepLine()이 그리는 SVG 도형 하나(.w-pl). CSS 배경·그라데이션·회전은 인쇄할 때 픽셀 단위로 반올림돼 찌그러져서 쓰지 않음 */
+.w-pl{position:absolute;left:0;top:0;overflow:visible;display:block}
+.w-pl path{fill:#0A0A0A}
 .w-psteps .w-pl{display:none}
 .w-psteps .w-pc::before{content:"";position:absolute;width:1.2mm;height:1.2mm;border-radius:50%;background:#0A0A0A}
 .w-pc .n em{font-style:normal;margin-left:2mm;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
@@ -1653,7 +1652,19 @@ function justifyBands(root) {
 /* 페이지 머리: 위에 작은 대문자 라벨(유형), 아래 제목 + 클라이언트 */
 const wHead = (label, title) => `<div class="w-ttl"><div class="w-kick">${esc(label)}</div><div class="w-tt">${esc(String(title).replace(/^\[[^\]]+\]\s*/, ""))}</div></div>`;
 /* 프로세스 장: 단계 흐름이 보이게. 문서 이미지(번호) → 아래 번호·단계·제목·설명이 화살표 줄로 이어짐, 왼쪽에 한 문단 메모 */
+/* 프로세스 장 사진 영역 높이(mm): 모든 페이지에서 단계 줄이 같은 높이에 오도록 고정. 사진은 이 높이 안에 맞춰 줄어듦 */
+const PZONE = 55;
 const PROC_TODO = { items: [["[자료 추가 예정]", ""], ["[자료 추가 예정]", ""], ["[자료 추가 예정]", ""]] };
+/* 2026-12-21 단계 줄 조형 확정(정우, 시안 A): 점(지름 1.2mm) + 선(0.5pt) + 열린 화살촉(0.6mm)을 겹침 없는 도형 하나로 그림.
+   선을 여러 개 겹쳐 그리면 PDF 뷰어에서 확대할 때 끝이 삐져나오거나 굵기가 달라 보여서, 칸 폭(mm)에 맞춘 윤곽선 하나로 채움 */
+function stepLine(L, arrow) {
+  const r = .6, t = .5 * 25.4 / 72 / 2, w = 2 * t, s = .6, q = Math.SQRT2, c = Math.sqrt(r * r - t * t);
+  const f = n => n.toFixed(4), P = (x, y) => `${f(x)} ${f(y)}`;
+  const body = arrow
+    ? `L${P(L - w * q - t, -t)} L${P(L - s - w / q, -s + w / q)} L${P(L - s, -s)} L${P(L, 0)} L${P(L - s, s)} L${P(L - s - w / q, s - w / q)} L${P(L - w * q - t, t)}`
+    : `L${P(L, -t)} L${P(L, t)}`;
+  return `<svg class="w-pl" aria-hidden="true" width="${f(L)}mm" height="1.2mm" viewBox="0 -.6 ${f(L)} 1.2"><path d="M${P(r + c, -t)} ${body} L${P(r + c, t)} A${r} ${r} 0 1 1 ${P(r + c, -t)} Z"/></svg>`;
+}
 function wProcess(p, pg, no) {
   /* 단계: [소제목, 설명] (예전 형식 [이미지, 영문 단계, 소제목, 설명]도 읽음). 메모 칸은 쓰지 않음 */
   const raw = pg.items || [];
@@ -1663,9 +1674,10 @@ function wProcess(p, pg, no) {
   /* sets: [2, 2] = 단계를 묶음으로 나눔. 묶음마다 번호를 01부터 다시 매기고, 묶음의 마지막 칸은 화살촉 없이(맨 끝 칸처럼) */
   const setOf = [], numOf = [];
   (pg.sets && pg.sets.length ? pg.sets : [steps.length]).forEach((len, k) => { for (let j = 0; j < len; j++) { numOf.push(j + 1); setOf.push(j === len - 1); } });
+  const colW = (292 - 6 * (Math.max(steps.length, 1) - 1)) / Math.max(steps.length, 1);   /* 단계 칸 폭(mm): 본문 폭 292mm, 칸 사이 6mm */
   const step = ([t, d, en], i) => true
-    ? `<div class="w-pc w-pc3${setOf[i] ? " end" : ""}"><svg class="w-pl" aria-hidden="true"><line x1="0.6mm" y1="0.6mm" x2="100%" y2="0.6mm" stroke-width="0.5pt"/><circle cx="0.6mm" cy="0.6mm" r="0.6mm"/><svg class="hd" x="100%" y="0.6mm" overflow="visible"><polyline points="-2.1,-2.1 0,0 -2.1,2.1" stroke-width="0.6667" stroke-linejoin="miter"/></svg></svg><span class="en"><span class="n">${pad2(numOf[i] || i + 1)}</span>${esc(en || "")}</span><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ""}</div>`
-    : `<div class="w-pc"><svg class="w-pl" aria-hidden="true"><line x1="0.6mm" y1="0.6mm" x2="100%" y2="0.6mm" stroke-width="0.5pt"/><circle cx="0.6mm" cy="0.6mm" r="0.6mm"/><svg class="hd" x="100%" y="0.6mm" overflow="visible"><polyline points="-2.1,-2.1 0,0 -2.1,2.1" stroke-width="0.6667" stroke-linejoin="miter"/></svg></svg><b><span class="n">${pad2(i + 1)}</span>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ""}</div>`;
+    ? `<div class="w-pc w-pc3${setOf[i] ? " end" : ""}">${stepLine(colW, !(setOf[i] || i === steps.length - 1))}<span class="en"><span class="n">${pad2(numOf[i] || i + 1)}</span>${esc(en || "")}</span><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ""}</div>`
+    : `<div class="w-pc">${stepLine(colW, i < steps.length - 1)}<b><span class="n">${pad2(i + 1)}</span>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ""}</div>`;
   const cell = src => Array.isArray(src) ? `<div class="w-c w-stack">${src.map(cell).join("")}</div>` : `<div class="w-c w-doc">${src ? `<img alt="" src="${esc(src)}">` : `<span class="w-todo">자료 추가 예정</span>`}</div>`;
   if (pg.layout === "side") return `<article class="sheet wide"><div class="w-proj">
     ${wHead(p.pdfFormat || p.format, p.title)}
@@ -1674,11 +1686,11 @@ function wProcess(p, pg, no) {
   /* layout "steps": 이미지 칸을 단계 칸과 똑같은 폭으로, 단계마다 한 칸 (아래쪽 맞춤) */
   const scell = src => `<div class="w-ps">${(Array.isArray(src) ? src : [src]).map(s => `<div>${s ? `<img alt="" src="${esc(s)}">` : `<span class="w-todo">자료 추가 예정</span>`}</div>`).join("")}</div>`;
   const band = pg.layout === "steps"
-    ? `<div class="w-pstep" style="--n:${Math.max(steps.length, 1)};height:${Number(pg.maxh) || 56}mm">${imgs.map(scell).join("")}</div>`
-    : `<div class="w-band w-pband" data-w="292" data-maxh="${pg.maxh || 70}" data-first="${Math.max(imgs.length, 3)}" data-g="3">${(imgs.length ? imgs : ["", "", ""]).map(cell).join("")}</div>`;
+    ? `<div class="w-pstep" style="--n:${Math.max(steps.length, 1)};height:${Math.min(Number(pg.maxh) || 56, PZONE)}mm">${imgs.map(scell).join("")}</div>`
+    : `<div class="w-band w-pband" data-w="292" data-maxh="${Math.min(Number(pg.maxh) || 70, PZONE)}" data-first="${Math.max(imgs.length, 3)}" data-g="3">${(imgs.length ? imgs : ["", "", ""]).map(cell).join("")}</div>`;
   return `<article class="sheet wide"><div class="w-proj">
     ${wHead(p.pdfFormat || p.format, p.title)}
-    ${band}
+    <div class="w-pzone" style="height:${PZONE}mm">${band}</div>
     <div class="w-pinfo nonote"><div class="w-pcaps" style="--n:${Math.max(steps.length, 1)}">${steps.map(step).join("")}</div>${pg.outro ? `<p class="w-pout">${esc(pg.outro)}</p>` : ""}${(() => { const [lead, ...rest] = String(pg.insight || "[Insight 작성 예정]").split("\n"); return `<div class="w-pins"><h4>INSIGHT</h4><div><b>${esc(lead)}</b>${rest.length ? `<p>${esc(rest.join(" "))}</p>` : ""}</div></div>`; })()}</div>
   </div>${wFoot(no, linkOf(p))}</article>`;
 }
