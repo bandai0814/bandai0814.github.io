@@ -236,12 +236,12 @@ Camera Operators | Jeong Yejoon, Ahn Jeongbin, Park Jeongwoo, Lee Yewon, An Dan,
       careerComposition: "하이라이트 필름, 라이브 필름 4편, 풀 라이브 아카이빙",   // 경력기술서 ‘구성’ 줄에만 쓰임
       picker: true,
       episodes: [
-        { title: "하이라이트 필름", feature: true, yt: "i1u8Vcy-J6E", desc: "",
+        { title: "LIVE HIGHLIGHTS", feature: true, yt: "i1u8Vcy-J6E", desc: "",
           stills: ["images/lover-highlight-1.jpg", "images/lover-highlight-2.jpg", "images/lover-highlight-3.jpg", "images/lover-highlight-4.jpg"] },
-        { title: "라이브・Gertha Loew + Auburn/Telepathy", yt: "", desc: "", stills: [] },
-        { title: "라이브・Erebia", yt: "", desc: "", stills: [] },
-        { title: "라이브・Blanche", yt: "", desc: "", stills: [] },
-        { title: "라이브・에게로", yt: "", desc: "", stills: [] },
+        { title: "GERTHA LOEW + AUBURN + TELEPATHY LIVE", yt: "5giJya1BncE", desc: "", stills: [] },
+        { title: "EREBIA LIVE", yt: "A7cQNOTlseA", desc: "", stills: [] },
+        { title: "BLANCHE LIVE", yt: "4go_0lbSZxE", desc: "", stills: [] },
+        { title: "에게로 LIVE", yt: "28j5loVKKUU", desc: "", stills: [] },
         { title: "풀 라이브 아카이빙", yt: "", desc: "", stills: [] }
       ]
     },
