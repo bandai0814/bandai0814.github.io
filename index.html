@@ -851,7 +851,8 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .w1-wk .n{font-size:6.5pt;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .w1-wk b{font-size:8.5pt;font-weight:600}
 .w1-wk small{display:block;font-size:6.5pt;color:var(--ink-2)}
-.w1-wk .v{font-size:7pt;font-weight:600;white-space:nowrap}
+.w1-wk .v{font-size:7pt;font-weight:500;white-space:nowrap;text-align:right}
+.w1-wk .v small{margin-top:.2mm}
 .w1-wk .v.none{font-weight:400;color:var(--ink-2)}
 .w1-wh{display:flex;justify-content:space-between;align-items:baseline}
 .w1-more{margin-top:3mm;font-size:6.5pt;line-height:1.6;color:var(--ink-2)}
@@ -1926,9 +1927,10 @@ function portfolioDoc() {
     </ul>
   </div></article>`;
 
-  /* v2 첫 페이지: 왼쪽 사진·이름·연락처 / 가운데 한 줄 소개·자격 / 오른쪽 선별 작업(번호·역할·조회수) */
-  const views = w => { const v = Object.entries(S.pdfWorks || {}).find(([k]) => w.title.startsWith(k.split(" / ")[0])); return v && v[1].views ? v[1].views : ""; };
-  const wk = secs.flatMap(sec => sec.rows.map(r => `<div class="w1-wk"><span class="n">${pad2(r.no)}</span><span><b>${esc(r.w.title.replace(/^\[[^\]]+\]\s*/, "").replace(/\s*第.*$/, ""))}</b><small>${esc(sec.label)}\u00a0\u00a0|\u00a0\u00a0${esc([r.w.metaLabel ? "" : r.w.client, r.w.role].filter(Boolean).join("\u00a0\u00a0|\u00a0\u00a0"))}</small></span><span class="v${views(r.w) ? "" : " none"}">${esc(views(r.w) || yrRange(r.w))}</span></div>`)).join("");
+  /* v2 첫 페이지: 왼쪽 사진·이름·연락처 / 가운데 한 줄 소개·자격 / 오른쪽 선별 작업(클라이언트・특징 먼저, 역할・연도) */
+  /* 작업 줄: 굵은 줄 = 클라이언트나 작업의 특징(pdfWorks.lead[0]), 작은 줄 = 형식・제목(lead[1]), 오른쪽 = 역할・연도 */
+  const leadOf = w => { const v = Object.entries(S.pdfWorks || {}).find(([k]) => w.title.startsWith(k.split(" / ")[0])); return v && v[1].lead ? v[1].lead : [w.client || w.title, w.title]; };
+  const wk = secs.flatMap(sec => sec.rows.map(r => { const [a, b] = leadOf(r.w); return `<div class="w1-wk"><span class="n">${pad2(r.no)}</span><span><b>${esc(a)}</b><small>${esc(b)}</small></span><span class="v"><span>${esc(r.w.role)}</span><small>${esc(yrRange(r.w))}</small></span></div>`; })).join("");
   const certs = (S.certificates || []).map(c => c.name).join("\u00a0・\u00a0");
   const one = `<article class="sheet wide"><div class="w1">
     <div class="w1-me">${S.pdfIdPhoto || S.pdfCoverPhoto ? `<img alt="" src="${esc(S.pdfIdPhoto || S.pdfCoverPhoto)}">` : ""}
@@ -1944,7 +1946,7 @@ function portfolioDoc() {
         <div class="w1-line" style="margin-top:2mm"><b>Certificates</b>${esc(certs)}</div>
         <div class="w1-line"><b>Military</b>${esc(S.military ? S.military.detail : "")}</div>
       </div></div>
-    <div class="w1-works"><div class="w1-wh"><h4>Selected Works</h4><h4>YouTube 조회수 / 연도</h4></div>${wk}
+    <div class="w1-works"><div class="w1-wh"><h4>Selected Works</h4><h4>Role</h4></div>${wk}
       ${S.pdfOneMore ? `<p class="w1-more">${S.pdfOneMore}</p>` : ""}</div>
   </div>${wFoot(1)}</article>`;
   if (ONE) return one + ordered.map(f => f()).join("") + archive + end;
