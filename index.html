@@ -7,7 +7,6 @@
 <meta name="description" content="PD・AD 박정우의 포트폴리오">
 <title>parkjeongwoo</title>
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="parkjeongwoo">
@@ -263,11 +262,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 .todo{color:#A0A0A0}
 
 /* 이력서 */
-/* 맨 위: PJW 돛단배 심볼 + 오른쪽에 짧은 설명 (content.js symbolNote) */
-.r-head{display:flex;align-items:flex-end;gap:7mm}
-.r-mark{display:block;height:22mm;width:auto;flex:none;color:var(--ink)}
-.r-mnote{margin:0;white-space:pre-line;font-size:8pt;line-height:1.6;color:var(--ink-2)}
-.r-mhead{display:block;margin:0 0 .6mm;font-size:8pt;line-height:1.6;color:var(--ink);font-weight:400}   /* Plan・Journey・Work: 소개글과 같은 크기, 색만 검정 */
+.r-word{font-size:34pt;font-weight:700;letter-spacing:-.05em;line-height:.9;text-transform:uppercase}
 .r-top{display:grid;grid-template-columns:42mm minmax(0,1fr) auto;gap:6mm;align-items:end;margin-top:7mm;padding-bottom:4mm;border-bottom:1pt solid var(--ink)}
 .r-name{font-size:12pt;font-weight:700}
 .r-sub{font-size:8.5pt;color:var(--ink-2)}
@@ -631,12 +626,9 @@ nav.main{display:flex;gap:44px;font-size:14px;justify-content:flex-start;line-he
 nav.main a{color:var(--muted);transition:color .2s ease}
 nav.main a:hover,nav.main a[aria-current="page"]{color:var(--fg)}
 .logo{display:inline-block;align-self:flex-start;color:var(--fg);transition:opacity .2s ease}
-/* 로고: 위에 PJW 심볼, 아래 영문 이름 한 줄 */
-.logo .pjw{display:block;height:56px;width:auto}
-.word{margin:18px 0 0;font-size:15px;font-weight:700;line-height:1.2;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
-.logo .word .ln{display:inline}
+.word{margin:0;font-size:26px;font-weight:700;line-height:1.05;letter-spacing:-.02em;text-transform:uppercase}
 .lside .logo,.v-left .logo{margin-top:44px}
-.role-l{margin:4px 0 0;font-size:14.7px}
+.role-l{margin:14px 0 0;font-size:14.7px}
 .headline{margin:clamp(24px,calc(100svh * .14 - 46px),80px) 0 0;max-width:34em;font-size:15px;font-weight:600;line-height:1.6;color:var(--fg)}
 .headline:empty{display:none}
 .intro-l{margin-top:18px;max-width:34em;font-size:13.5px;line-height:1.8;color:#D4D4D4}
@@ -844,7 +836,7 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
       <a href="#about" data-page="about">profile</a>
       <a href="#resume" data-page="documents">download</a>
     </nav>
-    <a class="logo" href="#work" aria-label="처음 화면으로"><span id="markL"></span><h1 class="word" id="word"></h1></a>
+    <a class="logo" href="#work" aria-label="처음 화면으로"><h1 class="word" id="word"></h1></a>
     <p class="role-l" id="roleL"></p>
     <p class="headline" id="headline"></p>
     <div class="intro-l" id="introText"></div>
@@ -1062,9 +1054,7 @@ function readOrder() {
   for (let i = 0; i < Math.max(0, ...cols.map(c => c.length)); i++) cols.forEach(c => { if (c[i]) out.set(c[i][0], ++n); });
   return out;
 }
-const nameHtml = () => S.nameEn.split(" ").map(l => `<span class="ln" aria-hidden="true">${[...l].map(c => `<span class="ch">${esc(c)}</span>`).join("")}</span>`).join(" ");
-/* PJW 돛단배 심볼 (파비콘·이력서와 같은 모양, 색은 글자색을 따름) */
-const markSvg = cls => `<svg class="${cls}" viewBox="26 19.5 50 61" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2.2"><path d="M47 45.5 H55.5 A10.75 10.75 0 0 0 55.5 24 H47 V65 C47 72.5 43 76 38 76 C33 76 30 72 30 65"/><path d="M47 54 L58.5 75.5 L71 57"/></g></svg>`;
+const nameHtml = () => S.nameEn.split(" ").map(l => `<span class="ln" aria-hidden="true">${[...l].map(c => `<span class="ch">${esc(c)}</span>`).join("")}</span>`).join("");
 function contactHtml() {
   return [
     ["E.", S.email, S.email && "mailto:" + S.email],
@@ -1093,8 +1083,7 @@ function profileSecs(site) {
 function renderSite() {
   $("word").setAttribute("aria-label", S.nameEn);
   $("word").innerHTML = nameHtml();
-  $("markL").outerHTML = markSvg("pjw");
-  $("vLogo").innerHTML = `${markSvg("pjw")}<span class="word" aria-label="${esc(S.nameEn)}">${nameHtml()}</span>`;
+  $("vLogo").innerHTML = `<span class="word" aria-label="${esc(S.nameEn)}">${nameHtml()}</span>`;
   rackFocus();
   $("roleL").textContent = S.roleSite || S.role;
   $("introText").innerHTML = (S.introSite || [S.intro]).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("");
@@ -1510,10 +1499,9 @@ const certRows = keep => S.certificates.filter(keep)
   .map(([c]) => rRow(String(c.date).slice(0, 4), `<b>${esc(c.name)}</b>${c.detail ? "・" + esc(c.detail) : ""}`)).join("");
 /* 이력서 장르 칸: "Commercial · Short-form"처럼 겹친 장르에서는 Short-form을 뺌 (정우 요청) */
 const noSF = f => String(f || "").replace(/\s*[·・]\s*Short-form/g, "");
-const pjwMark = () => `<svg class="r-mark" viewBox="26 19.5 50 61" aria-label="PJW"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2.2"><path d="M47 45.5 H55.5 A10.75 10.75 0 0 0 55.5 24 H47 V65 C47 72.5 43 76 38 76 C33 76 30 72 30 65"/><path d="M47 54 L58.5 75.5 L71 57"/></g></svg>`;
 function resumeDoc() {
   return `<article class="sheet">
-    <div class="r-head">${pjwMark()}${S.symbolNote ? `<div>${S.headline ? `<p class="r-mhead">${esc(S.headline)}</p>` : ""}<p class="r-mnote">${esc(S.symbolNote)}</p></div>` : ""}</div>
+    <div class="r-word">${esc(S.nameEn).replace(" ", "<br>")}</div>
     <div class="r-top">
       <div><div class="r-name">${esc(S.name)}</div><div class="r-sub">${esc(S.role)}</div></div>
       <div></div>
