@@ -869,8 +869,8 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .w-hl{height:30mm;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2mm;text-align:center;padding:0 20mm}
 .w-hlt{font-size:16pt;font-weight:600;letter-spacing:-.03em;line-height:1.25}
 .w-info.w-info2{grid-template-columns:28mm 56mm minmax(0,1fr)!important;gap:12mm!important}
-.w-info2 .w-meta{grid-template-columns:1fr;gap:.6mm 0}
-.w-info2 .w-meta dd+dt{margin-top:2.4mm}
+.w-info2 .w-meta{grid-template-columns:1fr;gap:.2mm 0}
+.w-info2 .w-meta dd+dt{margin-top:1.3mm}
 .w-hlk{font-size:6.5pt;color:var(--ink-2);letter-spacing:.02em}
 .w-hlk b{color:var(--ink);font-weight:600}
 </style>
@@ -1764,6 +1764,7 @@ function wProject(p, no) {
         ${hl ? "" : `<dt>${esc(p.metaLabel || "Client")}</dt><dd>${esc(p.metaValue || p.client || "")}</dd>`}
         <dt>Role</dt><dd>${esc(p.role)}</dd>
         <dt>Period</dt><dd>${esc(p.period || p.year)}</dd>
+        ${hl && pw.views ? `<dt>Views</dt><dd>${esc(pw.views)}</dd>` : ""}
       </dl>
       <div class="w-part"><h4>My Part</h4>${part}</div>
       <div class="w-about"><h4>Overview</h4>${about ? String(about).split("\n").map(t => `<p>${esc(t)}</p>`).join("") : `<p>${todo("[Overview 글 추가 예정]")}</p>`}${pw.insight ? `<h4>Insight</h4><p>${esc(pw.insight)}</p>` : ""}</div>
