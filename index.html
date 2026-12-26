@@ -831,6 +831,36 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
   #docView{position:static;overflow:visible}
 }
 
+
+/* 2026-12-26 v2 시안: 첫 페이지 한 장(소개·자격·선별 작업) + 작업 페이지 머리 = 성과 한 문장 */
+.w1{position:absolute;inset:0;padding:14mm 14mm 16mm;display:grid;grid-template-columns:62mm minmax(0,1fr) 104mm;gap:12mm}
+.w1-me img{display:block;width:34mm;height:44mm;object-fit:cover;margin-bottom:6mm}
+.w1-name{font-size:22pt;font-weight:700;letter-spacing:-.03em;line-height:1.02}
+.w1-ko{margin-top:2.5mm;font-size:8.5pt;font-weight:600}
+.w1-role{font-size:7pt;color:var(--ink-2)}
+.w1-ct{margin:6mm 0 0;padding:0;list-style:none;font-size:7pt;line-height:1.7;color:var(--ink-2)}
+.w1-ct li:first-child{color:var(--ink)}
+.w1-hi{margin:0 0 3mm;font-size:16pt;font-weight:600;letter-spacing:-.03em;line-height:1.3}
+.w1-say p{margin:0 0 1.6mm;font-size:8.5pt;line-height:1.7}
+.w1-facts{margin-top:7mm}
+.w1-facts .w-pr{grid-template-columns:11mm minmax(0,1fr);padding:1.7mm 0}
+.w1-aw{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm}
+.w1-line{font-size:7pt;line-height:1.7;color:var(--ink-2);padding:1.7mm 0;border-bottom:.5pt solid var(--rule)}
+.w1-line b{color:var(--ink);font-weight:600;margin-right:2mm}
+.w1-wk{display:grid;grid-template-columns:7mm minmax(0,1fr) auto;gap:2.5mm;align-items:baseline;padding:2.3mm 0;border-bottom:.5pt solid var(--rule)}
+.w1-wk .n{font-size:6.5pt;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.w1-wk b{font-size:8.5pt;font-weight:600}
+.w1-wk small{display:block;font-size:6.5pt;color:var(--ink-2)}
+.w1-wk .v{font-size:7pt;font-weight:600;white-space:nowrap}
+.w1-wk .v.none{font-weight:400;color:var(--ink-2)}
+.w1-wh{display:flex;justify-content:space-between;align-items:baseline}
+.w1-more{margin-top:3mm;font-size:6.5pt;line-height:1.6;color:var(--ink-2)}
+.w1-more b{color:var(--ink);font-weight:600}
+.w-hl{height:30mm;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2mm;text-align:center;padding:0 20mm}
+.w-hlt{font-size:16pt;font-weight:600;letter-spacing:-.03em;line-height:1.25}
+.w-hlt em{font-style:normal;border-bottom:1.2pt solid var(--ink)}
+.w-hlk{font-size:6.5pt;color:var(--ink-2);letter-spacing:.02em}
+.w-hlk b{color:var(--ink);font-weight:600}
 </style>
 <style id="pageRule">@page{size:A4;margin:16mm 17mm}</style>
 </head>
@@ -1708,12 +1738,14 @@ function wProject(p, no) {
   const imgs = wImages(p);
   /* PDF 글: content.js pdfWorks (제목 앞부분 일치, 유형별 페이지는 '제목 / 유형') */
   const pw = Object.entries(S.pdfWorks || {}).map(([k, v]) => { const [t, g] = k.split(" / "); return (p.title.startsWith(t) && (!g || g === p.pdfFormat)) ? [g ? 2 : 1, v] : null; }).filter(Boolean).sort((a, b) => b[0] - a[0]).map(x => x[1])[0] || {};
-  const about = pw.about || p.summary || briefOf(p);
+  const about = pw.aboutShort || pw.about || p.summary || briefOf(p);
   const share = pw.share || [];
   const gauge = lab => `<div class="w-g"><span class="l">${lab}</span></div>`;
   const part = `${pw.focus ? `<p class="focus">${esc(pw.focus)}</p>` : ""}<div class="w-gs">${["Pre", "Production", "Post"].map(l => gauge(l)).join("")}<img class="bars" alt="" src="${barsImg(share)}"></div>`;
+  /* v2: headline(성과 한 문장)이 있으면 제목 대신 그 문장이 머리, 제목·클라이언트·역할은 위 작은 줄 */
+  const hl = pw.headline ? `<div class="w-hl"><div class="w-hlk">${esc(p.pdfFormat || p.format)}\u00a0\u00a0|\u00a0\u00a0<b>${esc(String(p.title).replace(/^\[[^\]]+\]\s*/, "").replace(/\s*第.*$/, ""))}</b>\u00a0\u00a0|\u00a0\u00a0${esc(p.client || "")}\u00a0\u00a0|\u00a0\u00a0${esc(p.role)}</div><div class="w-hlt">${esc(pw.headline).replace(/\[(.+?)\]/g, "<em>$1</em>")}</div></div>` : "";
   return `<article class="sheet wide"><div class="w-proj">
-    ${wHead(p.pdfFormat || p.format, p.title, client)}
+    ${hl || wHead(p.pdfFormat || p.format, p.title, client)}
     ${imgs.length ? `<div class="w-band" data-w="292" data-maxh="${Number(p.pdfMaxh) || 94}"${(p.pdfRows || [])[0] ? ` data-first="${Number(p.pdfRows[0])}"` : ""}>${imgs.map(wCell).join("")}</div>` : ""}
     <div class="w-info">
       <dl class="w-meta">
@@ -1756,7 +1788,8 @@ function portfolioDoc() {
   const chapters = (S.pdfChapters || [{ name: "Selected Work", sections: [{ label: "Selected Work", works: works().map(w => w.title) }] }])
     .map(ch => ({ ...ch, secs: ch.sections.map(sec => ({ label: sec.label, items: sec.works.map(findRef).filter(Boolean).map(([, w]) => w) })) }));
   const withPdf = w => w.pdf ? { ...w, ...w.pdf } : w;   // PDF 전용 내용(pdf: {...})을 덮어씀
-  const FIRST = 5;
+  const ONE = !!S.pdfOnePager;   // v2: 표지·소개·Profile·Index를 첫 페이지 한 장으로
+  const FIRST = ONE ? 2 : 5;
   let at = FIRST;
   let workNo = 0;   // 목차·챕터 표지의 작업 번호: 01, 02 … (쪽 번호 아님)
   const pages = [];   // 그릴 순서대로: () => html
@@ -1893,6 +1926,28 @@ function portfolioDoc() {
     </ul>
   </div></article>`;
 
+  /* v2 첫 페이지: 왼쪽 사진·이름·연락처 / 가운데 한 줄 소개·자격 / 오른쪽 선별 작업(번호·역할·조회수) */
+  const views = w => { const v = Object.entries(S.pdfWorks || {}).find(([k]) => w.title.startsWith(k.split(" / ")[0])); return v && v[1].views ? v[1].views : ""; };
+  const wk = secs.flatMap(sec => sec.rows.map(r => `<div class="w1-wk"><span class="n">${pad2(r.no)}</span><span><b>${esc(r.w.title.replace(/^\[[^\]]+\]\s*/, "").replace(/\s*第.*$/, ""))}</b><small>${esc(sec.label)}\u00a0\u00a0|\u00a0\u00a0${esc([r.w.metaLabel ? "" : r.w.client, r.w.role].filter(Boolean).join("\u00a0\u00a0|\u00a0\u00a0"))}</small></span><span class="v${views(r.w) ? "" : " none"}">${esc(views(r.w) || yrRange(r.w))}</span></div>`)).join("");
+  const certs = (S.certificates || []).map(c => c.name).join("\u00a0・\u00a0");
+  const one = `<article class="sheet wide"><div class="w1">
+    <div class="w1-me">${S.pdfIdPhoto || S.pdfCoverPhoto ? `<img alt="" src="${esc(S.pdfIdPhoto || S.pdfCoverPhoto)}">` : ""}
+      <div class="w1-name">${S.nameEn.split(" ").map(esc).join("<br>")}</div>
+      <div class="w1-ko">${esc(S.name.replace(/\s+/g, ""))}</div><div class="w1-role">${esc(S.roleLong || S.role)}</div>
+      <ul class="w1-ct"><li>${esc(S.siteUrl)}</li><li>${esc(S.email)}</li><li>${esc(S.phone || "")}</li>${S.instagram ? `<li>@${esc(S.instagram)}</li>` : ""}</ul></div>
+    <div class="w1-mid">
+      <p class="w1-hi">${esc(S.pdfOneLine || "")}</p>
+      <div class="w1-say">${(S.pdfOneSay || []).map(t => `<p>${esc(t)}</p>`).join("")}</div>
+      <div class="w1-facts">
+        <h4>Education</h4>${(P.Education || "")}
+        <h4 style="margin-top:4mm">Awards</h4><div class="w1-aw">${P.Awards || ""}</div>
+        <div class="w1-line" style="margin-top:2mm"><b>Certificates</b>${esc(certs)}</div>
+        <div class="w1-line"><b>Military</b>${esc(S.military ? S.military.detail : "")}</div>
+      </div></div>
+    <div class="w1-works"><div class="w1-wh"><h4>Selected Works</h4><h4>YouTube 조회수 / 연도</h4></div>${wk}
+      ${S.pdfOneMore ? `<p class="w1-more">${S.pdfOneMore}</p>` : ""}</div>
+  </div>${wFoot(1)}</article>`;
+  if (ONE) return one + ordered.map(f => f()).join("") + archive + end;
   return cover + intro + profile + index + ordered.map(f => f()).join("") + archive + end;
 }
 
