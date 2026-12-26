@@ -70,8 +70,11 @@ window.SITE = {
         parts = My Part [단계, 내용], summary = Overview 한두 줄, insight = Insight ── */
   roleSite: "Producer・Assistant Director",
   // 소개글 위에 굵게 들어가는 한 줄
-  headline: "Plan・Journey・Work",   // P・J・W 이니셜
-  introSite: [],
+  headline: "좋은 작품은 누군가의 지나친 고민에서 시작됩니다.",
+  introSite: [
+    "평소 주변을 주의 깊게 보고 생각을 많이 하는 성격으로, 디렉터가 원하는 바를 구현하기 위해 가능한 모든 경우의 수를 상상하며 현장을 설계합니다. 인문학적 사유와 인간 심리에 대한 관심을 바탕으로, 보는 사람으로 하여금 영상에서 감각적인 연출과 서사의 흐름을 느낄 수 있도록 고민합니다.",
+    "제가 즐기는 것은 반전입니다. 익숙한 문법을 쓰더라도 끝에는 반전을 하나 남기고 싶습니다. 그 반전을 위해 새로운 기술과 창작 도구를 거리낌 없이 경험하며, 제가 지닌 직감을 확장하고 있습니다."
+  ],
   // profile 화면 왼쪽: 소개글 대신 들어가는 사진과 그 아래 한 줄
   profilePhoto: "images/profile-me-1.jpg",
   profileCaptionTitle: "머리는 뜨겁게, 가슴은 차갑게",   // 굵게
