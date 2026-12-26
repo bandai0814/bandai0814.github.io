@@ -854,6 +854,15 @@ html::-webkit-scrollbar{display:none;width:0;height:0}
 .w1-wk .v{font-size:7pt;font-weight:500;white-space:nowrap;text-align:right}
 .w1-wk .v small{margin-top:.2mm}
 .w1-wk .v.none{font-weight:400;color:var(--ink-2)}
+.w1-big{grid-template-columns:30mm minmax(0,1fr) auto!important;align-items:center!important;padding:2mm 0!important}
+.w1-big .th{display:block;width:30mm;height:16.9mm;background:#F2F2F2;overflow:hidden}
+.w1-big .th img{width:100%;height:100%;object-fit:cover;display:block}
+.w1-big .n{display:block;margin-bottom:.6mm}
+.w1-ots{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm}
+.w1-ot{padding:1.6mm 0;border-bottom:.5pt solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:2mm}
+.w1-ot b{font-size:7.5pt;font-weight:600}
+.w1-ot small{grid-row:2;font-size:6.5pt;color:var(--ink-2)}
+.w1-ot span{grid-row:1/3;grid-column:2;align-self:center;font-size:6.5pt;color:var(--ink-2)}
 .w1-wh{display:flex;justify-content:space-between;align-items:baseline}
 .w1-more{margin-top:3mm;font-size:6.5pt;line-height:1.6;color:var(--ink-2)}
 .w1-more b{color:var(--ink);font-weight:600}
@@ -1932,7 +1941,12 @@ function portfolioDoc() {
   /* v2 첫 페이지: 왼쪽 사진·이름·연락처 / 가운데 한 줄 소개·자격 / 오른쪽 선별 작업(클라이언트・특징 먼저, 역할・연도) */
   /* 작업 줄: 굵은 줄 = 클라이언트나 작업의 특징(pdfWorks.lead[0]), 작은 줄 = 형식・제목(lead[1]), 오른쪽 = 역할・연도 */
   const leadOf = w => { const v = Object.entries(S.pdfWorks || {}).find(([k]) => w.title.startsWith(k.split(" / ")[0])); return v && v[1].lead ? v[1].lead : [w.client || w.title, w.title]; };
-  const wk = secs.flatMap(sec => sec.rows.map(r => { const [a, b] = leadOf(r.w); return `<div class="w1-wk"><span class="n">${pad2(r.no)}</span><span><b>${esc(a)}</b><small>${esc(b)}</small></span><span class="v"><span>${esc(r.w.role)}</span><small>${esc(yrRange(r.w))}</small></span></div>`; })).join("");
+  const allRows = secs.flatMap(sec => sec.rows);
+  const pick = (S.pdfOneWorks || []).length ? S.pdfOneWorks.map(t => allRows.find(r => r.w.title.startsWith(t))).filter(Boolean) : allRows;
+  const local = x => x && !/^https?:/.test(x) && x !== "thumb" ? x : "";
+  const thumbOf = w => { const t = Object.entries(S.pdfOneThumbs || {}).find(([k]) => w.title.startsWith(k)); return t ? t[1] : local(w.cover) || [...(w.pdfImages || []), ...(w.stills || []), ...(w.episodes || []).flatMap(e => e.stills || [])].map(local).find(Boolean) || ""; };
+  const wk = pick.map((r, i) => { const [a, b] = leadOf(r.w), th = thumbOf(r.w); return `<div class="w1-wk w1-big"><span class="th">${th ? `<img alt="" src="${esc(th)}">` : ""}</span><span><span class="n">${pad2(i + 1)}</span><b>${esc(a)}</b><small>${esc(b)}</small></span><span class="v"><span>${esc(r.w.role)}</span><small>${esc(yrRange(r.w))}</small></span></div>`; }).join("");
+  const others = (S.pdfOneOthers || []).map(([a, b, c]) => `<div class="w1-ot"><b>${esc(a)}</b><small>${esc(b)}</small><span>${esc(c)}</span></div>`).join("");
   const certs = (S.certificates || []).map(c => c.name).join("\u00a0・\u00a0");
   const one = `<article class="sheet wide"><div class="w1">
     <div class="w1-me">${S.pdfIdPhoto || S.pdfCoverPhoto ? `<img alt="" src="${esc(S.pdfIdPhoto || S.pdfCoverPhoto)}">` : ""}
@@ -1949,7 +1963,7 @@ function portfolioDoc() {
         <div class="w1-line"><b>Military</b>${esc(S.military ? S.military.detail : "")}</div>
       </div></div>
     <div class="w1-works"><div class="w1-wh"><h4>Selected Works</h4><h4>Role</h4></div>${wk}
-      ${S.pdfOneMore ? `<p class="w1-more">${S.pdfOneMore}</p>` : ""}</div>
+      ${others ? `<h4 style="margin-top:5mm">Other Works</h4><div class="w1-ots">${others}</div>` : ""}</div>
   </div>${wFoot(1)}</article>`;
   if (ONE) return one + ordered.map(f => f()).join("") + archive + end;
   return cover + intro + profile + index + ordered.map(f => f()).join("") + archive + end;
