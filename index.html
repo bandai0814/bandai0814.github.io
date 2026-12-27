@@ -23,6 +23,24 @@
    ====================================================================== */
 @font-face{font-family:"Pretendard";src:url("fonts/PretendardVariable.woff2") format("woff2-variations"),url("fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-style:normal;font-display:swap}
 
+/* 포트폴리오 PDF 전용 폰트 (2026-12-27 정우): 본문 SUIT, 일본어는 SUIT 굵기에 맞춘 Pretendard JP, 영문 이름은 Wanted Sans */
+@font-face{font-family:"PF SUIT";src:url("fonts/SUIT-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PF JP";src:url("fonts/SUIT-JP-400-more.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PF JP";src:url("fonts/SUIT-JP-400.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+2010-2014,U+2016-2017,U+201A-201B,U+201E-2024,U+2027,U+2039-203A,U+21A9-21AA,U+21B0-21B1,U+21B3-21B5,U+21BA-21BB,U+21D0,U+21D2,U+21D4,U+21DE-21DF,U+21E4-21E5,U+21E7,U+21EA,U+3000-3003,U+3005-3006,U+3016-301F,U+303B,U+3041-3094,U+3099-309E,U+30A1-30FE,U+4E0D,U+554F,U+5B5D,U+672A,U+6C7A,U+7B2C,U+89AA,U+89E3,U+901A,U+984C,U+C238}
+@font-face{font-family:"PF SUIT";src:url("fonts/SUIT-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"PF JP";src:url("fonts/SUIT-JP-500-more.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"PF JP";src:url("fonts/SUIT-JP-500.woff2") format("woff2");font-weight:500;font-display:swap;unicode-range:U+2010-2014,U+2016-2017,U+201A-201B,U+201E-2024,U+2027,U+2039-203A,U+21A9-21AA,U+21B0-21B1,U+21B3-21B5,U+21BA-21BB,U+21D0,U+21D2,U+21D4,U+21DE-21DF,U+21E4-21E5,U+21E7,U+21EA,U+3000-3003,U+3005-3006,U+3016-301F,U+303B,U+3041-3094,U+3099-309E,U+30A1-30FE,U+4E0D,U+554F,U+5B5D,U+672A,U+6C7A,U+7B2C,U+89AA,U+89E3,U+901A,U+984C,U+C238}
+@font-face{font-family:"PF SUIT";src:url("fonts/SUIT-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"PF JP";src:url("fonts/SUIT-JP-600-more.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"PF JP";src:url("fonts/SUIT-JP-600.woff2") format("woff2");font-weight:600;font-display:swap;unicode-range:U+2010-2014,U+2016-2017,U+201A-201B,U+201E-2024,U+2027,U+2039-203A,U+21A9-21AA,U+21B0-21B1,U+21B3-21B5,U+21BA-21BB,U+21D0,U+21D2,U+21D4,U+21DE-21DF,U+21E4-21E5,U+21E7,U+21EA,U+3000-3003,U+3005-3006,U+3016-301F,U+303B,U+3041-3094,U+3099-309E,U+30A1-30FE,U+4E0D,U+554F,U+5B5D,U+672A,U+6C7A,U+7B2C,U+89AA,U+89E3,U+901A,U+984C,U+C238}
+@font-face{font-family:"PF SUIT";src:url("fonts/SUIT-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"PF JP";src:url("fonts/SUIT-JP-700-more.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"PF JP";src:url("fonts/SUIT-JP-700.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+2010-2014,U+2016-2017,U+201A-201B,U+201E-2024,U+2027,U+2039-203A,U+21A9-21AA,U+21B0-21B1,U+21B3-21B5,U+21BA-21BB,U+21D0,U+21D2,U+21D4,U+21DE-21DF,U+21E4-21E5,U+21E7,U+21EA,U+3000-3003,U+3005-3006,U+3016-301F,U+303B,U+3041-3094,U+3099-309E,U+30A1-30FE,U+4E0D,U+554F,U+5B5D,U+672A,U+6C7A,U+7B2C,U+89AA,U+89E3,U+901A,U+984C,U+C238}
+@font-face{font-family:"PF SUIT";src:url("fonts/SUIT-800.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"PF JP";src:url("fonts/SUIT-JP-800-more.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"PF JP";src:url("fonts/SUIT-JP-800.woff2") format("woff2");font-weight:800;font-display:swap;unicode-range:U+2010-2014,U+2016-2017,U+201A-201B,U+201E-2024,U+2027,U+2039-203A,U+21A9-21AA,U+21B0-21B1,U+21B3-21B5,U+21BA-21BB,U+21D0,U+21D2,U+21D4,U+21DE-21DF,U+21E4-21E5,U+21E7,U+21EA,U+3000-3003,U+3005-3006,U+3016-301F,U+303B,U+3041-3094,U+3099-309E,U+30A1-30FE,U+4E0D,U+554F,U+5B5D,U+672A,U+6C7A,U+7B2C,U+89AA,U+89E3,U+901A,U+984C,U+C238}
+@font-face{font-family:"PF Name";src:url("fonts/WantedSans-Latin-700.woff2") format("woff2");font-weight:700;font-display:swap}
+
 /* Layout: oversized wordmark, 12-column editorial grid with labels in a narrow left column.
    Pure black and white; greys only for hierarchy. Thumbnails stay grayscale until hovered. */
 :root{
@@ -491,6 +509,9 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
    T1 16pt 페이지 제목 · T2 10pt 소제목 · T3 8.5pt 본문 · T4 7pt 라벨/캡션/쪽번호
    표지·챕터·엔딩의 큰 글자(42pt 등)는 디스플레이용으로 따로 둠 */
 .sheet.wide{font-size:8.5pt}
+.sheet.wide{--font:"PF SUIT","PF JP","Pretendard",sans-serif;font-family:var(--font)}
+.sheet.wide .w1-facts .w-pr .d{white-space:nowrap;letter-spacing:-.05em}
+.sheet.wide .w1-name{font-family:"PF Name","PF SUIT",sans-serif}
 /* T1 */
 .w-tt,.w-ttl,.w-head .sub{font-size:16pt}
 .w-head .sub{font-size:13pt}   /* 표지 이름 아래 역할: 조금 작게 (정우 요청) */
